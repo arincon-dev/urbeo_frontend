@@ -1,3 +1,25 @@
+// Importamos el tipo Routes de Angular, que define cómo se relacionan
+// las URLs con los componentes (páginas) de la aplicación
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+// Importamos los tres componentes que acabamos de crear
+import { InicioComponent } from './pages/inicio/inicio';
+import { RegistroComponent } from './pages/registro/registro';
+import { LoginComponent } from './pages/login/login';
+
+// Este array define las rutas de la aplicación
+// Cada objeto es una ruta: { path: 'url', component: ComponenteQueSeMustra }
+export const routes: Routes = [
+  // Ruta raíz: cuando entras a http://localhost:4200/ te muestra el inicio
+  { path: '', component: InicioComponent },
+
+  // Ruta registro: http://localhost:4200/registro
+  { path: 'registro', component: RegistroComponent },
+
+  // Ruta login: http://localhost:4200/login
+  { path: 'login', component: LoginComponent },
+
+  // Ruta comodín: si alguien escribe una URL que no existe,
+  // lo redirigimos al inicio en lugar de mostrar una página en blanco
+  { path: '**', redirectTo: '' }
+];
