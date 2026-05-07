@@ -1,0 +1,54 @@
+<!-- Contenedor principal del home del ciudadano -->
+<div class="home-container">
+
+    <!-- Cabecera con el titulo y el icono de perfil -->
+    <header class="home-header">
+        <h1>Urbeo</h1>
+
+        <!-- Icono de perfil en la esquina superior derecha -->
+        <!-- Al hacer clic llama al metodo irPerfil() -->
+        <button class="btn-perfil" (click)="irPerfil()">
+            <!-- Por ahora usamos un texto, mas adelante puede ser un icono SVG -->
+            Mi perfil
+        </button>
+    </header>
+
+    <!-- Seccion de acciones principales -->
+    <div class="acciones">
+
+        <!-- Boton para crear una nueva incidencia -->
+        <button class="btn-crear" (click)="irCrearIncidencia()">
+            Crear incidencia
+        </button>
+
+        <!-- Boton para ver el historico de incidencias pasadas -->
+        <button class="btn-historico" (click)="irHistoricoIncidencias()">
+            Ver historico de incidencias
+        </button>
+
+    </div>
+
+    <!-- Seccion de la lista de incidencias activas del usuario -->
+    <section class="incidencias">
+        <h2>Tus incidencias</h2>
+
+        <!-- Mensaje que se muestra cuando el usuario no tiene incidencias todavia -->
+        <!-- *ngIf muestra u oculta este elemento segun la condicion -->
+        <p *ngIf="incidencias.length === 0">No tienes incidencias activas.</p>
+
+        <!-- Lista de incidencias -->
+        <!-- *ngFor es como un bucle: por cada incidencia del array, pinta un boton -->
+        <div class="lista-incidencias">
+            <button class="btn-incidencia" *ngFor="let incidencia of incidencias"
+                (click)="irDetalleIncidencia(incidencia.id)">
+
+                <!-- Mostramos el tipo y la descripcion de cada incidencia -->
+                <span class="incidencia-tipo">{{ incidencia.tipo }}</span>
+                <span class="incidencia-descripcion">{{ incidencia.descripcion }}</span>
+
+            </button>
+        </div>
+
+    </section>
+
+</div>

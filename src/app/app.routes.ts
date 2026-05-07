@@ -6,6 +6,8 @@ import { Routes } from '@angular/router';
 import { InicioComponent } from './pages/inicio/inicio';
 import { RegistroComponent } from './pages/registro/registro';
 import { LoginComponent } from './pages/login/login';
+import { HomeCiudadanoComponent } from './pages/home-ciudadano/home-ciudadano';
+
 
 // Este array define las rutas de la aplicación
 // Cada objeto es una ruta: { path: 'url', component: ComponenteQueSeMustra }
@@ -19,7 +21,10 @@ export const routes: Routes = [
   // Ruta login: http://localhost:4200/login
   { path: 'login', component: LoginComponent },
 
+  { path: 'home', component: HomeCiudadanoComponent },
+
   // Ruta comodín: si alguien escribe una URL que no existe,
   // lo redirigimos al inicio en lugar de mostrar una página en blanco
   { path: '**', redirectTo: '' }
+
 ];
