@@ -38,8 +38,8 @@ export class HomeCiudadanoComponent implements OnInit {
     // Datos de prueba para ver que la lista funciona visualmente
     // Cuando conectemos el backend, esto se sustituira por una llamada a la API
     this.incidencias = [
-      { id: 1, tipo: 'Bache', descripcion: 'Bache en la calle Mayor', estado: 'En revision' },
-      { id: 2, tipo: 'Farola', descripcion: 'Farola apagada en Av. Principal', estado: 'En revision' }
+      { id: 1, tipo: 'Via en mal estado', descripcion: 'Agujero en la calle', estado: 'En revision' },
+      { id: 2, tipo: 'Accidente', descripcion: 'Coche estrellado en mi casa', estado: 'En revision' }
     ];
   }
 

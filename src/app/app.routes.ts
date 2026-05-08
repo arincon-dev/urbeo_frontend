@@ -8,6 +8,7 @@ import { RegistroComponent } from './pages/registro/registro';
 import { LoginComponent } from './pages/login/login';
 import { HomeCiudadanoComponent } from './pages/home-ciudadano/home-ciudadano';
 import { PerfilCiudadanoComponent } from './pages/perfil-ciudadano/perfil-ciudadano';
+import {CrearIncidenciaComponent} from "./pages/crear-incidencia/crear-incidencia";
 
 
 // Este array define las rutas de la aplicación
@@ -25,6 +26,8 @@ export const routes: Routes = [
   { path: 'home', component: HomeCiudadanoComponent },
 
   { path: 'perfil', component: PerfilCiudadanoComponent },
+
+  { path: 'crear-incidencia', component: CrearIncidenciaComponent },
 
   // Ruta comodín: si alguien escribe una URL que no existe,
   // lo redirigimos al inicio en lugar de mostrar una página en blanco
