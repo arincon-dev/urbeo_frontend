@@ -30,7 +30,7 @@ export class HomeCiudadanoComponent implements OnInit {
   // Empieza vacio y se rellena cuando carga la pagina
   incidencias: Incidencia[] = [];
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   // Este metodo se ejecuta automaticamente al cargar el componente
   // Aqui mas adelante llamaremos al backend para obtener las incidencias reales
