@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-inicio',       // nombre de la etiqueta HTML del componente
     templateUrl: './inicio.html', // archivo HTML que usa este componente
-    styleUrl: './inicio.scss'     // archivo de estilos que usa este componente
+    styleUrl: './inicio.css'     // archivo de estilos que usa este componente
 })
 export class InicioComponent {
 

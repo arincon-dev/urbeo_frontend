@@ -17,7 +17,7 @@ interface Incidencia {
 @Component({
   selector: 'app-home-ciudadano',
   templateUrl: './home-ciudadano.html',
-  styleUrl: './home-ciudadano.scss',
+  styleUrl: './home-ciudadano.css',
   imports: [CommonModule]  // necesario para *ngIf y *ngFor
 })
 

@@ -11,7 +11,7 @@ interface Categoria {
 @Component({
   selector: 'app-crear-incidencia',
   templateUrl: './crear-incidencia.html',
-  styleUrl: './crear-incidencia.scss',
+  styleUrl: './crear-incidencia.css',
   imports: [CommonModule, FormsModule]
 })
 export class CrearIncidenciaComponent implements OnInit {

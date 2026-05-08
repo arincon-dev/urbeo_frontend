@@ -14,7 +14,7 @@ interface Usuario {
 @Component({
   selector: 'app-perfil-ciudadano',
   templateUrl: './perfil-ciudadano.html',
-  styleUrl: './perfil-ciudadano.scss',
+  styleUrl: './perfil-ciudadano.css',
   imports: [CommonModule, FormsModule]
 })
 export class PerfilCiudadanoComponent implements OnInit {

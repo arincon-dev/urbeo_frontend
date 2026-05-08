@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'app-login',
     templateUrl: './login.html',
-    styleUrl: './login.scss',
+    styleUrl: './login.css',
     imports: [FormsModule]
 })
 export class LoginComponent {

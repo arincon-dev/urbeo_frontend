@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'app-registro',
     templateUrl: './registro.html',
-    styleUrl: './registro.scss',
+    styleUrl: './registro.css',
     // imports es donde declaramos qué módulos extra necesita este componente
     imports: [FormsModule]
 })
