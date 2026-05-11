@@ -1,0 +1,43 @@
+<!-- Contenedor principal de la pagina de historico -->
+<div class="historico-container">
+
+    <header class="historico-header">
+        <h1>Historico de incidencias</h1>
+    </header>
+
+    <!-- Mensaje que aparece cuando no hay incidencias en el historico -->
+    <p *ngIf="incidencias.length === 0">No tienes incidencias pasadas.</p>
+
+    <!-- Lista de incidencias del historico -->
+    <div class="lista-incidencias">
+
+        <!-- Por cada incidencia del array generamos una tarjeta -->
+        <!-- Al hacer clic navega al detalle de esa incidencia -->
+        <button class="tarjeta-incidencia" *ngFor="let incidencia of incidencias"
+            (click)="irDetalleIncidencia(incidencia.id)">
+
+            <!-- Fila superior: categoria y estado -->
+            <div class="tarjeta-fila">
+                <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
+
+                <!-- El estado tiene una clase CSS dinamica segun su valor -->
+                <!-- [ngClass] aplica una clase u otra dependiendo de una condicion -->
+                <span class="incidencia-estado" [ngClass]="obtenerClaseEstado(incidencia.estado)">
+                    {{ incidencia.estado }}
+                </span>
+            </div>
+
+            <!-- Fila inferior: ubicacion y fecha -->
+            <div class="tarjeta-fila">
+                <span class="incidencia-ubicacion">{{ incidencia.ubicacion }}</span>
+                <span class="incidencia-fecha">{{ incidencia.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+            </div>
+
+        </button>
+
+    </div>
+
+    <!-- Boton para volver al home -->
+    <button class="btn-home" (click)="irHome()">Volver al home</button>
+
+</div>
