@@ -1,0 +1,76 @@
+.perfil-container,
+.crear-incidencia-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.perfil-container header,
+.crear-incidencia-container header {
+  margin-bottom: 2rem;
+}
+
+.perfil-container header h1,
+.crear-incidencia-container header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.datos-usuario,
+.crear-incidencia-container form {
+  background-color: var(--color-blanco);
+  padding: 1.5rem;
+  border-radius: var(--radio-borde-grande);
+  box-shadow: var(--sombra-suave);
+  margin-bottom: 1.5rem;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.acciones button {
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-modificar,
+.crear-incidencia-container button[type="submit"] {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+}
+
+.btn-modificar:hover,
+.crear-incidencia-container button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-home,
+.btn-cerrar-sesion {
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+
+.btn-home:hover,
+.btn-cerrar-sesion:hover {
+  background-color: var(--color-primario-claro);
+}
+
+.btn-eliminar {
+  background-color: transparent;
+  color: var(--color-denegada);
+  border: 2px solid var(--color-denegada);
+}
+
+.btn-eliminar:hover {
+  background-color: #fef2f2;
+}

@@ -1,0 +1,61 @@
+.inicio-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.inicio-container h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  letter-spacing: -0.05em;
+}
+
+.inicio-container p {
+  color: var(--color-texto-suave);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.inicio-container .botones {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Boton registrarse: fondo morado */
+.inicio-container .botones button:first-child {
+  padding: 0.75rem 2rem;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: var(--radio-borde);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.inicio-container .botones button:first-child:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Boton login: solo borde morado */
+.inicio-container .botones button:last-child {
+  padding: 0.75rem 2rem;
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio-borde);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.inicio-container .botones button:last-child:hover {
+  background-color: var(--color-primario-claro);
+}

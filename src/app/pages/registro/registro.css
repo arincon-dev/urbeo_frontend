@@ -1,0 +1,65 @@
+.registro-container,
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.registro-container h2,
+.login-container h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  margin-bottom: 2rem;
+}
+
+.registro-container form,
+.login-container form {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--color-blanco);
+  padding: 2rem;
+  border-radius: var(--radio-borde-grande);
+  box-shadow: var(--sombra-suave);
+  margin-bottom: 1rem;
+}
+
+/* Boton de envio del formulario */
+.registro-container form button[type="submit"],
+.login-container form button[type="submit"] {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: var(--radio-borde);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.registro-container form button[type="submit"]:hover,
+.login-container form button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Boton volver, fuera del formulario */
+.registro-container > button,
+.login-container > button {
+  background: none;
+  border: none;
+  color: var(--color-primario);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.registro-container > button:hover,
+.login-container > button:hover {
+  color: var(--color-primario-hover);
+}

@@ -1,0 +1,115 @@
+.home-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.home-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.home-header .btn-perfil {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+  border: none;
+  border-radius: var(--radio-borde);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.home-header .btn-perfil:hover {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.acciones {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.acciones button {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.acciones .btn-crear {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+}
+
+.acciones .btn-crear:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.acciones .btn-historico {
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+
+.acciones .btn-historico:hover {
+  background-color: var(--color-primario-claro);
+}
+
+.incidencias h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lista-incidencias {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-incidencia {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--sombra-suave);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.btn-incidencia:hover {
+  border-color: var(--color-primario);
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.15);
+}
+
+.incidencia-tipo {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.incidencia-descripcion {
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+}
