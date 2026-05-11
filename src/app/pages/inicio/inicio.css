@@ -59,3 +59,11 @@
 .inicio-container .botones button:last-child:hover {
   background-color: var(--color-primario-claro);
 }
+
+/* Banner del logo en la pagina de inicio */
+/* object-fit contain respeta las proporciones sin recortar */
+.inicio-container .logo-banner {
+  width: 280px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
