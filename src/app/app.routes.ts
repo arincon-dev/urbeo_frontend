@@ -34,6 +34,6 @@ export const routes: Routes = [
 
   // Ruta comodín: si alguien escribe una URL que no existe,
   // lo redirigimos al inicio en lugar de mostrar una página en blanco
-  { path: '**', redirectTo: '' }
+  // { path: '**', redirectTo: '' } //comentado hasta crear todas las rutas
 
 ];
