@@ -1,0 +1,56 @@
+<!-- Contenedor principal de la pagina crear admin -->
+<div class="crear-admin-container">
+
+  <header class="crear-admin-header">
+    <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
+    <h1>Crear nuevo admin</h1>
+  </header>
+
+  <form (ngSubmit)="crearAdmin()">
+
+    <div class="campo">
+      <label for="dni">DNI</label>
+      <input
+        id="dni"
+        type="text"
+        [(ngModel)]="dni"
+        name="dni"
+        placeholder="Ej: 12345678A"
+        required />
+    </div>
+
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input
+        id="nombre"
+        type="text"
+        [(ngModel)]="nombre"
+        name="nombre"
+        placeholder="Nombre completo"
+        required />
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo electronico</label>
+      <input
+        id="correo"
+        type="email"
+        [(ngModel)]="correo"
+        name="correo"
+        placeholder="correo@ejemplo.com"
+        required />
+    </div>
+
+    <!-- Mensaje de error del formulario -->
+    <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
+
+    <!-- Mensaje de exito cuando se crea correctamente -->
+    <p class="exito" *ngIf="mensajeExito">{{ mensajeExito }}</p>
+
+    <button type="submit">Crear admin</button>
+
+  </form>
+
+  <button class="btn-home" (click)="irHome()">Volver al home</button>
+
+</div>

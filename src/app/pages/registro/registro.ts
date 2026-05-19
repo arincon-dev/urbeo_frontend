@@ -1,41 +1,69 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-
-// FormsModule es necesario para usar [(ngModel)] en el HTML
-// Sin esto, el two-way binding no funciona
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-registro',
-    templateUrl: './registro.html',
-    styleUrl: './registro.css',
-    // imports es donde declaramos qué módulos extra necesita este componente
-    imports: [FormsModule]
+  selector: 'app-registro',
+  templateUrl: './registro.html',
+  styleUrl: './registro.css',
+  imports: [FormsModule, CommonModule]
 })
 export class RegistroComponent {
 
-    // Variables enlazadas con los inputs del formulario mediante [(ngModel)]
-    // Empiezan vacías y se van rellenando cuando el usuario escribe
-    dni: string = '';
-    nombre: string = '';
-    correo: string = '';
-    password: string = '';
+  dni: string = '';
+  nombre: string = '';
+  correo: string = '';
+  password: string = '';
 
-    constructor(private router: Router) { }
+  // Mensaje de error del formulario
+  errorFormulario: string = '';
 
-    // Se ejecuta cuando el usuario envía el formulario
-    registrar(): void {
-        // Por ahora solo mostramos los datos en consola para comprobar que funciona
-        // Aquí más adelante llamaremos al backend
-        console.log('Datos del registro:', this.dni, this.nombre, this.correo);
+  constructor(private router: Router) {}
 
-        // Después de registrarse redirigimos al inicio
-        this.router.navigate(['/']);
+  registrar(): void {
+
+    // Limpiamos el error anterior
+    this.errorFormulario = '';
+
+    // Validamos que todos los campos esten rellenos
+    if (!this.dni.trim()) {
+      this.errorFormulario = 'El DNI es obligatorio';
+      return;
     }
 
-    // Vuelve a la página de inicio sin hacer nada
-    volverInicio(): void {
-        this.router.navigate(['/']);
+    if (!this.nombre.trim()) {
+      this.errorFormulario = 'El nombre es obligatorio';
+      return;
     }
+
+    if (!this.correo.trim()) {
+      this.errorFormulario = 'El correo es obligatorio';
+      return;
+    }
+
+    if (!this.password.trim()) {
+      this.errorFormulario = 'La password es obligatoria';
+      return;
+    }
+
+    // Validacion basica del formato del DNI
+    const dniRegex = /^\d{8}[A-Z]$/;
+    if (!dniRegex.test(this.dni)) {
+      this.errorFormulario = 'El DNI debe tener 8 numeros y una letra mayuscula. Ej: 12345678A';
+      return;
+    }
+
+    // Si todo es correcto mostramos en consola
+    // Aqui mas adelante llamaremos al backend
+    console.log('Datos del registro:', this.dni, this.nombre, this.correo);
+
+    // Despues de registrarse redirigimos al inicio
+    this.router.navigate(['/']);
+  }
+
+  volverInicio(): void {
+    this.router.navigate(['/']);
+  }
 
 }
