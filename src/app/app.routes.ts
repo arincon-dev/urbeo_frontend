@@ -12,6 +12,7 @@ import { CrearIncidenciaComponent } from "./pages/crear-incidencia/crear-inciden
 import { HistoricoIncidenciasComponent } from "./pages/historico-incidencias/historico-incidencias";
 import { HomeAdminComponent } from './pages/home-admin/home-admin';
 import { CrearAdminComponent } from './pages/crear-admin/crear-admin';
+import { PerfilAdminComponent } from './pages/perfil-admin/perfil-admin';
 
 // Este array define las rutas de la aplicación
 // Cada objeto es una ruta: { path: 'url', component: ComponenteQueSeMustra }
@@ -37,7 +38,7 @@ export const routes: Routes = [
 
   { path: 'crear-admin', component: CrearAdminComponent },
 
-
+  { path: 'perfil-admin', component: PerfilAdminComponent },
 
 
   // Ruta comodín: si alguien escribe una URL que no existe,

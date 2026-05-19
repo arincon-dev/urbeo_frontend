@@ -1,0 +1,101 @@
+<!-- Contenedor principal de la pagina de perfil admin -->
+<div class="perfil-admin-container">
+
+  <header class="perfil-admin-header">
+    <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
+    <h1>Perfil Admin</h1>
+  </header>
+
+  <!-- Datos del admin, no editables -->
+  <section class="datos-admin">
+
+    <div class="campo">
+      <label>Nombre</label>
+      <input type="text" [value]="nombre" disabled />
+    </div>
+
+    <div class="campo">
+      <label>Correo</label>
+      <input type="text" [value]="correo" disabled />
+    </div>
+
+  </section>
+
+  <!-- Botones de accion -->
+  <section class="acciones">
+
+    <button class="btn-modificar" (click)="abrirModalPassword()">
+      Modificar password
+    </button>
+
+    <button class="btn-crear-admin" (click)="irCrearAdmin()">
+      Crear nuevo admin
+    </button>
+
+    <button class="btn-ver-usuarios" (click)="irVerUsuarios()">
+      Ver todos los usuarios
+    </button>
+
+    <button class="btn-home" (click)="irHome()">
+      Volver al home
+    </button>
+
+    <button class="btn-cerrar-sesion" (click)="cerrarSesion()">
+      Cerrar sesion
+    </button>
+
+  </section>
+
+</div>
+
+<!-- MODAL CAMBIAR PASSWORD -->
+<div class="modal-overlay" *ngIf="mostrarModalPassword">
+
+  <div class="modal-contenido">
+
+    <h2>Cambiar password</h2>
+
+    <form (ngSubmit)="guardarNuevaPassword()">
+
+      <div class="campo">
+        <label for="passwordActual">Password actual</label>
+        <input
+          id="passwordActual"
+          type="password"
+          [(ngModel)]="passwordActual"
+          name="passwordActual"
+          required />
+      </div>
+
+      <div class="campo">
+        <label for="passwordNueva">Nueva password</label>
+        <input
+          id="passwordNueva"
+          type="password"
+          [(ngModel)]="passwordNueva"
+          name="passwordNueva"
+          required />
+      </div>
+
+      <div class="campo">
+        <label for="passwordConfirmar">Confirmar nueva password</label>
+        <input
+          id="passwordConfirmar"
+          type="password"
+          [(ngModel)]="passwordConfirmar"
+          name="passwordConfirmar"
+          required />
+      </div>
+
+      <p class="error" *ngIf="errorPassword">{{ errorPassword }}</p>
+
+      <div class="modal-botones">
+        <button type="submit">Guardar</button>
+        <button type="button" (click)="cerrarModalPassword()">Cancelar</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
