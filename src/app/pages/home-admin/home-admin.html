@@ -44,9 +44,7 @@
 
   <!-- Lista de incidencias -->
   <div class="lista-incidencias">
-    <button
-      class="tarjeta-incidencia"
-      *ngFor="let incidencia of incidenciasFiltradas"
+    <button class="tarjeta-incidencia" *ngFor="let incidencia of incidenciasFiltradas"
       (click)="abrirDetalle(incidencia)">
 
       <div class="tarjeta-fila">
@@ -147,13 +145,8 @@
 
       <div class="campo">
         <label for="comentario">Comentario</label>
-        <textarea
-          id="comentario"
-          [(ngModel)]="nuevoComentario"
-          name="comentario"
-          placeholder="Escribe tu comentario aqui"
-          rows="4"
-          required>
+        <textarea id="comentario" [(ngModel)]="nuevoComentario" name="comentario"
+          placeholder="Escribe tu comentario aqui" rows="4" required>
         </textarea>
       </div>
 
