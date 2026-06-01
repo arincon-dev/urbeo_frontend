@@ -1,11 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 
 // Interfaz que define como es un usuario en el perfil
 // Por ahora los datos son de prueba, mas adelante vendran del backend
 interface Usuario {
+  id: number;
   dni: string;
   nombre: string;
   correo: string;
@@ -22,6 +25,7 @@ export class PerfilCiudadanoComponent implements OnInit {
   // Datos del usuario que se muestran en la pagina
   // Mas adelante estos datos vienen del backend
   usuario: Usuario = {
+    id: 0,
     dni: '',
     nombre: '',
     correo: ''
@@ -40,26 +44,42 @@ export class PerfilCiudadanoComponent implements OnInit {
   // Empieza vacio porque no hay ningun error al principio
   errorPassword: string = '';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private http:HttpClient) {}
+
+  private readonly platformId = inject(PLATFORM_ID);
 
   // Al cargar el componente, cargamos los datos del usuario
-  // Por ahora usamos datos de prueba
   ngOnInit(): void {
-    // Datos de prueba hasta que conectemos el backend
-    this.usuario = {
-      dni: '12345678A',
-      nombre: 'Ivan Garcia',
-      correo: 'ivan@correo.com'
-    };
+    this.cargarUsuarioPersistido();
+  }
+
+  private cargarUsuarioPersistido(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      const datos = localStorage.getItem('usuarioSesion');
+
+      if (datos) {
+        const usuarioPersistido = JSON.parse(datos) as Partial<Usuario>;
+        this.usuario = {
+          id: usuarioPersistido.id ?? 0,
+          dni: usuarioPersistido.dni ?? '',
+          nombre: usuarioPersistido.nombre ?? '',
+          correo: usuarioPersistido.correo ?? '',
+        };
+      }
+    }
   }
 
   // Abre el modal de cambio de password
   // Limpia los campos y errores por si el usuario lo habia abierto antes
   abrirModalPassword(): void {
+    this.cargarUsuarioPersistido();
+
     this.passwordActual = '';
     this.passwordNueva = '';
     this.passwordConfirmar = '';
-    this.errorPassword = '';
+    this.errorPassword = this.usuario.correo
+      ? ''
+      : 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
     this.mostrarModalPassword = true;
   }
 
@@ -68,33 +88,60 @@ export class PerfilCiudadanoComponent implements OnInit {
     this.mostrarModalPassword = false;
   }
 
-  // Se ejecuta cuando el usuario pulsa Guardar en el modal
-  guardarNuevaPassword(): void {
+ guardarNuevaPassword(): void {
 
-    // Comprobamos que la nueva password y la confirmacion coinciden
-    // Si no coinciden, mostramos un error y no hacemos nada mas
-    if (this.passwordNueva !== this.passwordConfirmar) {
-      this.errorPassword = 'Las passwords no coinciden';
-      return; // return detiene la ejecucion del metodo aqui
-    }
-
-    // Comprobamos que la nueva password tiene al menos 6 caracteres
-    if (this.passwordNueva.length < 6) {
-      this.errorPassword = 'La password debe tener al menos 6 caracteres';
-      return;
-    }
-
-    // Si todo es correcto, mostramos un mensaje en consola
-    // Aqui mas adelante llamaremos al backend para guardar el cambio
-    console.log('Cambiando password...');
-
-    // Cerramos el modal
-    this.cerrarModalPassword();
+  if (!this.usuario.correo) {
+    this.errorPassword = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+    return;
   }
+
+  if (this.passwordNueva !== this.passwordConfirmar) {
+    this.errorPassword = 'Las passwords no coinciden';
+    return;
+  }
+
+  if (this.passwordNueva.length < 6) {
+    this.errorPassword = 'La password debe tener al menos 6 caracteres';
+    return;
+  }
+
+  const payload = {
+    id: this.usuario.id,
+    passwordActual: this.passwordActual,
+    passwordNueva: this.passwordNueva,
+    repetirPasswordNueva: this.passwordConfirmar
+  };
+
+  const params = {
+    correo: this.usuario.correo,
+    password: this.passwordActual
+  };
+
+  this.http.patch(
+    'http://localhost:8080/inicio/modificar-password',
+    payload,
+    { params }
+  ).subscribe({
+
+    next: () => {
+      this.cerrarModalPassword();
+    },
+
+    error: (err) => {
+      this.errorPassword =
+        err?.error?.message ||
+        err?.error?.detail ||
+        'No se ha podido cambiar la contraseña';
+    }
+
+  });
+}
 
   // Cierra la sesion y redirige al inicio
   cerrarSesion(): void {
-    // Aqui mas adelante eliminaremos el token de sesion
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('usuarioSesion');
+    }
     this.router.navigate(['/']);
   }
 

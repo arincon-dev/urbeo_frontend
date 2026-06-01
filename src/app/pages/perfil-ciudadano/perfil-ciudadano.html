@@ -69,6 +69,11 @@
         <form (ngSubmit)="guardarNuevaPassword()">
 
             <div class="campo">
+                <label for="correoUsuario">Correo electrónico</label>
+                <input id="correoUsuario" type="text" [value]="usuario.correo || 'No identificado'" readonly />
+            </div>
+
+            <div class="campo">
                 <label for="passwordActual">Password actual</label>
                 <input id="passwordActual" type="password" [(ngModel)]="passwordActual" name="passwordActual"
                     required />
@@ -89,7 +94,7 @@
             <p class="error" *ngIf="errorPassword">{{ errorPassword }}</p>
 
             <div class="modal-botones">
-                <button type="submit">Guardar</button>
+                <button type="submit" [disabled]="!usuario.correo">Guardar</button>
                 <!-- Cierra el modal sin guardar nada -->
                 <button type="button" (click)="cerrarModalPassword()">Cancelar</button>
             </div>
