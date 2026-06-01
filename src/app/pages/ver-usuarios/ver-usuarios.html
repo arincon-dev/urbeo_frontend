@@ -1,0 +1,89 @@
+<!-- Contenedor principal de la pagina ver usuarios -->
+<div class="ver-usuarios-container">
+
+    <header class="ver-usuarios-header">
+        <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
+        <h1>Usuarios</h1>
+    </header>
+
+    <!-- Filtros de busqueda -->
+    <div class="filtros">
+
+        <!-- Filtro por tipo de usuario -->
+        <div class="filtro-tipo">
+            <button [class.activo]="filtroTipo === 'ciudadano'" (click)="cambiarTipo('ciudadano')">
+                Ciudadanos
+            </button>
+            <button [class.activo]="filtroTipo === 'admin'" (click)="cambiarTipo('admin')">
+                Admins
+            </button>
+        </div>
+
+        <!-- Filtros de texto -->
+        <div class="filtro-texto">
+            <input type="text" [(ngModel)]="filtroDni" (input)="aplicarFiltros()" placeholder="Buscar por DNI" />
+            <input type="text" [(ngModel)]="filtroNombre" (input)="aplicarFiltros()" placeholder="Buscar por nombre" />
+        </div>
+
+    </div>
+
+    <!-- Mensaje cuando no hay usuarios -->
+    <p *ngIf="usuariosPaginados.length === 0">
+        No se encontraron usuarios.
+    </p>
+
+    <!-- Lista de usuarios -->
+    <div class="lista-usuarios">
+
+        <div class="tarjeta-usuario" *ngFor="let usuario of usuariosPaginados">
+
+            <div class="usuario-info">
+                <span class="usuario-nombre">{{ usuario.nombre }}</span>
+                <span class="usuario-dni">{{ usuario.dni }}</span>
+                <span class="usuario-correo">{{ usuario.correo }}</span>
+            </div>
+
+            <div class="usuario-acciones">
+
+                <!-- Indicador de estado activo o inactivo -->
+                <span class="estado-badge" [class.activo]="usuario.activo">
+                    {{ usuario.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+
+                <!-- Boton activar o desactivar segun el estado actual -->
+                <button class="btn-toggle" (click)="toggleEstado(usuario)">
+                    {{ usuario.activo ? 'Desactivar' : 'Activar' }}
+                </button>
+
+                <!-- Boton borrar usuario -->
+                <button class="btn-borrar" (click)="borrarUsuario(usuario)">
+                    Borrar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Paginacion -->
+    <div class="paginacion" *ngIf="totalPaginas > 1">
+
+        <!-- Boton pagina anterior -->
+        <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 1">
+            Anterior
+        </button>
+
+        <!-- Numero de pagina actual sobre el total -->
+        <span>{{ paginaActual }} / {{ totalPaginas }}</span>
+
+        <!-- Boton pagina siguiente -->
+        <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas">
+            Siguiente
+        </button>
+
+    </div>
+
+    <button class="btn-home" (click)="irHome()">Volver al home</button>
+
+</div>

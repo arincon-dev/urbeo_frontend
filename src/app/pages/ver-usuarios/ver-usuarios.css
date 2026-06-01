@@ -1,0 +1,226 @@
+.ver-usuarios-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.ver-usuarios-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.ver-usuarios-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-texto);
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Botones de tipo ciudadano/admin */
+.filtro-tipo {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filtro-tipo button {
+    padding: 0.5rem 1.5rem;
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio-borde);
+    background-color: transparent;
+    color: var(--color-primario);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Clase activo se aplica con [class.activo] en el HTML */
+.filtro-tipo button.activo {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.filtro-tipo button:hover {
+    background-color: var(--color-primario-claro);
+}
+
+.filtro-tipo button.activo:hover {
+    background-color: var(--color-primario-hover);
+}
+
+/* Inputs de busqueda por texto */
+.filtro-texto {
+    display: flex;
+    gap: 1rem;
+}
+
+.filtro-texto input {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 0.9rem;
+    color: var(--color-texto);
+}
+
+.filtro-texto input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+/* Lista de usuarios */
+.lista-usuarios {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Tarjeta de cada usuario */
+.tarjeta-usuario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-suave);
+}
+
+.usuario-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.usuario-nombre {
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.usuario-dni,
+.usuario-correo {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+/* Botones de accion por usuario */
+.usuario-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Badge de estado activo o inactivo */
+.estado-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--color-pendiente);
+    color: var(--color-blanco);
+}
+
+.estado-badge.activo {
+    background-color: var(--color-solucionada);
+}
+
+.btn-toggle {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-primario);
+    border-radius: var(--radio-borde);
+    background-color: transparent;
+    color: var(--color-primario);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-toggle:hover {
+    background-color: var(--color-primario-claro);
+}
+
+.btn-borrar {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-denegada);
+    border-radius: var(--radio-borde);
+    background-color: transparent;
+    color: var(--color-denegada);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-borrar:hover {
+    background-color: #fef2f2;
+}
+
+/* Paginacion */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.paginacion button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.paginacion button:hover:not([disabled]) {
+    background-color: var(--color-primario-claro);
+    border-color: var(--color-primario);
+}
+
+/* Boton deshabilitado cuando estamos en la primera o ultima pagina */
+.paginacion button[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.paginacion span {
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+}
+
+/* Boton volver al home */
+.btn-home {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: transparent;
+    color: var(--color-primario);
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio-borde);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-home:hover {
+    background-color: var(--color-primario-claro);
+}
+
+.logo-header {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
