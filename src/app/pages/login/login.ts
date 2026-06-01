@@ -1,12 +1,15 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
+
 
 @Component({
     selector: 'app-login',
+    imports: [FormsModule],
     templateUrl: './login.html',
-    styleUrl: './login.css',
-    imports: [FormsModule]
+    styleUrl: './login.css'
+    
 })
 export class LoginComponent {
 
@@ -14,21 +17,28 @@ export class LoginComponent {
     correo: string = '';
     password: string = '';
 
-    constructor(private router: Router) { }
+    cargando: boolean = false; // Indica si se esta procesando el inicio
+    error: string = ''; // Mensaje de error a mostrar si el registro falla
+    constructor(private router: Router, private http: HttpClient) { }
 
-    // Se ejecuta cuando el usuario envía el formulario de login
-    // Por ahora navega directamente al home, más adelante validará con el backend
-    irHome(): void {
-        // Aquí más adelante llamaremos al servicio de autenticación
-        console.log('Intentando login con:', this.correo);
-
-        // Navegamos al home ciudadano (la ruta la definiremos cuando creemos esa página)
-        this.router.navigate(['/home']);
-    }
-
-    // Vuelve a la página de inicio
-    volverInicio(): void {
-        this.router.navigate(['/']);
-    }
-
+    iniciarSesion():void {
+        this.error = '';
+        this.cargando = true;
+        const payload = {
+            correo: this.correo,
+            password: this.password
+        };
+        this.http.post("http://localhost:8080/inicio/iniciar-sesion", payload).subscribe({
+            next: () => {
+                this.cargando = false;
+                this.router.navigate(['/home']);
+            },
+            error: (err: HttpErrorResponse) => {
+                this.cargando = false;
+                
+                console.error('Error en el inicio de sesion', err)
+            }
+        });
 }
+}
+    

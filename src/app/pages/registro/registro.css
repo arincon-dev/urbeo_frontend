@@ -48,6 +48,18 @@
   background-color: var(--color-primario-hover);
 }
 
+.registro-container form button[type="submit"]:disabled,
+.login-container form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.mensaje-error {
+  margin: 0.75rem 0;
+  color: var(--color-denegada);
+  font-size: 0.9rem;
+}
+
 /* Boton volver, fuera del formulario */
 .registro-container > button,
 .login-container > button {
