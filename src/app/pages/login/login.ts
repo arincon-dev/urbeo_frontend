@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -22,6 +22,7 @@ export class LoginComponent {
     constructor(private router: Router, private http: HttpClient) { }
 
     private readonly platformId = inject(PLATFORM_ID);
+    private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
     iniciarSesion(): void {
         this.error = '';
@@ -43,19 +44,43 @@ export class LoginComponent {
 
                     localStorage.setItem('usuarioSesion', JSON.stringify(usuarioSesion));
                 }//añadir que si es admin navegue al home admin
+                this.changeDetectorRef.detectChanges();
                 this.router.navigate(['/home']);
             },
             error: (err: HttpErrorResponse) => {
                 this.cargando = false;
-                this.error =
-                    err.error?.message ||
-                    (typeof err.error === 'string' ? err.error : '') ||
-                    'Credenciales incorrectas. Intentalo de nuevo.';
+                this.error = this.obtenerMensajeError(err);
+                this.changeDetectorRef.detectChanges();
 
                 console.error('Error en el inicio de sesion', err)
             }
         });
     }
+
+    private obtenerMensajeError(err: HttpErrorResponse): string {
+        if (err.status === 400 || err.status === 401) {
+            return 'Credenciales incorrectas. Inténtalo de nuevo.';
+        }
+
+        if (typeof err.error === 'string' && err.error.trim().length > 0) {
+            return err.error;
+        }
+
+        if (err.error && typeof err.error === 'object') {
+            const message = (err.error as { message?: unknown; detail?: unknown }).message;
+            if (typeof message === 'string' && message.trim().length > 0) {
+                return message;
+            }
+
+            const detail = (err.error as { message?: unknown; detail?: unknown }).detail;
+            if (typeof detail === 'string' && detail.trim().length > 0) {
+                return detail;
+            }
+        }
+
+        return 'No se pudo iniciar sesion. Intentalo de nuevo.';
+    }
+
     irHome(): void {
         this.router.navigate(['/home']);
     }
