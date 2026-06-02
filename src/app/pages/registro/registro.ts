@@ -29,15 +29,39 @@ export class RegistroComponent {
     // Se ejecuta cuando el usuario envía el formulario
     registrar(): void {
         this.error = '';
+
+        const dni = this.dni.trim();
+        const nombre = this.nombre.trim();
+        const primerApellido = this.primerApellido.trim();
+        const segundoApellido = this.segundoApellido.trim();
+        const correo = this.correo.trim();
+        const password = this.password.trim();
+
+        if (!dni || !nombre || !primerApellido || !correo || !password) {
+            this.error = 'Completa todos los campos obligatorios antes de registrarte.';
+            return;
+        }
+
+        const dniRegex = /^\d{8}[A-Z]$/;
+        if (!dniRegex.test(dni)) {
+            this.error = 'El DNI debe tener 8 números y una letra mayúscula. Ej: 12345678A';
+            return;
+        }
+
+        if (password.length < 6) {
+            this.error = 'La password debe tener al menos 6 caracteres.';
+            return;
+        }
+
         this.cargando = true;
 
         const payload = {
-            dni: this.dni,
-            nombre: this.nombre,
-            primerApellido: this.primerApellido,
-            segundoApellido: this.segundoApellido,
-            correo: this.correo,
-            password: this.password
+            dni,
+            nombre,
+            primerApellido,
+            segundoApellido: segundoApellido || null,
+            correo,
+            password
         };
         this.http.post("http://localhost:8080/inicio/registro", payload).subscribe({
             next: () => {

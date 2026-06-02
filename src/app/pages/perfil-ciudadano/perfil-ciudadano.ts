@@ -44,7 +44,7 @@ export class PerfilCiudadanoComponent implements OnInit {
   // Empieza vacio porque no hay ningun error al principio
   errorPassword: string = '';
 
-  constructor(private router: Router, private http:HttpClient) {}
+  constructor(private router: Router, private http: HttpClient) { }
 
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -88,54 +88,54 @@ export class PerfilCiudadanoComponent implements OnInit {
     this.mostrarModalPassword = false;
   }
 
- guardarNuevaPassword(): void {
+  guardarNuevaPassword(): void {
 
-  if (!this.usuario.correo) {
-    this.errorPassword = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
-    return;
-  }
-
-  if (this.passwordNueva !== this.passwordConfirmar) {
-    this.errorPassword = 'Las passwords no coinciden';
-    return;
-  }
-
-  if (this.passwordNueva.length < 6) {
-    this.errorPassword = 'La password debe tener al menos 6 caracteres';
-    return;
-  }
-
-  const payload = {
-    id: this.usuario.id,
-    passwordActual: this.passwordActual,
-    passwordNueva: this.passwordNueva,
-    repetirPasswordNueva: this.passwordConfirmar
-  };
-
-  const params = {
-    correo: this.usuario.correo,
-    password: this.passwordActual
-  };
-
-  this.http.patch(
-    'http://localhost:8080/inicio/modificar-password',
-    payload,
-    { params }
-  ).subscribe({
-
-    next: () => {
-      this.cerrarModalPassword();
-    },
-
-    error: (err) => {
-      this.errorPassword =
-        err?.error?.message ||
-        err?.error?.detail ||
-        'No se ha podido cambiar la contraseña';
+    if (!this.usuario.correo) {
+      this.errorPassword = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+      return;
     }
 
-  });
-}
+    if (this.passwordNueva !== this.passwordConfirmar) {
+      this.errorPassword = 'Las passwords no coinciden';
+      return;
+    }
+
+    if (this.passwordNueva.length < 6) {
+      this.errorPassword = 'La password debe tener al menos 6 caracteres';
+      return;
+    }
+
+    const payload = {
+      id: this.usuario.id,
+      passwordActual: this.passwordActual,
+      passwordNueva: this.passwordNueva,
+      repetirPasswordNueva: this.passwordConfirmar
+    };
+
+    const params = {
+      correo: this.usuario.correo,
+      password: this.passwordActual
+    };
+
+    this.http.patch(
+      'http://localhost:8080/inicio/modificar-password',
+      payload,
+      { params }
+    ).subscribe({
+
+      next: () => {
+        this.cerrarModalPassword();
+      },
+
+      error: (err) => {
+        this.errorPassword =
+          err?.error?.message ||
+          err?.error?.detail ||
+          'No se ha podido cambiar la contraseña';
+      }
+
+    });
+  }
 
   // Cierra la sesion y redirige al inicio
   cerrarSesion(): void {
@@ -150,17 +150,55 @@ export class PerfilCiudadanoComponent implements OnInit {
     this.router.navigate(['/home']);
   }
 
+  mostrarModalEliminarCuenta: boolean = false;
+  password: string = '';
+  error: string = '';
+  abrirModalEliminarCuenta(): void {
+    this.cargarUsuarioPersistido();
+    this.error = '';
+    this.mostrarModalEliminarCuenta = true;
+    this.password = '';
+  }
+  cerrarModalEliminarCuenta(): void {
+    this.mostrarModalEliminarCuenta = false;
+  }
   // Elimina la cuenta del usuario
   eliminarCuenta(): void {
-    // Pedimos confirmacion antes de hacer algo irreversible
-    // confirm() es una funcion del navegador que muestra un dialogo de si/no
-    const confirmado = confirm('¿Estas seguro de que quieres eliminar tu cuenta? Esta accion no se puede deshacer.');
-
-    if (confirmado) {
-      // Aqui mas adelante llamaremos al backend para eliminar la cuenta
-      console.log('Eliminando cuenta...');
-      this.router.navigate(['/']);
+    if (!this.usuario.correo) {
+      this.error = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+      return;
     }
-  }
 
+    if (!this.password) {
+      this.error = 'Introduce tu contraseña para confirmar.';
+      return;
+    }
+
+    this.error = '';
+
+    this.http.delete('http://localhost:8080/inicio/eliminar-cuenta', {
+      params: {
+        correo: this.usuario.correo,
+        password: this.password,
+        idUsuario: String(this.usuario.id)
+      }
+    }).subscribe({
+      next: () => {
+        this.cerrarModalEliminarCuenta();
+        if (isPlatformBrowser(this.platformId)) {
+          localStorage.removeItem('usuarioSesion');
+        }
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        this.error = err?.error?.message || err?.error?.detail || 'No se pudo eliminar la cuenta';
+      }
+    });
+
+
+
+  }
 }
+
+
+

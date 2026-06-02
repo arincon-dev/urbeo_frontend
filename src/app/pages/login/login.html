@@ -23,7 +23,9 @@
     </form>
 
     <!-- Mensaje de error que aparece si las credenciales son incorrectas -->
-    <p class="error" *ngIf="errorLogin">{{ errorLogin }}</p>
+    @if (error) {
+        <p class="error">{{ error }}</p>
+    }
 
     <button (click)="volverInicio()">Volver al inicio</button>
 

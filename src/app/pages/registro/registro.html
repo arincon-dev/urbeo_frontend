@@ -26,7 +26,7 @@
         </div>
         <div class="campo">
             <label for="segundoApellido">Segundo apellido</label>
-            <input id="segundoApellido" type="text" [(ngModel)]="segundoApellido" name="segundoApellido"/>
+            <input id="segundoApellido" type="text" [(ngModel)]="segundoApellido" name="segundoApellido" />
         </div>
 
         <!-- Campo correo -->
@@ -52,9 +52,6 @@
 
     </form>
     
-    <!-- Mensaje de error del formulario -->
-    <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
-
     <!-- Botón para volver al inicio, fuera del formulario -->
     <button (click)="volverInicio()">Volver al inicio</button>
 

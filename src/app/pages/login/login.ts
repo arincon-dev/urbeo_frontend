@@ -47,6 +47,10 @@ export class LoginComponent {
             },
             error: (err: HttpErrorResponse) => {
                 this.cargando = false;
+                this.error =
+                    err.error?.message ||
+                    (typeof err.error === 'string' ? err.error : '') ||
+                    'Credenciales incorrectas. Intentalo de nuevo.';
 
                 console.error('Error en el inicio de sesion', err)
             }
