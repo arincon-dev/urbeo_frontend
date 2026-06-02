@@ -51,6 +51,9 @@
         </button>
 
     </form>
+    
+    <!-- Mensaje de error del formulario -->
+    <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
 
     <!-- Botón para volver al inicio, fuera del formulario -->
     <button (click)="volverInicio()">Volver al inicio</button>

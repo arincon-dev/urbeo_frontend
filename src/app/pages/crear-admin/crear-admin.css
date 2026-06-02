@@ -1,0 +1,77 @@
+.crear-admin-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.crear-admin-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.crear-admin-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+/* Formulario con fondo blanco y sombra */
+form {
+  background-color: var(--color-blanco);
+  padding: 1.5rem;
+  border-radius: var(--radio-borde-grande);
+  box-shadow: var(--sombra-suave);
+  margin-bottom: 1rem;
+}
+
+/* Boton de envio del formulario */
+form button[type="submit"] {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: var(--radio-borde);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+form button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Boton volver al home */
+.btn-home {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-home:hover {
+  background-color: var(--color-primario-claro);
+}
+
+/* Mensaje de exito en verde */
+.exito {
+  color: var(--color-solucionada);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.logo-header {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}

@@ -1,0 +1,164 @@
+<!-- Contenedor principal del home del admin -->
+<div class="home-admin-container">
+
+  <header class="home-admin-header">
+
+    <!-- Logo pequeño -->
+    <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
+
+    <!-- Boton de perfil en la esquina -->
+    <button class="btn-perfil" (click)="irPerfil()">Mi perfil</button>
+
+  </header>
+
+  <h1>Incidencias del municipio</h1>
+
+  <!-- Barra de filtros -->
+  <div class="filtros">
+
+    <select [(ngModel)]="filtroEstado" (change)="aplicarFiltros()" name="estado">
+      <option value="">Todos los estados</option>
+      <option value="En tramite">En tramite</option>
+      <option value="Solucionada">Solucionada</option>
+      <option value="Denegada">Denegada</option>
+    </select>
+
+    <select [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()" name="categoria">
+      <option value="">Todas las categorias</option>
+      <option *ngFor="let categoria of categorias" [value]="categoria">
+        {{ categoria }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="filtroOrden" (change)="aplicarFiltros()" name="orden">
+      <option value="reciente">Mas recientes primero</option>
+      <option value="antigua">Mas antiguas primero</option>
+    </select>
+
+  </div>
+
+  <!-- Mensaje cuando no hay resultados -->
+  <p *ngIf="incidenciasFiltradas.length === 0">
+    No hay incidencias con los filtros seleccionados.
+  </p>
+
+  <!-- Lista de incidencias -->
+  <div class="lista-incidencias">
+    <button class="tarjeta-incidencia" *ngFor="let incidencia of incidenciasFiltradas"
+      (click)="abrirDetalle(incidencia)">
+
+      <div class="tarjeta-fila">
+        <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
+        <span [ngClass]="obtenerClaseEstado(incidencia.estado)">
+          {{ incidencia.estado }}
+        </span>
+      </div>
+
+      <div class="tarjeta-fila">
+        <span class="incidencia-ubicacion">{{ incidencia.ubicacion }}</span>
+        <span class="incidencia-fecha">
+          {{ incidencia.fechaCreacion | date:'dd/MM/yyyy' }}
+        </span>
+      </div>
+
+    </button>
+  </div>
+
+</div>
+
+<!-- MODAL DE DETALLE DE INCIDENCIA (vista admin) -->
+<div class="modal-overlay" *ngIf="mostrarModalDetalle && incidenciaSeleccionada">
+
+  <div class="modal-contenido">
+
+    <h2>Detalle de incidencia</h2>
+
+    <div class="campo-info">
+      <label>Ciudadano</label>
+      <p>{{ incidenciaSeleccionada.nombreCiudadano }}</p>
+    </div>
+
+    <div class="campo-info">
+      <label>Categoria</label>
+      <p>{{ incidenciaSeleccionada.categoria }}</p>
+    </div>
+
+    <div class="campo-info">
+      <label>Ubicacion</label>
+      <p>{{ incidenciaSeleccionada.ubicacion }}</p>
+    </div>
+
+    <div class="campo-info">
+      <label>Descripcion</label>
+      <p>{{ incidenciaSeleccionada.descripcion }}</p>
+    </div>
+
+    <div class="campo-info">
+      <label>Fecha de creacion</label>
+      <p>{{ incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy' }}</p>
+    </div>
+
+    <!-- Selector de estado, solo el admin puede cambiar esto -->
+    <div class="campo">
+      <label for="nuevoEstado">Cambiar estado</label>
+      <select id="nuevoEstado" [(ngModel)]="nuevoEstado" name="nuevoEstado">
+        <option value="En tramite">En tramite</option>
+        <option value="Solucionada">Solucionada</option>
+        <option value="Denegada">Denegada</option>
+      </select>
+    </div>
+
+    <!-- Cronologia de comentarios -->
+    <div class="cronologia">
+      <h3>Cronologia</h3>
+
+      <p *ngIf="incidenciaSeleccionada.comentarios.length === 0">
+        No hay comentarios todavia.
+      </p>
+
+      <div class="comentario" *ngFor="let comentario of incidenciaSeleccionada.comentarios">
+        <p class="comentario-texto">{{ comentario.texto }}</p>
+        <span class="comentario-fecha">{{ comentario.fecha | date:'dd/MM/yyyy' }}</span>
+      </div>
+
+    </div>
+
+    <!-- Botones del modal -->
+    <div class="modal-botones">
+      <button class="btn-guardar" (click)="guardarCambios()">Guardar cambios</button>
+      <button (click)="abrirModalComentario()">Añadir comentario</button>
+      <button (click)="cerrarDetalle()">Cerrar</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL DE AÑADIR COMENTARIO -->
+<div class="modal-overlay" *ngIf="mostrarModalComentario">
+
+  <div class="modal-contenido">
+
+    <h2>Añadir comentario</h2>
+
+    <form (ngSubmit)="guardarComentario()">
+
+      <div class="campo">
+        <label for="comentario">Comentario</label>
+        <textarea id="comentario" [(ngModel)]="nuevoComentario" name="comentario"
+          placeholder="Escribe tu comentario aqui" rows="4" required>
+        </textarea>
+      </div>
+
+      <p class="error" *ngIf="errorComentario">{{ errorComentario }}</p>
+
+      <div class="modal-botones">
+        <button type="submit">Guardar</button>
+        <button type="button" (click)="cerrarModalComentario()">Cancelar</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

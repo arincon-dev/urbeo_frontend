@@ -14,9 +14,8 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent {
 
-    // Variables enlazadas con los inputs del formulario
-    correo: string = '';
-    password: string = '';
+  correo: string = '';
+  password: string = '';
 
     cargando: boolean = false; // Indica si se esta procesando el inicio
     error: string = ''; // Mensaje de error a mostrar si el registro falla
