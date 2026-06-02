@@ -42,7 +42,7 @@ export class LoginComponent {
                     };
 
                     localStorage.setItem('usuarioSesion', JSON.stringify(usuarioSesion));
-                }
+                }//añadir que si es admin navegue al home admin
                 this.router.navigate(['/home']);
             },
             error: (err: HttpErrorResponse) => {
