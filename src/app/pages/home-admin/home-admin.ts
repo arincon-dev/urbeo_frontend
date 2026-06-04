@@ -1,14 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
+import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
+import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO } from '../../models/incidencia.models';
+import { PLATFORM_ID, inject } from '@angular/core';
 
 // Interfaz para los comentarios de cada incidencia
-interface Comentario {
-  texto: string;
-  fecha: Date;
-}
-
 // Interfaz que define como es una incidencia en la vista del admin
 // Incluye el nombre del ciudadano que la creo, que el ciudadano no ve
 interface Incidencia {
@@ -17,9 +16,9 @@ interface Incidencia {
   ubicacion: string;
   descripcion: string;
   estado: string;
-  fechaCreacion: Date;
+  fechaCreacion: string;
   nombreCiudadano: string;
-  comentarios: Comentario[];
+  idEstadoActual: number | null;
 }
 
 @Component({
@@ -39,12 +38,13 @@ export class HomeAdminComponent implements OnInit {
   incidenciasFiltradas: Incidencia[] = [];
 
   // Categorias unicas extraidas de las incidencias para el filtro
-  categorias: string[] = [];
+  categorias: CategoriaDTO[] = [];
+  estados: EstadoDTO[] = [];
 
   // Valores de los tres filtros
   // Por defecto mostramos las que estan en tramite ordenadas por mas reciente
-  filtroEstado: string = 'En tramite';
-  filtroCategoria: string = '';
+  filtroEstado: string = 'enTramite';
+  filtroCategoria: number | null = null;
   filtroOrden: string = 'reciente';
 
   // Variables del modal de detalle
@@ -57,97 +57,82 @@ export class HomeAdminComponent implements OnInit {
   nuevoComentario: string = '';
   errorComentario: string = '';
 
-  constructor(private router: Router) {}
+  cargando: boolean = false;
+  error: string = '';
+  private readonly platformId = inject(PLATFORM_ID);
+
+  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService) {}
 
   ngOnInit(): void {
-    this.cargarIncidencias();
+    this.cargarCatalogos();
   }
 
-  // Carga los datos de prueba
-  // Mas adelante esto sera una llamada al backend
-  cargarIncidencias(): void {
-    this.todasLasIncidencias = [
-      {
-        id: 1,
-        categoria: 'Bache',
-        ubicacion: 'Calle Mayor 5',
-        descripcion: 'Bache grande en el carril derecho.',
-        estado: 'En tramite',
-        fechaCreacion: new Date('2025-05-01'),
-        nombreCiudadano: 'Ivan Garcia',
-        comentarios: []
+  cargarCatalogos(): void {
+    this.cargando = true;
+    this.error = '';
+
+    forkJoin({
+      categorias: this.registroIncidenciaService.listarCategorias(),
+      estados: this.registroIncidenciaService.listarEstados(),
+    }).subscribe({
+      next: ({ categorias, estados }) => {
+        this.categorias = categorias;
+        this.estados = estados;
+        this.aplicarFiltros();
       },
-      {
-        id: 2,
-        categoria: 'Farola rota',
-        ubicacion: 'Av. Principal 12',
-        descripcion: 'Farola sin luz desde hace tres dias.',
-        estado: 'En tramite',
-        fechaCreacion: new Date('2025-05-02'),
-        nombreCiudadano: 'Maria Lopez',
-        comentarios: []
-      },
-      {
-        id: 3,
-        categoria: 'Basura',
-        ubicacion: 'Plaza Central',
-        descripcion: 'Contenedores desbordados.',
-        estado: 'Solucionada',
-        fechaCreacion: new Date('2025-04-28'),
-        nombreCiudadano: 'Carlos Ruiz',
-        comentarios: [
-          {
-            texto: 'Resuelto por el equipo de limpieza.',
-            fecha: new Date('2025-04-30')
-          }
-        ]
+      error: () => {
+        this.error = 'No se pudieron cargar los catalogos de incidencias.';
+        this.cargando = false;
       }
-    ];
-
-    // Extraemos las categorias unicas para el desplegable de filtros
-    // Set elimina automaticamente los duplicados
-    // Array.from convierte el Set de vuelta a un array normal
-    this.categorias = Array.from(
-      new Set(this.todasLasIncidencias.map(i => i.categoria))
-    );
-
-    // Aplicamos los filtros por defecto al cargar la pagina
-    this.aplicarFiltros();
+    });
   }
 
   // Filtra y ordena la lista segun los valores de los tres filtros
   aplicarFiltros(): void {
+    this.cargando = true;
+    this.error = '';
 
-    // Empezamos con todas las incidencias y vamos reduciendo
-    let resultado = [...this.todasLasIncidencias];
+    const peticiones = this.construirPeticionesFiltro();
 
-    // Si hay un estado seleccionado filtramos por ese estado
-    if (this.filtroEstado) {
-      resultado = resultado.filter(i => i.estado === this.filtroEstado);
-    }
+    forkJoin(peticiones).subscribe({
+      next: (lotes) => {
+        const incidenciasUnicas = new Map<number, IncidenciaDTO>();
+        lotes.flat().forEach((incidencia) => incidenciasUnicas.set(incidencia.id, incidencia));
 
-    // Si hay una categoria seleccionada filtramos por esa categoria
-    if (this.filtroCategoria) {
-      resultado = resultado.filter(i => i.categoria === this.filtroCategoria);
-    }
+        const incidencias = Array.from(incidenciasUnicas.values());
 
-    // Ordenamos por fecha segun el filtro de orden
-    resultado.sort((a, b) => {
-      if (this.filtroOrden === 'reciente') {
-        // Restamos timestamps para ordenar de mas nuevo a mas antiguo
-        return b.fechaCreacion.getTime() - a.fechaCreacion.getTime();
-      } else {
-        return a.fechaCreacion.getTime() - b.fechaCreacion.getTime();
+        if (incidencias.length === 0) {
+          this.todasLasIncidencias = [];
+          this.incidenciasFiltradas = [];
+          this.cargando = false;
+          return;
+        }
+
+        forkJoin(incidencias.map((incidencia) => this.registroIncidenciaService.obtenerUltimoRegistro(incidencia.id))).subscribe({
+          next: (ultimosRegistros) => {
+            this.todasLasIncidencias = this.mapearIncidencias(incidencias, ultimosRegistros);
+            this.incidenciasFiltradas = this.ordenarIncidencias(this.todasLasIncidencias);
+            this.cargando = false;
+          },
+          error: () => {
+            this.error = 'No se pudieron cargar los estados actuales de las incidencias.';
+            this.cargando = false;
+          }
+        });
+      },
+      error: () => {
+        this.error = 'No se pudieron cargar las incidencias.';
+        this.cargando = false;
       }
     });
-
-    this.incidenciasFiltradas = resultado;
   }
 
   // Abre el modal de detalle con la incidencia que se ha pulsado
   abrirDetalle(incidencia: Incidencia): void {
     this.incidenciaSeleccionada = incidencia;
     this.nuevoEstado = incidencia.estado;
+    this.nuevoComentario = '';
+    this.errorComentario = '';
     this.mostrarModalDetalle = true;
   }
 
@@ -160,11 +145,38 @@ export class HomeAdminComponent implements OnInit {
   // Guarda el nuevo estado de la incidencia seleccionada
   guardarCambios(): void {
     if (this.incidenciaSeleccionada) {
-      this.incidenciaSeleccionada.estado = this.nuevoEstado;
-      console.log('Estado actualizado:', this.nuevoEstado);
-      this.cerrarDetalle();
-      // Volvemos a filtrar para que la lista refleje el nuevo estado
-      this.aplicarFiltros();
+      const idUsuarioAdmin = this.obtenerUsuarioId();
+      if (idUsuarioAdmin === null) {
+        this.errorComentario = 'No se pudo identificar el usuario administrador.';
+        return;
+      }
+
+      const estadoSeleccionado = this.estados.find((estado) => estado.nombre === this.nuevoEstado);
+      const idEstadoNuevo = estadoSeleccionado?.id ?? this.incidenciaSeleccionada.idEstadoActual;
+
+      if (idEstadoNuevo == null) {
+        this.errorComentario = 'No se pudo resolver el estado seleccionado.';
+        return;
+      }
+
+      const comentario = this.nuevoComentario.trim();
+
+      this.registroIncidenciaService.crearRegistro(idUsuarioAdmin, {
+        idIncidencia: this.incidenciaSeleccionada.id,
+        idUsuario: idUsuarioAdmin,
+        idEstado: idEstadoNuevo,
+        descripcion: this.incidenciaSeleccionada.descripcion,
+        imagen: null,
+        comentarioAdmin: comentario.length > 0 ? comentario : null,
+      }).subscribe({
+        next: () => {
+          this.cerrarDetalle();
+          this.aplicarFiltros();
+        },
+        error: () => {
+          this.errorComentario = 'No se pudo guardar el cambio de estado.';
+        }
+      });
     }
   }
 
@@ -187,27 +199,111 @@ export class HomeAdminComponent implements OnInit {
       return;
     }
 
-    this.incidenciaSeleccionada?.comentarios.push({
-      texto: this.nuevoComentario,
-      fecha: new Date()
-    });
-
     this.cerrarModalComentario();
   }
 
   // Devuelve la clase CSS segun el estado de la incidencia
   obtenerClaseEstado(estado: string): string {
-    switch (estado) {
-      case 'Solucionada': return 'estado-solucionada';
-      case 'Denegada': return 'estado-denegada';
-      case 'En tramite': return 'estado-en-tramite';
-      default: return 'estado-pendiente';
+    const estadoNormalizado = estado.toLowerCase();
+
+    if (estadoNormalizado.includes('resuelta') || estadoNormalizado.includes('solucionada')) {
+      return 'estado-solucionada';
     }
+
+    if (estadoNormalizado.includes('denegada') || estadoNormalizado.includes('cancelada')) {
+      return 'estado-denegada';
+    }
+
+    if (estadoNormalizado.includes('tramite')) {
+      return 'estado-en-tramite';
+    }
+
+    return 'estado-pendiente';
   }
 
   // Navega al perfil del admin
   irPerfil(): void {
     this.router.navigate(['/perfil-admin']);
+  }
+
+  private construirPeticionesFiltro() {
+    const idEstadoSeleccionado = this.obtenerIdEstadoFiltro();
+    const enTramiteSeleccionado = this.filtroEstado === 'enTramite';
+
+    if (this.filtroEstado === 'todos') {
+      return [
+        this.registroIncidenciaService.listarIncidenciasConFiltros(this.filtroCategoria ?? undefined, undefined, undefined, undefined, true),
+        this.registroIncidenciaService.listarIncidenciasConFiltros(this.filtroCategoria ?? undefined, undefined, undefined, undefined, false),
+      ];
+    }
+
+    return [
+      this.registroIncidenciaService.listarIncidenciasConFiltros(
+        this.filtroCategoria ?? undefined,
+        idEstadoSeleccionado ?? undefined,
+        undefined,
+        undefined,
+        enTramiteSeleccionado,
+      ),
+    ];
+  }
+
+  private mapearIncidencias(
+    incidencias: IncidenciaDTO[],
+    ultimosRegistros: Array<IncidenciaRegistroDTO | null>,
+  ): Incidencia[] {
+    const categoriasMap = new Map<number, string>();
+    this.categorias.forEach((categoria) => categoriasMap.set(categoria.id, categoria.nombre));
+
+    const estadosMap = new Map<number, string>();
+    this.estados.forEach((estado) => estadosMap.set(estado.id, estado.nombre));
+
+    return incidencias.map((incidencia, index) => {
+      const ultimoRegistro = ultimosRegistros[index];
+      return {
+        id: incidencia.id,
+        categoria: categoriasMap.get(incidencia.idCategoria) ?? 'Sin categoria',
+        ubicacion: incidencia.ubicacion,
+        descripcion: ultimoRegistro?.descripcion ?? 'Sin descripcion',
+        estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Sin estado') : 'Sin estado',
+        fechaCreacion: ultimoRegistro?.fecha ?? '',
+        nombreCiudadano: `Usuario #${incidencia.idUsuarioCreacion}`,
+        idEstadoActual: ultimoRegistro?.idEstado ?? null,
+      };
+    });
+  }
+
+  private ordenarIncidencias(incidencias: Incidencia[]): Incidencia[] {
+    const resultado = [...incidencias];
+    resultado.sort((a, b) => {
+      const fechaA = a.fechaCreacion ? new Date(a.fechaCreacion).getTime() : 0;
+      const fechaB = b.fechaCreacion ? new Date(b.fechaCreacion).getTime() : 0;
+      return this.filtroOrden === 'reciente' ? fechaB - fechaA : fechaA - fechaB;
+    });
+    return resultado;
+  }
+
+  private obtenerIdEstadoFiltro(): number | null {
+    if (this.filtroEstado === 'todos' || this.filtroEstado === 'enTramite') {
+      return null;
+    }
+
+    const idEstado = Number(this.filtroEstado);
+    return Number.isNaN(idEstado) ? null : idEstado;
+  }
+
+  private obtenerUsuarioId(): number | null {
+    if (!isPlatformBrowser(this.platformId)) {
+      return null;
+    }
+
+    const datos = localStorage.getItem('usuarioSesion');
+    if (!datos) {
+      return null;
+    }
+
+    const usuario = JSON.parse(datos) as { id?: number };
+    return typeof usuario.id === 'number' ? usuario.id : null;
   }
 
 }

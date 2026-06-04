@@ -5,8 +5,11 @@
     <h1>Historico de incidencias</h1>
   </header>
 
+  <p *ngIf="cargando">Cargando historico...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
   <!-- Mensaje cuando no hay incidencias -->
-  <p *ngIf="incidencias.length === 0">No tienes incidencias pasadas.</p>
+  <p *ngIf="!cargando && !error && incidencias.length === 0">No tienes incidencias pasadas.</p>
 
   <!-- Lista de incidencias -->
   <div class="lista-incidencias">
@@ -15,7 +18,7 @@
     <button
       class="tarjeta-incidencia"
       *ngFor="let incidencia of incidencias"
-      (click)="abrirDetalle(incidencia)">
+      (click)="irDetalle(incidencia.id)">
 
       <div class="tarjeta-fila">
         <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
@@ -34,101 +37,5 @@
   </div>
 
   <button class="btn-home" (click)="irHome()">Volver al home</button>
-
-</div>
-
-<!-- MODAL DE DETALLE DE INCIDENCIA -->
-<!-- Solo se muestra cuando mostrarModalDetalle es true y hay una incidencia seleccionada -->
-<div class="modal-overlay" *ngIf="mostrarModalDetalle && incidenciaSeleccionada">
-
-  <div class="modal-contenido">
-
-    <h2>Detalle de incidencia</h2>
-
-    <!-- Informacion de la incidencia -->
-    <div class="campo-info">
-      <label>Categoria</label>
-      <p>{{ incidenciaSeleccionada.categoria }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Ubicacion</label>
-      <p>{{ incidenciaSeleccionada.ubicacion }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Descripcion</label>
-      <p>{{ incidenciaSeleccionada.descripcion }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Estado</label>
-      <p [ngClass]="obtenerClaseEstado(incidenciaSeleccionada.estado)">
-        {{ incidenciaSeleccionada.estado }}
-      </p>
-    </div>
-
-    <div class="campo-info">
-      <label>Fecha de creacion</label>
-      <p>{{ incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy' }}</p>
-    </div>
-
-    <!-- Cronologia de comentarios -->
-    <div class="cronologia">
-      <h3>Cronologia</h3>
-
-      <p *ngIf="incidenciaSeleccionada.comentarios.length === 0">
-        No hay comentarios todavia.
-      </p>
-
-      <div class="comentario" *ngFor="let comentario of incidenciaSeleccionada.comentarios">
-        <p class="comentario-texto">{{ comentario.texto }}</p>
-        <span class="comentario-fecha">{{ comentario.fecha | date:'dd/MM/yyyy' }}</span>
-      </div>
-
-    </div>
-
-    <!-- Botones del modal -->
-    <div class="modal-botones">
-      <button (click)="abrirModalComentario()">Añadir comentario</button>
-      <button (click)="cerrarDetalle()">Cerrar</button>
-    </div>
-
-  </div>
-
-</div>
-
-<!-- MODAL DE AÑADIR COMENTARIO -->
-<!-- Este modal se abre encima del modal de detalle -->
-<div class="modal-overlay" *ngIf="mostrarModalComentario">
-
-  <div class="modal-contenido">
-
-    <h2>Añadir comentario</h2>
-
-    <form (ngSubmit)="guardarComentario()">
-
-      <div class="campo">
-        <label for="comentario">Comentario</label>
-        <textarea
-          id="comentario"
-          [(ngModel)]="nuevoComentario"
-          name="comentario"
-          placeholder="Escribe tu comentario aqui"
-          rows="4"
-          required>
-        </textarea>
-      </div>
-
-      <p class="error" *ngIf="errorComentario">{{ errorComentario }}</p>
-
-      <div class="modal-botones">
-        <button type="submit">Guardar</button>
-        <button type="button" (click)="cerrarModalComentario()">Cancelar</button>
-      </div>
-
-    </form>
-
-  </div>
 
 </div>
