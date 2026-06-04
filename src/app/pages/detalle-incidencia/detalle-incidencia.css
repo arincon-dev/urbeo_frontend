@@ -1,24 +1,21 @@
-.perfil-container,
-.crear-incidencia-container {
-  max-width: 600px;
+.detalle-container {
+  max-width: 760px;
   margin: 0 auto;
   padding: 2rem;
 }
 
-.perfil-container header,
-.crear-incidencia-container header {
+.detalle-container header {
   margin-bottom: 2rem;
 }
 
-.perfil-container header h1,
-.crear-incidencia-container header h1 {
+.detalle-container header h1 {
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-texto);
 }
 
-.datos-usuario,
-.crear-incidencia-container form {
+.detalle-card,
+.historial {
   background-color: var(--color-blanco);
   padding: 1.5rem;
   border-radius: var(--radio-borde-grande);
@@ -26,14 +23,30 @@
   margin-bottom: 1.5rem;
 }
 
+.historial h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.registro {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.registro p {
+  margin-bottom: 0.3rem;
+}
+
 .acciones {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
 }
 
 .acciones button {
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   border-radius: var(--radio-borde);
   font-size: 0.95rem;
   font-weight: 600;
@@ -41,15 +54,54 @@
   transition: background-color 0.2s;
 }
 
+.btn-eliminar {
+  background-color: var(--color-denegada);
+  color: var(--color-blanco);
+  border: none;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+}
+
+.btn-home {
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+
+.btn-home:hover {
+  background-color: var(--color-primario-claro);
+}
+
+.campo-info {
+  margin-bottom: 0.9rem;
+}
+
+.campo-info label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.campo-info p {
+  color: var(--color-texto);
+  font-size: 0.95rem;
+}
+
 .btn-modificar,
-.crear-incidencia-container button[type="submit"] {
+.detalle-container button[type="submit"] {
   background-color: var(--color-primario);
   color: var(--color-blanco);
   border: none;
 }
 
 .btn-modificar:hover,
-.crear-incidencia-container button[type="submit"]:hover {
+.detalle-container button[type="submit"]:hover {
   background-color: var(--color-primario-hover);
 }
 
@@ -63,14 +115,4 @@
 .btn-home:hover,
 .btn-cerrar-sesion:hover {
   background-color: var(--color-primario-claro);
-}
-
-.btn-eliminar {
-  background-color: transparent;
-  color: var(--color-denegada);
-  border: 2px solid var(--color-denegada);
-}
-
-.btn-eliminar:hover {
-  background-color: #fef2f2;
 }

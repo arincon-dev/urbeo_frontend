@@ -1,38 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
-import { HttpClient } from '@angular/common/http';
-
-export interface IncidenciaDTO {
-  id: number;
-  idUsuarioCreacion: number;
-  ubicacion: string;
-  idCategoria: number;
-}
-
-export interface IncidenciaRegistroDTO {
-  id: number;
-  idIncidencia: number;
-  fecha: string; // viene como string desde Spring
-  idUsuario: number;
-  idEstado: number;
-  descripcion: string;
-  imagen: string | null; // byte[] → base64 string
-  comentarioAdmin: string | null;
-}
+import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO } from '../../models/incidencia.models';
 
 @Component({
   selector: 'app-detalle-incidencia',
   templateUrl: './detalle-incidencia.html',
   styleUrl: './detalle-incidencia.css',
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule]
 })
 
 export class DetalleIncidenciaComponent implements OnInit {
 
-  incidencia!: IncidenciaDTO;
+  incidencia: IncidenciaDTO | null = null;
 
   estadoActual: IncidenciaRegistroDTO | null = null;
 
@@ -42,7 +24,12 @@ export class DetalleIncidenciaComponent implements OnInit {
   error = '';
   idIncidencia!: number;
 
-  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService, private http: HttpClient) {
+  categoriaNombre: string = '';
+  estadoNombreActual: string = '';
+  descripcionActual: string = '';
+  private estadosMap = new Map<number, string>();
+
+  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService) {
   }
 
   ngOnInit(): void {
@@ -62,26 +49,29 @@ export class DetalleIncidenciaComponent implements OnInit {
   private cargarDatos(idIncidencia: number): void {
     this.cargando = true;
 
-    this.registroSvc.obtenerIncidencia(idIncidencia).subscribe({
-      next: (inc) => {
-        this.incidencia = inc;
-      }, 
-      error: () => {
-        this.error = 'Error cargando incidencia';
-      }
-    });
+    forkJoin({
+      incidencia: this.registroSvc.obtenerIncidencia(idIncidencia),
+      registros: this.registroSvc.obtenerRegistros(idIncidencia),
+      categorias: this.registroSvc.listarCategorias(),
+      estados: this.registroSvc.listarEstados(),
+    }).subscribe({
+      next: ({ incidencia, registros, categorias, estados }) => {
+        this.incidencia = incidencia;
+        this.historial = registros;
+        this.estadoActual = registros.length ? registros[0] : null;
+        this.estadosMap.clear();
+        estados.forEach((estado) => this.estadosMap.set(estado.id, estado.nombre));
 
-    this.registroSvc.obtenerRegistros(idIncidencia).subscribe({
-      next: (regs) => {
-        this.historial = regs;
-
-        this.estadoActual = regs.length ? regs[0] : null;
+        this.categoriaNombre = this.obtenerNombreCategoria(categorias, incidencia.idCategoria);
+        this.estadoNombreActual = this.estadoActual
+          ? this.obtenerNombreEstado(this.estadoActual.idEstado)
+          : 'Sin estado';
+        this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
 
         this.cargando = false;
       },
-
       error: () => {
-        this.error = 'Error cargando registros';
+        this.error = 'Error cargando detalle de la incidencia';
         this.cargando = false;
       }
     });
@@ -100,6 +90,18 @@ export class DetalleIncidenciaComponent implements OnInit {
         this.error = 'Error al eliminar la incidencia';
       }
     });
+  }
+
+  obtenerNombreEstadoLista(idEstado: number): string {
+    return this.obtenerNombreEstado(idEstado);
+  }
+
+  private obtenerNombreCategoria(categorias: CategoriaDTO[], idCategoria: number): string {
+    return categorias.find((categoria) => categoria.id === idCategoria)?.nombre ?? 'Sin categoria';
+  }
+
+  private obtenerNombreEstado(idEstado: number): string {
+    return this.estadosMap.get(idEstado) ?? `Estado ${idEstado}`;
   }
 
 }

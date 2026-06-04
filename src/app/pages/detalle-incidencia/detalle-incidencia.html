@@ -1,62 +1,53 @@
-<!-- Contenedor principal de la pagina crear incidencia -->
-<div class="crear-incidencia-container">
-
+<div class="detalle-container">
     <header>
-        <h1>Crear Incidencia</h1>
+        <h1>Detalle de incidencia</h1>
     </header>
 
-    <form (ngSubmit)="crearIncidencia()">
+    <p *ngIf="cargando">Cargando detalle...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
 
-        <!-- Desplegable de categorias -->
-        <div class="campo">
-            <label for="categoria">Categoria de incidencia</label>
-            <select id="categoria" [(ngModel)]="categoriaSeleccionada" name="categoria" required>
-
-                <!-- Opcion por defecto -->
-                <option value="">Selecciona una categoria</option>
-
-                <!-- Una opcion por cada categoria del array -->
-                <option *ngFor="let categoria of categorias" [value]="categoria.id">
-                    {{ categoria.nombre }}
-                </option>
-
-            </select>
+    <section class="detalle-card" *ngIf="!cargando && !error && incidencia">
+        <div class="campo-info">
+            <label>ID</label>
+            <p>{{ incidencia.id }}</p>
         </div>
 
-        <!-- Campo de ubicacion -->
-        <div class="campo">
-            <label for="ubicacion">Ubicacion</label>
-            <input id="ubicacion" type="text" [(ngModel)]="ubicacion" name="ubicacion"
-                placeholder="Ej: Calle Mayor 5, Granada" required />
+        <div class="campo-info">
+            <label>Categoria</label>
+            <p>{{ categoriaNombre }}</p>
         </div>
 
-        <!-- Campo de descripcion -->
-        <div class="campo">
-            <label for="descripcion">Descripcion</label>
-            <textarea id="descripcion" [(ngModel)]="descripcion" name="descripcion"
-                placeholder="Describe la incidencia con el mayor detalle posible" rows="4" required>
-      </textarea>
+        <div class="campo-info">
+            <label>Ubicacion</label>
+            <p>{{ incidencia.ubicacion }}</p>
         </div>
 
-        <!-- Seccion para subir imagen, es opcional -->
-        <div class="campo">
-            <label>Imagen (opcional)</label>
-
-            <!-- El input de archivo se cierra con /> antes de que empiece el parrafo -->
-            <input type="file" accept="image/*" (change)="seleccionarImagen($event)" />
-
-            <!-- Este parrafo es independiente del input de arriba -->
-            <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
+        <div class="campo-info">
+            <label>Estado actual</label>
+            <p>{{ estadoNombreActual }}</p>
         </div>
 
-        <!-- Mensaje de error del formulario -->
-        <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
+        <div class="campo-info">
+            <label>Descripcion actual</label>
+            <p>{{ descripcionActual }}</p>
+        </div>
+    </section>
 
-        <!-- Boton de envio -->
-        <button type="submit">Crear incidencia</button>
+    <section class="historial" *ngIf="!cargando && !error">
+        <h2>Historial de registros</h2>
 
-    </form>
+        <p *ngIf="historial.length === 0">No hay registros para esta incidencia.</p>
 
-    <button (click)="irHome()">Volver al home</button>
+        <div class="registro" *ngFor="let registro of historial">
+            <p><strong>Fecha:</strong> {{ registro.fecha | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Estado:</strong> {{ obtenerNombreEstadoLista(registro.idEstado) }}</p>
+            <p><strong>Descripcion:</strong> {{ registro.descripcion || 'Sin descripcion' }}</p>
+            <p *ngIf="registro.comentarioAdmin"><strong>Comentario admin:</strong> {{ registro.comentarioAdmin }}</p>
+        </div>
+    </section>
 
+    <div class="acciones">
+        <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+        <button class="btn-home" (click)="irHome()">Volver al home</button>
+    </div>
 </div>
