@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
 
 // CommonModule es necesario para usar *ngIf y *ngFor en el HTML
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
+import { CategoriaDTO, EstadoDTO } from '../../models/incidencia.models';
+import { PLATFORM_ID, inject } from '@angular/core';
 
 // Definimos como es una incidencia con una interfaz
 // Una interfaz es como una plantilla que dice que campos tiene un objeto
@@ -29,18 +33,94 @@ export class HomeCiudadanoComponent implements OnInit {
   // Array que almacena las incidencias del usuario
   // Empieza vacio y se rellena cuando carga la pagina
   incidencias: Incidencia[] = [];
+  cargando: boolean = false;
+  error: string = '';
+  private readonly platformId = inject(PLATFORM_ID);
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService) { }
 
   // Este metodo se ejecuta automaticamente al cargar el componente
-  // Aqui mas adelante llamaremos al backend para obtener las incidencias reales
   ngOnInit(): void {
-    // Datos de prueba para ver que la lista funciona visualmente
-    // Cuando conectemos el backend, esto se sustituira por una llamada a la API
-    this.incidencias = [
-      { id: 1, tipo: 'Via en mal estado', descripcion: 'Agujero en la calle', estado: 'En revision' },
-      { id: 2, tipo: 'Accidente', descripcion: 'Coche estrellado en mi casa', estado: 'En revision' }
-    ];
+    this.cargarIncidencias();
+  }
+
+  private cargarIncidencias(): void {
+    const idUsuario = this.obtenerUsuarioId();
+    if (idUsuario === null) {
+      this.error = 'No se pudo identificar el usuario. Vuelve a iniciar sesion.';
+      this.incidencias = [];
+      return;
+    }
+
+    this.cargando = true;
+    this.error = '';
+
+    forkJoin({
+      categorias: this.registroIncidenciaService.listarCategorias(),
+      estados: this.registroIncidenciaService.listarEstados(),
+      incidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario, true)
+    }).subscribe({
+      next: ({ categorias, estados, incidencias }) => {
+        if (incidencias.length === 0) {
+          this.incidencias = [];
+          this.cargando = false;
+          return;
+        }
+
+        forkJoin(incidencias.map((incidencia) => this.registroIncidenciaService.obtenerUltimoRegistro(incidencia.id))).subscribe({
+          next: (registros) => {
+            const categoriasMap = this.crearMapaCategorias(categorias);
+            const estadosMap = this.crearMapaEstados(estados);
+
+            this.incidencias = incidencias.map((incidencia, index) => {
+              const ultimoRegistro = registros[index];
+              return {
+                id: incidencia.id,
+                tipo: categoriasMap.get(incidencia.idCategoria) ?? 'Sin categoria',
+                descripcion: ultimoRegistro?.descripcion ?? 'Sin descripcion',
+                estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Pendiente') : 'Pendiente',
+              };
+            });
+
+            this.cargando = false;
+          },
+          error: () => {
+            this.error = 'No se pudieron cargar los registros de las incidencias.';
+            this.cargando = false;
+          }
+        });
+      },
+      error: () => {
+        this.error = 'No se pudieron cargar tus incidencias.';
+        this.cargando = false;
+      }
+    });
+  }
+
+  private crearMapaCategorias(categorias: CategoriaDTO[]): Map<number, string> {
+    const map = new Map<number, string>();
+    categorias.forEach((categoria) => map.set(categoria.id, categoria.nombre));
+    return map;
+  }
+
+  private crearMapaEstados(estados: EstadoDTO[]): Map<number, string> {
+    const map = new Map<number, string>();
+    estados.forEach((estado) => map.set(estado.id, estado.nombre));
+    return map;
+  }
+
+  private obtenerUsuarioId(): number | null {
+    if (!isPlatformBrowser(this.platformId)) {
+      return null;
+    }
+
+    const datos = localStorage.getItem('usuarioSesion');
+    if (!datos) {
+      return null;
+    }
+
+    const usuario = JSON.parse(datos) as { id?: number };
+    return typeof usuario.id === 'number' ? usuario.id : null;
   }
 
   // Navega a la pagina de perfil del ciudadano

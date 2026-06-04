@@ -31,7 +31,7 @@ export class LoginComponent {
             correo: this.correo,
             password: this.password
         };
-        this.http.post<{id: number; dni: string; nombre: string; correo: string}>("http://localhost:8080/inicio/iniciar-sesion", payload).subscribe({
+        this.http.post<{id: number; dni: string; nombre: string; correo: string; esAdmin?: boolean}>("http://localhost:8080/inicio/iniciar-sesion", payload).subscribe({
             next: (usuario) => {
                 this.cargando = false;
                 if (isPlatformBrowser(this.platformId)) {
@@ -40,12 +40,13 @@ export class LoginComponent {
                         dni: usuario?.dni ?? '',
                         nombre: usuario?.nombre ?? '',
                         correo: usuario?.correo || this.correo,
+                        esAdmin: usuario?.esAdmin === true,
                     };
 
                     localStorage.setItem('usuarioSesion', JSON.stringify(usuarioSesion));
                 }//añadir que si es admin navegue al home admin
                 this.changeDetectorRef.detectChanges();
-                this.router.navigate(['/home']);
+                this.router.navigate([usuario?.esAdmin ? '/home-admin' : '/home']);
             },
             error: (err: HttpErrorResponse) => {
                 this.cargando = false;

@@ -30,9 +30,12 @@
     <section class="incidencias">
         <h2>Tus incidencias</h2>
 
+        <p *ngIf="cargando">Cargando incidencias...</p>
+        <p class="error" *ngIf="error">{{ error }}</p>
+
         <!-- Mensaje que se muestra cuando el usuario no tiene incidencias todavia -->
         <!-- *ngIf muestra u oculta este elemento segun la condicion -->
-        <p *ngIf="incidencias.length === 0">No tienes incidencias activas.</p>
+        <p *ngIf="!cargando && !error && incidencias.length === 0">No tienes incidencias activas.</p>
 
         <!-- Lista de incidencias -->
         <!-- *ngFor es como un bucle: por cada incidencia del array, pinta un boton -->
