@@ -2,7 +2,7 @@ import { Component, AfterViewInit, PLATFORM_ID, inject, ChangeDetectorRef } from
 import { isPlatformBrowser } from '@angular/common';
 import { ModalCrearIncidenciaComponent } from '../../components/modal-crear-incidencia/modal-crear-incidencia';
 import { IncidenciasService } from '../../services/incidencias/incidencias';
-import { Incidencia } from '../../model/Incidencia';
+import { Incidencia } from '../../models/incidencia.models'
 
 let L: any;
 
