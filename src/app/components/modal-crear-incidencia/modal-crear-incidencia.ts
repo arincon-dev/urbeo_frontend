@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Incidencia } from '../../model/Incidencia';
+import { Incidencia } from '../../models/incidencia.models'
 
 @Component({
   selector: 'app-modal-crear-incidencia',
