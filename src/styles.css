@@ -1,5 +1,7 @@
 /* Variables globales de la aplicacion */
 /* Definidas aqui una vez y reutilizadas en todos los componentes */
+@import 'leaflet/dist/leaflet.css';
+
 :root {
   --color-primario: #7c3aed;
   --color-primario-hover: #6d28d9;

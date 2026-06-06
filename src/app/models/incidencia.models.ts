@@ -42,8 +42,14 @@ export interface EstadoDTO {
 
 export interface Incidencia {
   id?: number;
-  idUsuarioCreacion: number;  
+  idUsuarioCreacion?: number;
   latitud: number;
   longitud: number;
-  idCategoria: number; 
+  idCategoria?: number;
+  titulo?: string;
+  descripcion?: string;
+  categoria?: string;
+  estado?: string;
 }
+
+
