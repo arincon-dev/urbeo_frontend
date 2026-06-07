@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,10 +33,11 @@ export class CrearIncidenciaComponent implements OnInit {
   cargando: boolean = false;
   private readonly platformId = inject(PLATFORM_ID);
 
-  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService) { }
+  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.cargando = true;
+
     forkJoin({
       categorias: this.registroIncidenciaService.listarCategorias(),
       estados: this.registroIncidenciaService.listarEstados(),
@@ -43,11 +45,17 @@ export class CrearIncidenciaComponent implements OnInit {
       next: ({ categorias, estados }) => {
         this.categorias = categorias;
         this.estados = estados;
+
         this.cargando = false;
+
+        // 🔥 FORZAR REFRESH
+        this.cdr.detectChanges();
       },
       error: () => {
         this.errorFormulario = 'No se pudieron cargar categorias y estados.';
         this.cargando = false;
+
+        this.cdr.detectChanges();
       }
     });
   }

@@ -15,7 +15,9 @@
             <select id="categoria" [(ngModel)]="categoriaSeleccionada" name="categoria" required>
 
                 <!-- Opcion por defecto -->
-                <option value="">Selecciona una categoria</option>
+                <option [ngValue]="null" disabled>
+                    Selecciona una categoria
+                </option>
 
                 <!-- Una opcion por cada categoria del array -->
                 <option *ngFor="let categoria of categorias" [value]="categoria.id">
