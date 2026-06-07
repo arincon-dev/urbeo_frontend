@@ -1,34 +1,89 @@
-<div class="detalle-container">
+<div class="modificar-container">
     <header>
-        <h1>Detalle de incidencia</h1>
+        <h1>Modificar incidencia</h1>
     </header>
 
-    <p *ngIf="cargando">Cargando detalle...</p>
+    <p *ngIf="cargando">Cargando incidencia...</p>
     <p class="error" *ngIf="error">{{ error }}</p>
 
-    <section class="detalle-card" *ngIf="!cargando && !error && incidencia">
+    <section class="modificar-card" *ngIf="!cargando && !error && incidencia">
+        <form (ngSubmit)="guardarCambios()">
+            <!-- Categoría -->
+            <div class="campo-form">
+                <label for="categoria">Categoría de incidencia</label>
+                <select 
+                    id="categoria" 
+                    [(ngModel)]="categoriaSeleccionada" 
+                    name="categoria"
+                    required>
+                    <option [ngValue]="null" disabled>Selecciona una categoría</option>
+                    <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
+                        {{ categoria.nombre }}
+                    </option>
+                </select>
+            </div>
 
-        <div class="campo-info">
-            <label>Categoria</label>
-            <p>{{ categoriaNombre }}</p>
-        </div>
+            <!-- Ubicación -->
+            <div class="campo-form">
+                <label for="ubicacion">Ubicación</label>
+                <input 
+                    id="ubicacion" 
+                    type="text" 
+                    [(ngModel)]="ubicacionEditada" 
+                    name="ubicacion"
+                    placeholder="Ej: Calle Mayor 5, Granada"
+                    required />
+            </div>
 
-        <div class="campo-info">
-            <label>Ubicacion</label>
-            <p>{{ incidencia.ubicacion }}</p>
-        </div>
+            <!-- Descripción -->
+            <div class="campo-form">
+                <label for="descripcion">Descripción</label>
+                <textarea 
+                    id="descripcion" 
+                    [(ngModel)]="descripcionEditada" 
+                    name="descripcion"
+                    placeholder="Describe los cambios o el estado actual"
+                    rows="4"
+                    required>
+                </textarea>
+            </div>
 
-        <div class="campo-info">
-            <label>Estado actual</label>
-            <p>{{ estadoNombreActual }}</p>
-        </div>
+            <!-- Imagen (opcional) -->
+            <div class="campo-form">
+                <label for="imagen">Imagen (opcional)</label>
+                <input 
+                    id="imagen"
+                    type="file" 
+                    accept="image/*" 
+                    (change)="seleccionarImagen($event)" />
+                <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
+            </div>
 
-        <div class="campo-info">
-            <label>Descripcion actual</label>
-            <p>{{ descripcionActual }}</p>
-        </div>
+            <!-- Comentario Admin (solo para administradores) -->
+            <div class="campo-form" *ngIf="esAdmin">
+                <label for="comentarioAdmin">Comentario del administrador</label>
+                <textarea 
+                    id="comentarioAdmin" 
+                    [(ngModel)]="comentarioAdmin" 
+                    name="comentarioAdmin"
+                    placeholder="Agrega un comentario sobre la incidencia"
+                    rows="3"
+                    required>
+                </textarea>
+            </div>
+
+            <!-- Mensaje de error del formulario -->
+            <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
+
+            <!-- Botones -->
+            <div class="acciones">
+                <button type="submit" class="btn-guardar">Guardar cambios</button>
+                <button type="button" class="btn-cancelar" (click)="irHome()">Cancelar</button>
+            </div>
+        </form>
     </section>
 
+    <!-- Historial de registros -->
     <section class="historial" *ngIf="!cargando && !error">
         <h2>Historial de registros</h2>
 
@@ -37,18 +92,13 @@
         <div class="registro" *ngFor="let registro of historial">
             <p><strong>Fecha:</strong> {{ registro.fecha | date:'dd/MM/yyyy' }}</p>
             <p><strong>Estado:</strong> {{ obtenerNombreEstadoLista(registro.idEstado) }}</p>
-            <p><strong>Descripcion:</strong> {{ registro.descripcion || 'Sin descripcion' }}</p>
+            <p><strong>Descripción:</strong> {{ registro.descripcion || 'Sin descripción' }}</p>
             <p *ngIf="registro.comentarioAdmin"><strong>Comentario admin:</strong> {{ registro.comentarioAdmin }}</p>
         </div>
     </section>
 
-    <div class="acciones">
-        <div class="acciones-izquierda">
-            <button *ngIf="estadoActualId === 1" class="btn-modificar">Modificar incidencia</button>
-            <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
-        </div>
-        <div class="acciones-derecha">
-            <button class="btn-home" (click)="irHome()">Volver al home</button>
-        </div>
+    <!-- Botón eliminar -->
+    <div class="acciones" *ngIf="!cargando && !error">
+        <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
     </div>
 </div>
