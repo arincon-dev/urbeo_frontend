@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
@@ -29,7 +29,7 @@ export class DetalleIncidenciaComponent implements OnInit {
   descripcionActual: string = '';
   private estadosMap = new Map<number, string>();
 
-  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService) {
+  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService, private cdr: ChangeDetectorRef) {
   }
 
   ngOnInit(): void {
@@ -37,6 +37,9 @@ export class DetalleIncidenciaComponent implements OnInit {
     this.idIncidencia = Number(
       this.route.snapshot.paramMap.get('id')
     );
+
+    console.log('ID recibido:', this.idIncidencia);
+
 
     if (!this.idIncidencia) {
       this.error = 'ID inválido';
@@ -69,6 +72,7 @@ export class DetalleIncidenciaComponent implements OnInit {
         this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
 
         this.cargando = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.error = 'Error cargando detalle de la incidencia';
