@@ -26,6 +26,7 @@ export class DetalleIncidenciaComponent implements OnInit {
 
   categoriaNombre: string = '';
   estadoNombreActual: string = '';
+  estadoActualId: number | null = null;
   descripcionActual: string = '';
   private estadosMap = new Map<number, string>();
 
@@ -69,6 +70,7 @@ export class DetalleIncidenciaComponent implements OnInit {
         this.estadoNombreActual = this.estadoActual
           ? this.obtenerNombreEstado(this.estadoActual.idEstado)
           : 'Sin estado';
+        this.estadoActualId = this.estadoActual?.idEstado ?? null;
         this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
 
         this.cargando = false;

@@ -43,7 +43,12 @@
     </section>
 
     <div class="acciones">
-        <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
-        <button class="btn-home" (click)="irHome()">Volver al home</button>
+        <div class="acciones-izquierda">
+            <button *ngIf="estadoActualId === 1" class="btn-modificar">Modificar incidencia</button>
+            <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+        </div>
+        <div class="acciones-derecha">
+            <button class="btn-home" (click)="irHome()">Volver al home</button>
+        </div>
     </div>
 </div>
