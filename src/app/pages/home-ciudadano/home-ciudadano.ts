@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
@@ -37,7 +37,7 @@ export class HomeCiudadanoComponent implements OnInit {
   error: string = '';
   private readonly platformId = inject(PLATFORM_ID);
 
-  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService) { }
+  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService, private cdr: ChangeDetectorRef) { }
 
   // Este metodo se ejecuta automaticamente al cargar el componente
   ngOnInit(): void {
@@ -54,6 +54,7 @@ export class HomeCiudadanoComponent implements OnInit {
 
     this.cargando = true;
     this.error = '';
+    this.cdr.markForCheck();
 
     forkJoin({
       categorias: this.registroIncidenciaService.listarCategorias(),
@@ -61,14 +62,29 @@ export class HomeCiudadanoComponent implements OnInit {
       incidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario, true)
     }).subscribe({
       next: ({ categorias, estados, incidencias }) => {
+        console.log('Incidencias cargadas:', incidencias.length);
+        
         if (incidencias.length === 0) {
           this.incidencias = [];
           this.cargando = false;
+          this.cdr.markForCheck();
           return;
         }
 
-        forkJoin(incidencias.map((incidencia) => this.registroIncidenciaService.obtenerUltimoRegistro(incidencia.id))).subscribe({
+        const registroObservables = incidencias.map((incidencia) => 
+          this.registroIncidenciaService.obtenerUltimoRegistro(incidencia.id)
+        );
+
+        if (registroObservables.length === 0) {
+          this.incidencias = [];
+          this.cargando = false;
+          this.cdr.markForCheck();
+          return;
+        }
+
+        forkJoin(registroObservables).subscribe({
           next: (registros) => {
+            console.log('Registros cargados:', registros.length);
             const categoriasMap = this.crearMapaCategorias(categorias);
             const estadosMap = this.crearMapaEstados(estados);
 
@@ -82,17 +98,23 @@ export class HomeCiudadanoComponent implements OnInit {
               };
             });
 
+            console.log('Incidencias procesadas:', this.incidencias.length);
             this.cargando = false;
+            this.cdr.markForCheck();
           },
-          error: () => {
+          error: (err) => {
+            console.error('Error cargando registros:', err);
             this.error = 'No se pudieron cargar los registros de las incidencias.';
             this.cargando = false;
+            this.cdr.markForCheck();
           }
         });
       },
-      error: () => {
+      error: (err) => {
+        console.error('Error cargando incidencias:', err);
         this.error = 'No se pudieron cargar tus incidencias.';
         this.cargando = false;
+        this.cdr.markForCheck();
       }
     });
   }
