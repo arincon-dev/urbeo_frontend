@@ -86,14 +86,20 @@ export class DetalleIncidenciaComponent implements OnInit {
   }
 
   eliminarIncidencia(): void {
-    this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
-      next: () => {
-        this.router.navigate(['/home']);
-      },
-      error: () => {
-        this.error = 'Error al eliminar la incidencia';
-      }
-    });
+    const confirmado: boolean = window.confirm("¿Estás seguro de que quieres eliminar la incidencia?");
+    if (confirmado) {
+      this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
+        next: () => {
+          console.log("Incidencia eliminada");
+          this.router.navigate(['/home']);
+        },
+        error: () => {
+          this.error = 'Error al eliminar la incidencia';
+        }
+      });
+    } else {
+      console.log("Eliminación cancelada");
+    }
   }
 
   obtenerNombreEstadoLista(idEstado: number): string {

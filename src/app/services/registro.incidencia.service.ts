@@ -109,6 +109,7 @@ export class RegistroIncidenciaService {
   }
 
   eliminarIncidencia(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.api}/registro-incidencia/registros/${id}`)
     return this.http.delete<void>(`${this.api}/incidencias/${id}`);
   }
 }
