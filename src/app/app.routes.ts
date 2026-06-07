@@ -15,6 +15,7 @@ import { CrearAdminComponent } from './pages/crear-admin/crear-admin';
 import { PerfilAdminComponent } from './pages/perfil-admin/perfil-admin';
 import { VerUsuariosComponent } from './pages/ver-usuarios/ver-usuarios';
 import { DetalleIncidenciaComponent } from './pages/detalle-incidencia/detalle-incidencia';
+import { ModificarIncidenciaComponent } from './pages/modificar-incidencia/modificar-incidencia';
 
 // Este array define las rutas de la aplicación
 // Cada objeto es una ruta: { path: 'url', component: ComponenteQueSeMustra }
@@ -37,6 +38,8 @@ export const routes: Routes = [
   { path: 'historico-incidencias', component: HistoricoIncidenciasComponent },
 
   { path: 'detalle-incidencia/:id', component: DetalleIncidenciaComponent },
+
+  {path: 'modificar-incidencia/:id', component: ModificarIncidenciaComponent},
 
   { path: 'home-admin', component: HomeAdminComponent },
 

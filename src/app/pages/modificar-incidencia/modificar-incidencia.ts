@@ -1,0 +1,119 @@
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { forkJoin } from 'rxjs';
+import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
+import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO } from '../../models/incidencia.models';
+
+@Component({
+  selector: 'app-modificar-incidencia',
+  templateUrl: './modificar-incidencia.html',
+  styleUrl: './modificar-incidencia.css',
+  imports: [CommonModule]
+})
+
+export class ModificarIncidenciaComponent implements OnInit {
+
+  incidencia: IncidenciaDTO | null = null;
+
+  estadoActual: IncidenciaRegistroDTO | null = null;
+
+  historial: IncidenciaRegistroDTO[] = [];
+
+  cargando = false;
+  error = '';
+  idIncidencia!: number;
+
+  categoriaNombre: string = '';
+  estadoNombreActual: string = '';
+  estadoActualId: number | null = null;
+  descripcionActual: string = '';
+  private estadosMap = new Map<number, string>();
+
+  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService, private cdr: ChangeDetectorRef) {
+  }
+
+  ngOnInit(): void {
+
+    this.idIncidencia = Number(
+      this.route.snapshot.paramMap.get('id')
+    );
+
+    console.log('ID recibido:', this.idIncidencia);
+
+
+    if (!this.idIncidencia) {
+      this.error = 'ID inválido';
+      return;
+    }
+
+    this.cargarDatos(this.idIncidencia);
+  }
+
+  private cargarDatos(idIncidencia: number): void {
+    this.cargando = true;
+
+    forkJoin({
+      incidencia: this.registroSvc.obtenerIncidencia(idIncidencia),
+      registros: this.registroSvc.obtenerRegistros(idIncidencia),
+      categorias: this.registroSvc.listarCategorias(),
+      estados: this.registroSvc.listarEstados(),
+    }).subscribe({
+      next: ({ incidencia, registros, categorias, estados }) => {
+        this.incidencia = incidencia;
+        this.historial = registros;
+        this.estadoActual = registros.length ? registros[0] : null;
+        this.estadosMap.clear();
+        estados.forEach((estado) => this.estadosMap.set(estado.id, estado.nombre));
+
+        this.categoriaNombre = this.obtenerNombreCategoria(categorias, incidencia.idCategoria);
+        this.estadoNombreActual = this.estadoActual
+          ? this.obtenerNombreEstado(this.estadoActual.idEstado)
+          : 'Sin estado';
+        this.estadoActualId = this.estadoActual?.idEstado ?? null;
+        this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
+
+        this.cargando = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.error = 'Error cargando detalle de la incidencia';
+        this.cargando = false;
+      }
+    });
+  }
+
+  irHome(): void {
+    this.router.navigate(['/home']);
+  }
+
+  eliminarIncidencia(): void {
+    const confirmado: boolean = window.confirm("¿Estás seguro de que quieres eliminar la incidencia?");
+    if (confirmado) {
+      this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
+        next: () => {
+          console.log("Incidencia eliminada");
+          this.router.navigate(['/home']);
+        },
+        error: () => {
+          this.error = 'Error al eliminar la incidencia';
+        }
+      });
+    } else {
+      console.log("Eliminación cancelada");
+    }
+  }
+
+  obtenerNombreEstadoLista(idEstado: number): string {
+    return this.obtenerNombreEstado(idEstado);
+  }
+
+  private obtenerNombreCategoria(categorias: CategoriaDTO[], idCategoria: number): string {
+    return categorias.find((categoria) => categoria.id === idCategoria)?.nombre ?? 'Sin categoria';
+  }
+
+  private obtenerNombreEstado(idEstado: number): string {
+    return this.estadosMap.get(idEstado) ?? `Estado ${idEstado}`;
+  }
+
+}

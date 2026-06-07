@@ -1,0 +1,54 @@
+<div class="detalle-container">
+    <header>
+        <h1>Detalle de incidencia</h1>
+    </header>
+
+    <p *ngIf="cargando">Cargando detalle...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <section class="detalle-card" *ngIf="!cargando && !error && incidencia">
+
+        <div class="campo-info">
+            <label>Categoria</label>
+            <p>{{ categoriaNombre }}</p>
+        </div>
+
+        <div class="campo-info">
+            <label>Ubicacion</label>
+            <p>{{ incidencia.ubicacion }}</p>
+        </div>
+
+        <div class="campo-info">
+            <label>Estado actual</label>
+            <p>{{ estadoNombreActual }}</p>
+        </div>
+
+        <div class="campo-info">
+            <label>Descripcion actual</label>
+            <p>{{ descripcionActual }}</p>
+        </div>
+    </section>
+
+    <section class="historial" *ngIf="!cargando && !error">
+        <h2>Historial de registros</h2>
+
+        <p *ngIf="historial.length === 0">No hay registros para esta incidencia.</p>
+
+        <div class="registro" *ngFor="let registro of historial">
+            <p><strong>Fecha:</strong> {{ registro.fecha | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Estado:</strong> {{ obtenerNombreEstadoLista(registro.idEstado) }}</p>
+            <p><strong>Descripcion:</strong> {{ registro.descripcion || 'Sin descripcion' }}</p>
+            <p *ngIf="registro.comentarioAdmin"><strong>Comentario admin:</strong> {{ registro.comentarioAdmin }}</p>
+        </div>
+    </section>
+
+    <div class="acciones">
+        <div class="acciones-izquierda">
+            <button *ngIf="estadoActualId === 1" class="btn-modificar">Modificar incidencia</button>
+            <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+        </div>
+        <div class="acciones-derecha">
+            <button class="btn-home" (click)="irHome()">Volver al home</button>
+        </div>
+    </div>
+</div>

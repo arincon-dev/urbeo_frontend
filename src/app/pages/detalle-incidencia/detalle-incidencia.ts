@@ -116,4 +116,7 @@ export class DetalleIncidenciaComponent implements OnInit {
     return this.estadosMap.get(idEstado) ?? `Estado ${idEstado}`;
   }
 
+  irModificarIncidencia(): void {
+    this.router.navigate(['/modificar-incidencia', this.incidencia!.id]);
+  }
 }
