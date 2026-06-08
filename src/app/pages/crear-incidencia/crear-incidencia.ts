@@ -1,9 +1,4 @@
-<<<<<<< HEAD
-import { Component, OnInit } from '@angular/core';
-import { ChangeDetectorRef } from '@angular/core';
-=======
 import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
->>>>>>> feat/mapav2
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
