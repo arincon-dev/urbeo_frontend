@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -50,7 +50,12 @@ export class VerUsuariosComponent implements OnInit {
   mostrarPopupCredenciales = false;
   cargando = false;
   errorCarga = '';
-  constructor(private router: Router, private authService: AuthService, private http: HttpClient) { }
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private http: HttpClient,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
     const usuario = this.authService.getUsuario();
@@ -114,6 +119,14 @@ export class VerUsuariosComponent implements OnInit {
               ? respuesta.data
               : [];
 
+          console.log('[ver-usuarios] GET /inicio/usuarios - muestra cruda estadoCuenta',
+            usuariosCrudos.slice(0, 5).map((u) => ({
+              id: u.id,
+              estadoCuenta: (u as { estadoCuenta?: unknown }).estadoCuenta,
+              tipoEstadoCuenta: typeof (u as { estadoCuenta?: unknown }).estadoCuenta
+            }))
+          );
+
           this.todosLosUsuarios = usuariosCrudos
             .filter((usuario) => !!usuario && typeof usuario === 'object')
             .map((usuario) => {
@@ -126,6 +139,14 @@ export class VerUsuariosComponent implements OnInit {
                 estadoCuenta: usuario.estadoCuenta === true
               };
             });
+
+          console.log('[ver-usuarios] Estado mapeado en frontend',
+            this.todosLosUsuarios.slice(0, 5).map((u) => ({
+              id: u.id,
+              estadoCuenta: u.estadoCuenta,
+              tipoEstadoCuenta: typeof u.estadoCuenta
+            }))
+          );
 
           this.aplicarFiltros();
 
@@ -284,23 +305,46 @@ export class VerUsuariosComponent implements OnInit {
       estadoCuenta: String(nuevoEstado)
     };
 
+    console.log('[ver-usuarios] PUT /inicio/cambiar-estado - request', {
+      idUsuario: usuario.id,
+      estadoAnterior: usuario.estadoCuenta,
+      nuevoEstado,
+      params
+    });
+
     // Realizamos una petición PUT al backend para actualizar el estado.
     this.http.put<void>(
       'http://localhost:8080/inicio/cambiar-estado',
       null, // No enviamos body, sólo parámetros
-      { params }
+      { params, observe: 'response' }
     ).subscribe({
 
       // Se ejecuta si la operación se realiza correctamente.
-      next: () => {
+      next: (response) => {
+        console.log('[ver-usuarios] PUT /inicio/cambiar-estado - response', {
+          status: response.status,
+          statusText: response.statusText
+        });
 
-        // Actualizamos el estado del usuario en la interfaz.
-        // Así la tabla refleja el cambio inmediatamente.
-        usuario.estadoCuenta = nuevoEstado;
+        this.todosLosUsuarios = this.todosLosUsuarios.map((u) =>
+          u.id === usuario.id ? { ...u, estadoCuenta: nuevoEstado } : u
+        );
+        this.aplicarFiltros();
+        this.cdr.detectChanges();
+
+        console.log('[ver-usuarios] Estado local tras toggle', {
+          idUsuario: usuario.id,
+          estadoLocal: nuevoEstado
+        });
       },
 
       // Se ejecuta si ocurre algún error.
       error: (err: HttpErrorResponse) => {
+        console.error('[ver-usuarios] PUT /inicio/cambiar-estado - error', {
+          status: err.status,
+          message: err.message,
+          error: err.error
+        });
 
         // Intentamos mostrar el mensaje que venga del backend.
         // Si no existe, mostramos uno genérico.
