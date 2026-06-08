@@ -64,13 +64,15 @@
   background-color: var(--color-primario-claro);
 }
 
-.btn-cerrar-sesion {
+.btn-cerrar-sesion,
+.btn-eliminar {
   background-color: transparent;
   color: var(--color-denegada);
   border: 2px solid var(--color-denegada) !important;
 }
 
-.btn-cerrar-sesion:hover {
+.btn-cerrar-sesion:hover,
+.btn-eliminar:hover {
   background-color: #fef2f2;
 }
 

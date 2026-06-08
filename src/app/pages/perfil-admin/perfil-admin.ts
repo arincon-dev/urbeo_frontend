@@ -29,6 +29,11 @@ export class PerfilAdminComponent implements OnInit {
   passwordConfirmar: string = '';
   errorPassword: string = '';
 
+  // Variables del modal de eliminar cuenta
+  mostrarModalEliminarCuenta: boolean = false;
+  passwordEliminar: string = '';
+  errorEliminarCuenta: string = '';
+
   constructor(
     private router: Router,
     private authService: AuthService,
@@ -159,6 +164,51 @@ export class PerfilAdminComponent implements OnInit {
     return `No se ha podido cambiar la contraseña (HTTP ${err.status})`;
   }
 
+  abrirModalEliminarCuenta(): void {
+    this.cargarUsuarioAdmin();
+    this.errorEliminarCuenta = '';
+    this.passwordEliminar = '';
+    this.mostrarModalEliminarCuenta = true;
+  }
+
+  cerrarModalEliminarCuenta(): void {
+    this.mostrarModalEliminarCuenta = false;
+  }
+
+  eliminarCuenta(): void {
+    if (!this.usuario.correo) {
+      this.errorEliminarCuenta = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+      return;
+    }
+
+    if (!this.passwordEliminar.trim()) {
+      this.errorEliminarCuenta = 'Introduce tu contraseña para confirmar.';
+      return;
+    }
+
+    this.errorEliminarCuenta = '';
+
+    this.http.delete('http://localhost:8080/inicio/eliminar-cuenta', {
+      params: {
+        correo: this.usuario.correo,
+        password: this.passwordEliminar,
+        idUsuario: String(this.usuario.id)
+      }
+    }).subscribe({
+      next: () => {
+        this.cerrarModalEliminarCuenta();
+        this.authService.cerrarSesion();
+        this.router.navigate(['/']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.errorEliminarCuenta =
+          this.obtenerMensajeErrorPassword(err) ||
+          'No se pudo eliminar la cuenta';
+      }
+    });
+  }
+
+  
   // Navega a crear nuevo admin
   irCrearAdmin(): void {
     this.router.navigate(['/crear-admin']);
