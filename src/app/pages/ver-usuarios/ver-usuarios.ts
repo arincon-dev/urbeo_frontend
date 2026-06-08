@@ -107,48 +107,52 @@ export class VerUsuariosComponent implements OnInit {
       'http://localhost:8080/inicio/usuarios',
       { params, observe: 'response' }).subscribe({
         next: (response) => {
-          // Limpiamos el estado de carga inmediatamente para evitar quedarse bloqueado
-          // si hay cualquier problema posterior de parseo o filtrado.
-          this.cargando = false;
-          this.mostrarPopupCredenciales = false;
+          try {
+            // Limpiamos el estado de carga inmediatamente para evitar quedarse bloqueado
+            // si hay cualquier problema posterior de parseo o filtrado.
+            this.cargando = false;
+            this.mostrarPopupCredenciales = false;
 
-          const respuesta = response.body;
-          const usuariosCrudos = Array.isArray(respuesta)
-            ? respuesta
-            : respuesta && Array.isArray(respuesta.data)
-              ? respuesta.data
-              : [];
+            const respuesta = response.body;
+            const usuariosCrudos = Array.isArray(respuesta)
+              ? respuesta
+              : respuesta && Array.isArray(respuesta.data)
+                ? respuesta.data
+                : [];
 
-          console.log('[ver-usuarios] GET /inicio/usuarios - muestra cruda estadoCuenta',
-            usuariosCrudos.slice(0, 5).map((u) => ({
-              id: u.id,
-              estadoCuenta: (u as { estadoCuenta?: unknown }).estadoCuenta,
-              tipoEstadoCuenta: typeof (u as { estadoCuenta?: unknown }).estadoCuenta
-            }))
-          );
+            console.log('[ver-usuarios] GET /inicio/usuarios - muestra cruda estadoCuenta',
+              usuariosCrudos.slice(0, 5).map((u) => ({
+                id: u.id,
+                estadoCuenta: (u as { estadoCuenta?: unknown }).estadoCuenta,
+                tipoEstadoCuenta: typeof (u as { estadoCuenta?: unknown }).estadoCuenta
+              }))
+            );
 
-          this.todosLosUsuarios = usuariosCrudos
-            .filter((usuario) => !!usuario && typeof usuario === 'object')
-            .map((usuario) => {
-              return {
-                id: usuario.id ?? 0,
-                nombre: usuario.nombre ?? '',
-                dni: usuario.dni ?? '',
-                correo: usuario.correo ?? '',
-                esAdmin: usuario.esAdmin === true,
-                estadoCuenta: usuario.estadoCuenta === true
-              };
-            });
+            this.todosLosUsuarios = usuariosCrudos
+              .filter((usuario) => !!usuario && typeof usuario === 'object')
+              .map((usuario) => {
+                return {
+                  id: usuario.id ?? 0,
+                  nombre: usuario.nombre ?? '',
+                  dni: usuario.dni ?? '',
+                  correo: usuario.correo ?? '',
+                  esAdmin: usuario.esAdmin === true,
+                  estadoCuenta: usuario.estadoCuenta === true
+                };
+              });
 
-          console.log('[ver-usuarios] Estado mapeado en frontend',
-            this.todosLosUsuarios.slice(0, 5).map((u) => ({
-              id: u.id,
-              estadoCuenta: u.estadoCuenta,
-              tipoEstadoCuenta: typeof u.estadoCuenta
-            }))
-          );
+            console.log('[ver-usuarios] Estado mapeado en frontend',
+              this.todosLosUsuarios.slice(0, 5).map((u) => ({
+                id: u.id,
+                estadoCuenta: u.estadoCuenta,
+                tipoEstadoCuenta: typeof u.estadoCuenta
+              }))
+            );
 
-          this.aplicarFiltros();
+            this.aplicarFiltros();
+          } finally {
+            this.cdr.detectChanges();
+          }
 
         },
         error: (err: HttpErrorResponse) => {
@@ -157,6 +161,7 @@ export class VerUsuariosComponent implements OnInit {
             err?.error?.message ||
             err?.error?.detail ||
             'No se pudieron cargar los usuarios.';
+          this.cdr.detectChanges();
 
         }
       });
