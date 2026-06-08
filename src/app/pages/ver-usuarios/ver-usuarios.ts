@@ -363,24 +363,40 @@ export class VerUsuariosComponent implements OnInit {
 
   // Borra un usuario con confirmacion previa
   borrarUsuario(usuario: Usuario): void {
-
-    // Si es admin comprobamos que no sea el ultimo
-    if (usuario.esAdmin) {
-      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.estadoCuenta);
-      if (adminsActivos.length <= 1) {
-        alert('No puedes borrar el ultimo admin del sistema');
-        return;
-      }
+    if (!this.adminActualCorreo.trim() || !this.adminActualPassword.trim()) {
+      this.errorCarga =
+        'La sesión de admin no es válida. Vuelve a introducir la contraseña.';
+      this.mostrarPopupCredenciales = true;
+      this.cdr.detectChanges();
+      return;
     }
 
     const confirmado = confirm(`¿Estas seguro de que quieres borrar a ${usuario.nombre}?`);
 
     if (confirmado) {
-      // Eliminamos el usuario del array local
-      // filter devuelve un nuevo array sin el usuario borrado
-      this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
-      // Aqui mas adelante llamaremos al backend
-      this.aplicarFiltros();
+      const params: { [key: string]: string } = {
+        correo: this.adminActualCorreo,
+        password: this.adminActualPassword.trim(),
+        idUsuario: String(usuario.id)
+      };
+
+      this.http.delete<void>(
+        'http://localhost:8080/inicio/eliminar-cuenta',
+        { params, observe: 'response' }
+      ).subscribe({
+        next: () => {
+          this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
+          this.aplicarFiltros();
+          this.cdr.detectChanges();
+        },
+        error: (err: HttpErrorResponse) => {
+          this.errorCarga =
+            err?.error?.message ||
+            err?.error?.detail ||
+            'No se pudo borrar el usuario.';
+          this.cdr.detectChanges();
+        }
+      });
     }
   }
 
