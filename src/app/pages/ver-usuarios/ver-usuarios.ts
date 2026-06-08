@@ -50,7 +50,6 @@ export class VerUsuariosComponent implements OnInit {
   mostrarPopupCredenciales = false;
   cargando = false;
   errorCarga = '';
-  private contadorSolicitudes = 0;
   constructor(private router: Router, private authService: AuthService, private http: HttpClient) { }
 
   ngOnInit(): void {
@@ -72,7 +71,7 @@ export class VerUsuariosComponent implements OnInit {
     this.cargarUsuarios(this.adminActualPassword);
   }
 
-  
+
   cargarUsuarios(passwordActual?: string): void {
     if (this.cargando) {
       return;
@@ -99,21 +98,14 @@ export class VerUsuariosComponent implements OnInit {
       params['nombre'] = this.filtroNombre.trim();
     }
 
-    const numeroSolicitud = ++this.contadorSolicitudes;
-    const esPrimeraSolicitud = numeroSolicitud === 1;
-
-    if (esPrimeraSolicitud) {
-      console.log('[ver-usuarios] Primera solicitud - params enviados', params);
-    }
-
     this.http.get<Usuario[] | { data: Usuario[] }>(
       'http://localhost:8080/inicio/usuarios',
       { params, observe: 'response' }).subscribe({
         next: (response) => {
-          if (esPrimeraSolicitud) {
-            console.log('[ver-usuarios] Primera solicitud - status', response.status);
-            console.log('[ver-usuarios] Primera solicitud - body', response.body);
-          }
+          // Limpiamos el estado de carga inmediatamente para evitar quedarse bloqueado
+          // si hay cualquier problema posterior de parseo o filtrado.
+          this.cargando = false;
+          this.mostrarPopupCredenciales = false;
 
           const respuesta = response.body;
           const usuariosCrudos = Array.isArray(respuesta)
@@ -122,28 +114,23 @@ export class VerUsuariosComponent implements OnInit {
               ? respuesta.data
               : [];
 
-          this.todosLosUsuarios = usuariosCrudos.map((usuario) => {
-            return {
-            id: usuario.id ?? 0,
-            nombre: usuario.nombre ?? '',
-            dni: usuario.dni ?? '',
-            correo: usuario.correo ?? '',
-            esAdmin: usuario.esAdmin === true,
-            estadoCuenta: usuario.estadoCuenta === true
-            };
-          });
-          this.mostrarPopupCredenciales = false;
+          this.todosLosUsuarios = usuariosCrudos
+            .filter((usuario) => !!usuario && typeof usuario === 'object')
+            .map((usuario) => {
+              return {
+                id: usuario.id ?? 0,
+                nombre: usuario.nombre ?? '',
+                dni: usuario.dni ?? '',
+                correo: usuario.correo ?? '',
+                esAdmin: usuario.esAdmin === true,
+                estadoCuenta: usuario.estadoCuenta === true
+              };
+            });
+
           this.aplicarFiltros();
-          this.cargando = false;
 
         },
         error: (err: HttpErrorResponse) => {
-          if (esPrimeraSolicitud) {
-            console.error('[ver-usuarios] Primera solicitud - error status', err.status);
-            console.error('[ver-usuarios] Primera solicitud - error body', err.error);
-            console.error('[ver-usuarios] Primera solicitud - error message', err.message);
-          }
-
           this.cargando = false;
           this.errorCarga =
             err?.error?.message ||
@@ -155,7 +142,7 @@ export class VerUsuariosComponent implements OnInit {
 
 
 
-   
+
   }
 
   // Cambia entre ver ciudadanos o admins
@@ -178,7 +165,7 @@ export class VerUsuariosComponent implements OnInit {
     }
 
     this.paginaActual = 1;
-    this.cargarUsuarios();
+    this.aplicarFiltros();
   }
 
   // Filtra la lista segun los filtros activos y actualiza la paginacion
@@ -239,22 +226,90 @@ export class VerUsuariosComponent implements OnInit {
     this.paginar();
   }
 
-  // Activa o desactiva un usuario
+  // Activa o desactiva la cuenta de un usuario
   toggleEstado(usuario: Usuario): void {
 
-    // Si es admin comprobamos que no sea el ultimo antes de desactivar
+    // Si el usuario es administrador y actualmente está activo,
+    // comprobamos que no sea el último administrador del sistema.
     if (usuario.esAdmin && usuario.estadoCuenta) {
-      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.estadoCuenta);
+
+      // Obtenemos todos los administradores que siguen activos.
+      const adminsActivos = this.todosLosUsuarios.filter(
+        u => u.esAdmin && u.estadoCuenta
+      );
+
+      // Si sólo queda un administrador activo, no permitimos desactivarlo.
+      // Esto evita que el sistema se quede sin ningún admin.
       if (adminsActivos.length <= 1) {
         alert('No puedes desactivar el ultimo admin del sistema');
-        return;
+        return; // Salimos del método
       }
     }
 
-    // Cambiamos el estado
-    usuario.estadoCuenta = !usuario.estadoCuenta;
-    console.log('Estado cambiado:', usuario.nombre, usuario.estadoCuenta);
-    // Aqui mas adelante llamaremos al backend
+    // Verificamos que el administrador actual tenga credenciales válidas.
+    // trim() elimina espacios al principio y al final.
+    if (
+      !this.adminActualCorreo.trim() ||
+      !this.adminActualPassword.trim()
+    ) {
+
+      // Guardamos un mensaje de error para mostrarlo en pantalla.
+      this.errorCarga =
+        'La sesión de admin no es válida. Vuelve a introducir la contraseña.';
+
+      // Mostramos el popup para volver a introducir credenciales.
+      this.mostrarPopupCredenciales = true;
+
+      return; // No continuamos con la operación
+    }
+
+    // Invertimos el estado actual del usuario.
+    // Si está activo (true) pasará a desactivado (false).
+    // Si está desactivado (false) pasará a activo (true).
+    const nuevoEstado = !usuario.estadoCuenta;
+
+    // Construimos los parámetros que enviaremos al backend.
+    const params: { [key: string]: string } = {
+
+      // Correo del administrador que realiza la acción.
+      correo: this.adminActualCorreo,
+
+      // Contraseña del administrador.
+      password: this.adminActualPassword.trim(),
+
+      // ID del usuario cuyo estado queremos modificar.
+      idUsuario: String(usuario.id),
+
+      // Nuevo estado que queremos asignar.
+      estadoCuenta: String(nuevoEstado)
+    };
+
+    // Realizamos una petición PUT al backend para actualizar el estado.
+    this.http.put<void>(
+      'http://localhost:8080/inicio/cambiar-estado',
+      null, // No enviamos body, sólo parámetros
+      { params }
+    ).subscribe({
+
+      // Se ejecuta si la operación se realiza correctamente.
+      next: () => {
+
+        // Actualizamos el estado del usuario en la interfaz.
+        // Así la tabla refleja el cambio inmediatamente.
+        usuario.estadoCuenta = nuevoEstado;
+      },
+
+      // Se ejecuta si ocurre algún error.
+      error: (err: HttpErrorResponse) => {
+
+        // Intentamos mostrar el mensaje que venga del backend.
+        // Si no existe, mostramos uno genérico.
+        this.errorCarga =
+          err?.error?.message ||
+          err?.error?.detail ||
+          'No se pudo cambiar el estado del usuario.';
+      }
+    });
   }
 
   // Borra un usuario con confirmacion previa
@@ -275,7 +330,6 @@ export class VerUsuariosComponent implements OnInit {
       // Eliminamos el usuario del array local
       // filter devuelve un nuevo array sin el usuario borrado
       this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
-      console.log('Usuario borrado:', usuario.nombre);
       // Aqui mas adelante llamaremos al backend
       this.aplicarFiltros();
     }
