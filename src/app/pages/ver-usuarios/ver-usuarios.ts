@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 // Interfaz que define como es un usuario en esta lista
 interface Usuario {
@@ -10,8 +12,10 @@ interface Usuario {
   dni: string;
   correo: string;
   esAdmin: boolean;
-  activo: boolean;
+  estadoCuenta: boolean
 }
+
+
 
 @Component({
   selector: 'app-ver-usuarios',
@@ -20,6 +24,7 @@ interface Usuario {
   imports: [CommonModule, FormsModule]
 })
 export class VerUsuariosComponent implements OnInit {
+
 
   // Lista completa de usuarios
   todosLosUsuarios: Usuario[] = [];
@@ -40,32 +45,140 @@ export class VerUsuariosComponent implements OnInit {
   usuariosPorPagina: number = 20;
   totalPaginas: number = 1;
 
-  constructor(private router: Router) { }
+  adminActualCorreo = '';
+  adminActualPassword = '';
+  mostrarPopupCredenciales = false;
+  cargando = false;
+  errorCarga = '';
+  private contadorSolicitudes = 0;
+  constructor(private router: Router, private authService: AuthService, private http: HttpClient) { }
 
   ngOnInit(): void {
-    this.cargarUsuarios();
+    const usuario = this.authService.getUsuario();
+    if (!usuario) {
+      this.router.navigate(['/']);
+      return;
+    }
+    if (!usuario.esAdmin) {
+      this.router.navigate(['/']);
+      return;
+    }
+    this.adminActualCorreo = usuario.correo;
+    this.errorCarga = 'Introduce tu contraseña para cargar usuarios.';
+    this.mostrarPopupCredenciales = true;
   }
 
-  // Carga los datos de prueba
-  // Mas adelante esto sera una llamada al backend
-  cargarUsuarios(): void {
-    this.todosLosUsuarios = [
-      { id: 1, nombre: 'Ivan', dni: '12345678A', correo: 'ivan@correo.com', esAdmin: false, activo: true },
-      { id: 2, nombre: 'Cintia', dni: '87654321B', correo: 'cintia@correo.com', esAdmin: false, activo: true },
-      { id: 3, nombre: 'Jose', dni: '11223344C', correo: 'jose@correo.com', esAdmin: true, activo: false },
-      { id: 4, nombre: 'Alvaro', dni: '00000000A', correo: 'alvaro@urbeo.com', esAdmin: true, activo: true },
-      { id: 5, nombre: 'Rafa', dni: '55667788D', correo: 'rafa@correo.com', esAdmin: false, activo: true },
-    ];
+  confirmarCredenciales(): void {
+    this.cargarUsuarios(this.adminActualPassword);
+  }
 
-    this.aplicarFiltros();
+  
+  cargarUsuarios(passwordActual?: string): void {
+    if (this.cargando) {
+      return;
+    }
+
+    if (typeof passwordActual === 'string') {
+      this.adminActualPassword = passwordActual;
+    }
+
+    if (!this.adminActualCorreo.trim() || !this.adminActualPassword.trim()) {
+      this.errorCarga = 'Introduce tu contraseña para cargar usuarios.';
+      return;
+    }
+    this.cargando = true;
+    this.errorCarga = '';
+    const params: { [key: string]: string } = {
+      correo: this.adminActualCorreo,
+      password: this.adminActualPassword.trim()
+    };
+    if (this.filtroDni.trim()) {
+      params['dni'] = this.filtroDni.trim();
+    }
+    if (this.filtroNombre.trim()) {
+      params['nombre'] = this.filtroNombre.trim();
+    }
+
+    const numeroSolicitud = ++this.contadorSolicitudes;
+    const esPrimeraSolicitud = numeroSolicitud === 1;
+
+    if (esPrimeraSolicitud) {
+      console.log('[ver-usuarios] Primera solicitud - params enviados', params);
+    }
+
+    this.http.get<Usuario[] | { data: Usuario[] }>(
+      'http://localhost:8080/inicio/usuarios',
+      { params, observe: 'response' }).subscribe({
+        next: (response) => {
+          if (esPrimeraSolicitud) {
+            console.log('[ver-usuarios] Primera solicitud - status', response.status);
+            console.log('[ver-usuarios] Primera solicitud - body', response.body);
+          }
+
+          const respuesta = response.body;
+          const usuariosCrudos = Array.isArray(respuesta)
+            ? respuesta
+            : respuesta && Array.isArray(respuesta.data)
+              ? respuesta.data
+              : [];
+
+          this.todosLosUsuarios = usuariosCrudos.map((usuario) => {
+            return {
+            id: usuario.id ?? 0,
+            nombre: usuario.nombre ?? '',
+            dni: usuario.dni ?? '',
+            correo: usuario.correo ?? '',
+            esAdmin: usuario.esAdmin === true,
+            estadoCuenta: usuario.estadoCuenta === true
+            };
+          });
+          this.mostrarPopupCredenciales = false;
+          this.aplicarFiltros();
+          this.cargando = false;
+
+        },
+        error: (err: HttpErrorResponse) => {
+          if (esPrimeraSolicitud) {
+            console.error('[ver-usuarios] Primera solicitud - error status', err.status);
+            console.error('[ver-usuarios] Primera solicitud - error body', err.error);
+            console.error('[ver-usuarios] Primera solicitud - error message', err.message);
+          }
+
+          this.cargando = false;
+          this.errorCarga =
+            err?.error?.message ||
+            err?.error?.detail ||
+            'No se pudieron cargar los usuarios.';
+
+        }
+      });
+
+
+
+   
   }
 
   // Cambia entre ver ciudadanos o admins
   cambiarTipo(tipo: string): void {
+    if (this.filtroTipo === tipo) {
+      return;
+    }
+
     this.filtroTipo = tipo;
     // Volvemos a la primera pagina al cambiar de tipo
     this.paginaActual = 1;
     this.aplicarFiltros();
+  }
+
+  onFiltroInput(campo: 'dni' | 'nombre', valor: string): void {
+    if (campo === 'dni') {
+      this.filtroDni = valor;
+    } else {
+      this.filtroNombre = valor;
+    }
+
+    this.paginaActual = 1;
+    this.cargarUsuarios();
   }
 
   // Filtra la lista segun los filtros activos y actualiza la paginacion
@@ -74,7 +187,12 @@ export class VerUsuariosComponent implements OnInit {
     let resultado = this.todosLosUsuarios.filter(u => {
 
       // Filtramos por tipo de usuario
-      const esTipoCorrector = this.filtroTipo === 'admin' ? u.esAdmin : !u.esAdmin;
+      const esTipoCorrector =
+        this.filtroTipo === 'admin'
+          ? u.esAdmin
+          : this.filtroTipo === 'ciudadano'
+            ? !u.esAdmin
+            : true;
 
       // Filtramos por DNI si hay texto escrito
       // toLowerCase hace la busqueda insensible a mayusculas
@@ -125,8 +243,8 @@ export class VerUsuariosComponent implements OnInit {
   toggleEstado(usuario: Usuario): void {
 
     // Si es admin comprobamos que no sea el ultimo antes de desactivar
-    if (usuario.esAdmin && usuario.activo) {
-      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.activo);
+    if (usuario.esAdmin && usuario.estadoCuenta) {
+      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.estadoCuenta);
       if (adminsActivos.length <= 1) {
         alert('No puedes desactivar el ultimo admin del sistema');
         return;
@@ -134,8 +252,8 @@ export class VerUsuariosComponent implements OnInit {
     }
 
     // Cambiamos el estado
-    usuario.activo = !usuario.activo;
-    console.log('Estado cambiado:', usuario.nombre, usuario.activo);
+    usuario.estadoCuenta = !usuario.estadoCuenta;
+    console.log('Estado cambiado:', usuario.nombre, usuario.estadoCuenta);
     // Aqui mas adelante llamaremos al backend
   }
 
@@ -144,7 +262,7 @@ export class VerUsuariosComponent implements OnInit {
 
     // Si es admin comprobamos que no sea el ultimo
     if (usuario.esAdmin) {
-      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.activo);
+      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.estadoCuenta);
       if (adminsActivos.length <= 1) {
         alert('No puedes borrar el ultimo admin del sistema');
         return;
