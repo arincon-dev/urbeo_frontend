@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
-
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 @Component({
   selector: 'app-crear-admin',
   templateUrl: './crear-admin.html',
@@ -11,60 +11,157 @@ import { AuthService } from '../../services/auth.service';
   imports: [CommonModule, FormsModule]
 })
 export class CrearAdminComponent {
+  public adminActualCorreo = '';
+  public adminActualPassword = '';
+  public nuevoAdmin = {
+    dni: '',
+    nombre: '',
+    primerApellido: '',
+    segundoApellido: '',
+    correo: '',
+    password: '',
+    confirmarPassword: ''
+  };
 
-  // Variables enlazadas con los campos del formulario
-  dni: string = '';
-  nombre: string = '';
-  correo: string = '';
-
-  // Mensajes de error y exito del formulario
-  errorFormulario: string = '';
-  mensajeExito: string = '';
+  cargando = false;
+  error = '';
+  exito = '';
 
   constructor(
     private router: Router,
-    private authService: AuthService
-  ) { }
+    private authService: AuthService,
+    private http: HttpClient
+  ) {
+    const usuario = this.authService.getUsuario();
+    if (usuario?.esAdmin) {
+      this.adminActualCorreo = usuario.correo;
+    }
+  }
 
   crearAdmin(): void {
-
-    // Limpiamos mensajes anteriores
-    this.errorFormulario = '';
-    this.mensajeExito = '';
-
-    // Validamos que todos los campos esten rellenos
-    if (!this.dni.trim()) {
-      this.errorFormulario = 'El DNI es obligatorio';
+    if (this.cargando) {
       return;
     }
 
-    if (!this.nombre.trim()) {
-      this.errorFormulario = 'El nombre es obligatorio';
+    this.error = '';
+    this.exito = '';
+
+    if (!this.adminActualPassword.trim()) {
+      this.error = 'Introduce tu password de administrador.';
       return;
     }
 
-    if (!this.correo.trim()) {
-      this.errorFormulario = 'El correo es obligatorio';
+    if (!this.nuevoAdmin.dni.trim()) {
+      this.error = 'El DNI es obligatorio';
       return;
     }
 
-    // Validacion basica del formato del DNI
-    // 8 numeros seguidos de una letra mayuscula
+    if (!this.nuevoAdmin.nombre.trim()) {
+      this.error = 'El nombre es obligatorio';
+      return;
+    }
+
+    if (!this.nuevoAdmin.primerApellido.trim()) {
+      this.error = 'El primer apellido es obligatorio';
+      return;
+    }
+
+    if (!this.nuevoAdmin.segundoApellido.trim()) {
+      this.error = 'El segundo apellido es obligatorio';
+      return;
+    }
+
+    if (!this.nuevoAdmin.correo.trim()) {
+      this.error = 'El correo es obligatorio';
+      return;
+    }
+
+    if (!this.nuevoAdmin.password.trim() || !this.nuevoAdmin.confirmarPassword.trim()) {
+      this.error = 'La password del nuevo admin es obligatoria';
+      return;
+    }
+
+    if (this.nuevoAdmin.password !== this.nuevoAdmin.confirmarPassword) {
+      this.error = 'Las passwords no coinciden';
+      return;
+    }
+
     const dniRegex = /^\d{8}[A-Z]$/;
-    if (!dniRegex.test(this.dni)) {
-      this.errorFormulario = 'El DNI debe tener 8 numeros y una letra mayuscula. Ej: 12345678A';
+    if (!dniRegex.test(this.nuevoAdmin.dni)) {
+      this.error = 'El DNI debe tener 8 numeros y una letra mayuscula. Ej: 12345678A';
       return;
     }
 
-    // Si todo es correcto mostramos mensaje de exito
-    // Aqui mas adelante llamaremos al backend para crear el admin real
-    console.log('Creando admin:', { dni: this.dni, nombre: this.nombre, correo: this.correo });
-    this.mensajeExito = 'Admin creado correctamente. Se enviara un correo con la password temporal.';
+    if (!this.adminActualCorreo.trim()) {
+  this.error = 'No se pudo obtener el correo del admin logueado.';
+  return;
+}
 
-    // Limpiamos el formulario despues de crear el admin
-    this.dni = '';
-    this.nombre = '';
-    this.correo = '';
+const params = {
+  correo: this.adminActualCorreo,
+  password: this.adminActualPassword
+};
+
+const body = {
+  id: null,
+  dni: this.nuevoAdmin.dni,
+  nombre: this.nuevoAdmin.nombre,
+  primerApellido: this.nuevoAdmin.primerApellido,
+  segundoApellido: this.nuevoAdmin.segundoApellido,
+  correo: this.nuevoAdmin.correo,
+  estadoCuenta: true,
+  esAdmin: true,
+  password: this.nuevoAdmin.password
+};
+
+this.cargando = true;
+
+this.http.post(
+  'http://localhost:8080/inicio/crear-admin',
+  body,
+  { params }
+).subscribe({
+  next: () => {
+    this.exito = 'Admin creado correctamente.';
+    this.adminActualPassword = '';
+    this.nuevoAdmin = {
+      dni: '',
+      nombre: '',
+      primerApellido: '',
+      segundoApellido: '',
+      correo: '',
+      password: '',
+      confirmarPassword: ''
+    };
+    this.cargando = false;
+    this.router.navigate(['/home-admin']);
+  },
+  error: (err: HttpErrorResponse) => {
+    this.cargando = false;
+
+    if (typeof err.error === 'string' && err.error.trim().length > 0) {
+      this.error = err.error;
+      return;
+    }
+
+    if (err.error && typeof err.error === 'object') {
+      const message = (err.error as { message?: unknown; detail?: unknown }).message;
+      if (typeof message === 'string' && message.trim().length > 0) {
+        this.error = message;
+        return;
+      }
+
+      const detail = (err.error as { message?: unknown; detail?: unknown }).detail;
+      if (typeof detail === 'string' && detail.trim().length > 0) {
+        this.error = detail;
+        return;
+      }
+    }
+
+    this.error = `No se pudo crear el admin (HTTP ${err.status}).`;
+  }
+});
+
   }
 
   irHome(): void {
@@ -72,3 +169,4 @@ export class CrearAdminComponent {
   }
 
 }
+

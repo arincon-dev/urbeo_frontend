@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-perfil-admin',
@@ -13,8 +14,13 @@ import { AuthService } from '../../services/auth.service';
 export class PerfilAdminComponent implements OnInit {
 
   // Datos del admin que se muestran en pantalla
-  nombre: string = '';
-  correo: string = '';
+  usuario = {
+    id: 0,
+    dni: '',
+    nombre: '',
+    correo: '',
+    esAdmin: false,
+  };
 
   // Variables del modal de password
   mostrarModalPassword: boolean = false;
@@ -23,12 +29,22 @@ export class PerfilAdminComponent implements OnInit {
   passwordConfirmar: string = '';
   errorPassword: string = '';
 
+  // Variables del modal de eliminar cuenta
+  mostrarModalEliminarCuenta: boolean = false;
+  passwordEliminar: string = '';
+  errorEliminarCuenta: string = '';
+
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private http: HttpClient
   ) {}
 
   ngOnInit(): void {
+    this.cargarUsuarioAdmin();
+  }
+
+  private cargarUsuarioAdmin(): void {
     // Leemos los datos del admin desde el servicio de autenticacion
     const usuario = this.authService.getUsuario();
 
@@ -39,16 +55,25 @@ export class PerfilAdminComponent implements OnInit {
     }
 
     // Cargamos los datos reales del admin logueado
-    this.nombre = usuario.nombre;
-    this.correo = usuario.correo;
+    this.usuario = {
+      id: usuario.id,
+      dni: usuario.dni,
+      nombre: usuario.nombre,
+      correo: usuario.correo,
+      esAdmin: usuario.esAdmin,
+    };
   }
 
   // Abre el modal de cambio de password
   abrirModalPassword(): void {
+    this.cargarUsuarioAdmin();
+
     this.passwordActual = '';
     this.passwordNueva = '';
     this.passwordConfirmar = '';
-    this.errorPassword = '';
+    this.errorPassword = this.usuario.correo
+      ? ''
+      : 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
     this.mostrarModalPassword = true;
   }
 
@@ -59,6 +84,26 @@ export class PerfilAdminComponent implements OnInit {
 
   // Valida y guarda la nueva password
   guardarNuevaPassword(): void {
+    if (this.usuario.id <= 0) {
+      this.errorPassword = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+      return;
+    }
+
+    if (!this.usuario.correo) {
+      this.errorPassword = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+      return;
+    }
+
+    if (!this.passwordActual.trim()) {
+      this.errorPassword = 'Introduce tu password actual.';
+      return;
+    }
+
+    if (!this.passwordNueva.trim() || !this.passwordConfirmar.trim()) {
+      this.errorPassword = 'Completa todos los campos de password.';
+      return;
+    }
+
     if (this.passwordNueva !== this.passwordConfirmar) {
       this.errorPassword = 'Las passwords no coinciden';
       return;
@@ -69,11 +114,101 @@ export class PerfilAdminComponent implements OnInit {
       return;
     }
 
-    // Aqui mas adelante llamaremos al backend
-    console.log('Cambiando password del admin...');
-    this.cerrarModalPassword();
+    const payload = {
+      id: this.usuario.id,
+      passwordActual: this.passwordActual,
+      passwordNueva: this.passwordNueva,
+      repetirPasswordNueva: this.passwordConfirmar
+    };
+
+    const params = {
+      correo: this.usuario.correo,
+      password: this.passwordActual
+    };
+
+    this.errorPassword = '';
+
+    this.http.patch(
+      'http://localhost:8080/inicio/modificar-password',
+      payload,
+      { params }
+    ).subscribe({
+      next: () => {
+        this.cerrarModalPassword();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.errorPassword = this.obtenerMensajeErrorPassword(err);
+      }
+    });
   }
 
+  private obtenerMensajeErrorPassword(err: HttpErrorResponse): string {
+    if (typeof err.error === 'string') {
+      const texto = err.error.trim();
+      if (texto.length > 0) {
+        return texto;
+      }
+    }
+
+    if (err.error && typeof err.error === 'object') {
+      const errorObj = err.error as { message?: unknown; detail?: unknown };
+      if (typeof errorObj.message === 'string' && errorObj.message.trim().length > 0) {
+        return errorObj.message;
+      }
+
+      if (typeof errorObj.detail === 'string' && errorObj.detail.trim().length > 0) {
+        return errorObj.detail;
+      }
+    }
+
+    return `No se ha podido cambiar la contraseña (HTTP ${err.status})`;
+  }
+
+  abrirModalEliminarCuenta(): void {
+    this.cargarUsuarioAdmin();
+    this.errorEliminarCuenta = '';
+    this.passwordEliminar = '';
+    this.mostrarModalEliminarCuenta = true;
+  }
+
+  cerrarModalEliminarCuenta(): void {
+    this.mostrarModalEliminarCuenta = false;
+  }
+
+  eliminarCuenta(): void {
+    if (!this.usuario.correo) {
+      this.errorEliminarCuenta = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
+      return;
+    }
+
+    if (!this.passwordEliminar.trim()) {
+      this.errorEliminarCuenta = 'Introduce tu contraseña para confirmar.';
+      return;
+    }
+
+    this.errorEliminarCuenta = '';
+
+    this.http.delete('http://localhost:8080/inicio/eliminar-cuenta', {
+      params: {
+        correo: this.usuario.correo,
+        password: this.passwordEliminar,
+        idUsuario: String(this.usuario.id)
+      }
+    }).subscribe({
+      next: () => {
+        this.cerrarModalEliminarCuenta();
+        this.authService.cerrarSesion();
+        this.router.navigate(['/']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.errorEliminarCuenta =
+          this.obtenerMensajeErrorPassword(err) ||
+          'No se pudo eliminar la cuenta';
+      }
+    });
+  }
+
+  
   // Navega a crear nuevo admin
   irCrearAdmin(): void {
     this.router.navigate(['/crear-admin']);
