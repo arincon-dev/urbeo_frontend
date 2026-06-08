@@ -226,6 +226,11 @@ export class HomeAdminComponent implements OnInit {
     this.router.navigate(['/perfil-admin']);
   }
 
+  // Alias por compatibilidad con plantillas antiguas
+  irPerfilAdmin(): void {
+    this.irPerfil();
+  }
+
   private construirPeticionesFiltro() {
     const idEstadoSeleccionado = this.obtenerIdEstadoFiltro();
     const enTramiteSeleccionado = this.filtroEstado === 'enTramite';
@@ -306,4 +311,5 @@ export class HomeAdminComponent implements OnInit {
     return typeof usuario.id === 'number' ? usuario.id : null;
   }
 
+  
 }

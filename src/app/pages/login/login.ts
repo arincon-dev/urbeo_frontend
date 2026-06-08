@@ -12,6 +12,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 // Permite navegar entre páginas de la aplicación
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
     // Nombre con el que se utilizará este componente en HTML
@@ -41,7 +42,8 @@ export class LoginComponent {
     // Angular inyecta automáticamente Router y HttpClient
     constructor(
         private router: Router,
-        private http: HttpClient
+        private http: HttpClient,
+        private authService: AuthService
     ) { }
 
     // Obtiene información sobre la plataforma actual (navegador o servidor)
@@ -106,6 +108,8 @@ export class LoginComponent {
                         'usuarioSesion',
                         JSON.stringify(usuarioSesion)
                     );
+
+                    this.authService.guardarSesion(usuarioSesion);
                 }
 
                 // Forzamos la actualización de la vista
