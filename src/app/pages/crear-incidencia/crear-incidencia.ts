@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { Component, OnInit } from '@angular/core';
 import { ChangeDetectorRef } from '@angular/core';
+=======
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+>>>>>>> feat/mapav2
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,6 +12,9 @@ import { RegistroIncidenciaService } from '../../services/registro.incidencia.se
 import { CategoriaDTO, EstadoDTO } from '../../models/incidencia.models';
 import { PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+
+let L: any;
 
 @Component({
   selector: 'app-crear-incidencia',
@@ -15,7 +22,7 @@ import { isPlatformBrowser } from '@angular/common';
   styleUrl: './crear-incidencia.css',
   imports: [CommonModule, FormsModule]
 })
-export class CrearIncidenciaComponent implements OnInit {
+export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
 
   //Array de categorias para el desplegable
   categorias: CategoriaDTO[] = [];
@@ -23,7 +30,7 @@ export class CrearIncidenciaComponent implements OnInit {
 
   //Variables campos formulario
   categoriaSeleccionada: number | null = null;
-  ubicacion: string = '';
+  ubicacion: string = ''; 
   descripcion: string = '';
 
   imagenSeleccionada: string | null = null; // Para almacenar la imagen seleccionada
@@ -32,6 +39,10 @@ export class CrearIncidenciaComponent implements OnInit {
   errorFormulario: string = ''; // Mensaje error en el formulario
   cargando: boolean = false;
   private readonly platformId = inject(PLATFORM_ID);
+  map: any;
+  marker: any;
+  private http = inject(HttpClient);
+  private detector = inject(ChangeDetectorRef);
 
   constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService, private cdr: ChangeDetectorRef) { }
 
@@ -59,6 +70,72 @@ export class CrearIncidenciaComponent implements OnInit {
       }
     });
   }
+
+  async ngAfterViewInit() {
+      if (!isPlatformBrowser(this.platformId)) return;
+      const leaflet = await import('leaflet');
+      L = (leaflet as any).default || leaflet;
+      setTimeout(() => {
+        this.initMap();
+        this.map.invalidateSize();
+      }, 100);
+    }
+
+  private initMap() {
+    this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
+
+    const iconDefault = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+    });
+    L.Marker.prototype.options.icon = iconDefault;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(this.map);
+
+    this.map.on('click', (e: any) => {
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      if (this.marker) {
+        this.marker.setLatLng(e.latlng);
+      } else {
+        this.marker = L.marker(e.latlng).addTo(this.map);
+      }
+
+      this.ubicacion = 'Obteniendo dirección...';
+      this.detector.detectChanges();
+
+      this.http.get<any>(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`).subscribe({
+        next: (data) => {
+          this.ubicacion = data?.display_name ?? `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          this.detector.detectChanges();
+        },
+        error: () => {
+          this.ubicacion = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          this.detector.detectChanges();
+        }
+      });
+    });
+
+    /*this.map.on('click', (e: any) => {
+      const lat = e.latlng.lat.toFixed(6);
+      const lng = e.latlng.lng.toFixed(6);
+      this.ubicacion = `${lat}, ${lng}`;
+
+      if (this.marker) {
+        this.marker.setLatLng(e.latlng);
+      } else {
+        this.marker = L.marker(e.latlng).addTo(this.map);
+      }
+    });*/
+  }  
 
   seleccionarImagen(event: Event): void {
 
