@@ -9,7 +9,7 @@ import { Incidencia } from '../../models/incidencia.models'
 
 export class IncidenciasService {
 
-  private apiUrl = 'http://localhost:8081/api/incidencias';
+  private apiUrl = 'http://localhost:8080/api/incidencias';
   
   constructor(private http: HttpClient) {}
 

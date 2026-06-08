@@ -40,13 +40,16 @@ export interface EstadoDTO {
   nombre: string;
 }
 
-//interfaz para el mapa
 export interface Incidencia {
   id?: number;
-  titulo: string;
-  descripcion: string;
+  idUsuarioCreacion?: number;
   latitud: number;
   longitud: number;
-  categoria: string;
-  estado: string;
+  idCategoria?: number;
+  titulo?: string;
+  descripcion?: string;
+  categoria?: string;
+  estado?: string;
 }
+
+

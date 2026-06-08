@@ -16,6 +16,7 @@ let L: any;
 export class MapaIncidenciasComponent implements AfterViewInit {
 
   private platformId = inject(PLATFORM_ID);
+  private marker: any;
   private cdr = inject(ChangeDetectorRef);   
   private map: any;
   private markersLayer: any;
@@ -23,6 +24,8 @@ export class MapaIncidenciasComponent implements AfterViewInit {
   modalVisible = false;
   nuevaLat = 0;
   nuevaLng = 0;
+  ngZone: any;
+  ubicacion: any;
 
   constructor(private incidenciasService: IncidenciasService) {}
 
@@ -30,11 +33,63 @@ export class MapaIncidenciasComponent implements AfterViewInit {
     if (!isPlatformBrowser(this.platformId)) return;
     const leaflet = await import('leaflet');
     L = (leaflet as any).default || leaflet;
-    this.initMap();
-    this.cargarIncidencias();
+    this.ngZone.runOutsideAngular(() => this.initMap());
   }
 
-  initMap() {
+  private initMap() {
+    this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
+
+    const iconDefault = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+    });
+    L.Marker.prototype.options.icon = iconDefault;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(this.map);
+
+    this.map.on('click', (e: any) => {
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      if (this.marker) {
+        this.marker.setLatLng(e.latlng);
+      } else {
+        this.marker = L.marker(e.latlng).addTo(this.map);
+      }
+
+      this.ngZone.run(() => this.ubicacion = 'Obteniendo dirección...');
+
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`, {
+        headers: { 'Accept-Language': 'es' }
+      })
+        .then(res => res.json())
+        .then(data => {
+          this.ngZone.run(() => {
+            if (data && data.display_name) {
+              this.ubicacion = data.display_name;
+            } else {
+              this.ubicacion = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+            }
+          });
+          setTimeout(() => this.map.invalidateSize(), 100);
+        })
+        .catch(() => {
+          this.ngZone.run(() => {
+            this.ubicacion = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          });
+          setTimeout(() => this.map.invalidateSize(), 100);
+        });
+    });
+  }
+
+  /*initMap() {
     this.map = L.map('map').setView([37.1773, -3.5986], 13);
 
     const iconDefault = L.icon({
@@ -60,7 +115,9 @@ export class MapaIncidenciasComponent implements AfterViewInit {
       this.modalVisible = true;
       this.cdr.detectChanges();   
     });
-  }
+  }*/
+
+    
 
   cargarIncidencias() {
     this.markersLayer.clearLayers();
