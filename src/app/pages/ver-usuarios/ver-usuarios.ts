@@ -45,10 +45,19 @@ export class VerUsuariosComponent implements OnInit {
   usuariosPorPagina: number = 20;
   totalPaginas: number = 1;
 
+  // Credenciales del admin autenticado para operaciones sensibles
+  // (listar, activar/desactivar y borrar usuarios).
   adminActualCorreo = '';
   adminActualPassword = '';
+
+  // Controla la visibilidad del modal de confirmación de acceso.
+  // Se usa para forzar revalidación antes de operaciones administrativas.
   mostrarPopupCredenciales = false;
+
+  // Estado visual para bloquear acciones repetidas mientras se carga.
   cargando = false;
+
+  // Mensaje de error mostrado en pantalla cuando falla alguna operación.
   errorCarga = '';
   constructor(
     private router: Router,
@@ -58,6 +67,7 @@ export class VerUsuariosComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // Protegemos la ruta: solo usuarios autenticados y administradores.
     const usuario = this.authService.getUsuario();
     if (!usuario) {
       this.router.navigate(['/']);
@@ -67,17 +77,22 @@ export class VerUsuariosComponent implements OnInit {
       this.router.navigate(['/']);
       return;
     }
+
+    // Guardamos el correo del admin actual y pedimos contraseña
+    // para confirmar acceso a la gestión de usuarios.
     this.adminActualCorreo = usuario.correo;
     this.errorCarga = 'Introduce tu contraseña para cargar usuarios.';
     this.mostrarPopupCredenciales = true;
   }
 
   confirmarCredenciales(): void {
+    // Reutilizamos la carga de usuarios como punto único de validación.
     this.cargarUsuarios(this.adminActualPassword);
   }
 
 
   cargarUsuarios(passwordActual?: string): void {
+    // Evita lanzar peticiones duplicadas al pulsar varias veces.
     if (this.cargando) {
       return;
     }
@@ -86,10 +101,13 @@ export class VerUsuariosComponent implements OnInit {
       this.adminActualPassword = passwordActual;
     }
 
+    // Si faltan credenciales no tiene sentido consultar el backend.
     if (!this.adminActualCorreo.trim() || !this.adminActualPassword.trim()) {
       this.errorCarga = 'Introduce tu contraseña para cargar usuarios.';
       return;
     }
+
+    // Inicializamos estado de carga y limpiamos errores antiguos.
     this.cargando = true;
     this.errorCarga = '';
     const params: { [key: string]: string } = {
@@ -103,6 +121,8 @@ export class VerUsuariosComponent implements OnInit {
       params['nombre'] = this.filtroNombre.trim();
     }
 
+    // El backend puede devolver array directo o un objeto con data.
+    // Soportamos ambos formatos para evitar errores de integración.
     this.http.get<Usuario[] | { data: Usuario[] }>(
       'http://localhost:8080/inicio/usuarios',
       { params, observe: 'response' }).subscribe({
@@ -120,14 +140,8 @@ export class VerUsuariosComponent implements OnInit {
                 ? respuesta.data
                 : [];
 
-            console.log('[ver-usuarios] GET /inicio/usuarios - muestra cruda estadoCuenta',
-              usuariosCrudos.slice(0, 5).map((u) => ({
-                id: u.id,
-                estadoCuenta: (u as { estadoCuenta?: unknown }).estadoCuenta,
-                tipoEstadoCuenta: typeof (u as { estadoCuenta?: unknown }).estadoCuenta
-              }))
-            );
-
+            // Normalizamos la respuesta para que el resto de la UI
+            // trabaje con un modelo consistente de Usuario.
             this.todosLosUsuarios = usuariosCrudos
               .filter((usuario) => !!usuario && typeof usuario === 'object')
               .map((usuario) => {
@@ -141,26 +155,21 @@ export class VerUsuariosComponent implements OnInit {
                 };
               });
 
-            console.log('[ver-usuarios] Estado mapeado en frontend',
-              this.todosLosUsuarios.slice(0, 5).map((u) => ({
-                id: u.id,
-                estadoCuenta: u.estadoCuenta,
-                tipoEstadoCuenta: typeof u.estadoCuenta
-              }))
-            );
-
             this.aplicarFiltros();
           } finally {
+            // Forzamos refresco por robustez ante callbacks async.
             this.cdr.detectChanges();
           }
 
         },
         error: (err: HttpErrorResponse) => {
+          // Cerramos el estado de carga y mostramos el mejor mensaje posible.
           this.cargando = false;
           this.errorCarga =
             err?.error?.message ||
             err?.error?.detail ||
             'No se pudieron cargar los usuarios.';
+          // Garantiza que el modal/screen refleje el nuevo estado.
           this.cdr.detectChanges();
 
         }
@@ -184,6 +193,7 @@ export class VerUsuariosComponent implements OnInit {
   }
 
   onFiltroInput(campo: 'dni' | 'nombre', valor: string): void {
+    // Actualiza el filtro correspondiente según el input que cambió.
     if (campo === 'dni') {
       this.filtroDni = valor;
     } else {
@@ -197,7 +207,7 @@ export class VerUsuariosComponent implements OnInit {
   // Filtra la lista segun los filtros activos y actualiza la paginacion
   aplicarFiltros(): void {
 
-    let resultado = this.todosLosUsuarios.filter(u => {
+    const resultado = this.todosLosUsuarios.filter(u => {
 
       // Filtramos por tipo de usuario
       const esTipoCorrector =
@@ -248,6 +258,7 @@ export class VerUsuariosComponent implements OnInit {
 
   // Cambia a la pagina indicada
   cambiarPagina(pagina: number): void {
+    // Solo recalculamos el trozo visible para no reprocesar filtros.
     this.paginaActual = pagina;
     this.paginar();
   }
@@ -310,13 +321,6 @@ export class VerUsuariosComponent implements OnInit {
       estadoCuenta: String(nuevoEstado)
     };
 
-    console.log('[ver-usuarios] PUT /inicio/cambiar-estado - request', {
-      idUsuario: usuario.id,
-      estadoAnterior: usuario.estadoCuenta,
-      nuevoEstado,
-      params
-    });
-
     // Realizamos una petición PUT al backend para actualizar el estado.
     this.http.put<void>(
       'http://localhost:8080/inicio/cambiar-estado',
@@ -325,32 +329,18 @@ export class VerUsuariosComponent implements OnInit {
     ).subscribe({
 
       // Se ejecuta si la operación se realiza correctamente.
-      next: (response) => {
-        console.log('[ver-usuarios] PUT /inicio/cambiar-estado - response', {
-          status: response.status,
-          statusText: response.statusText
-        });
-
+      next: () => {
+        // Actualización inmutable para asegurar refresco de UI.
         this.todosLosUsuarios = this.todosLosUsuarios.map((u) =>
           u.id === usuario.id ? { ...u, estadoCuenta: nuevoEstado } : u
         );
+        // Reaplica filtros y paginación porque pudo cambiar de vista.
         this.aplicarFiltros();
         this.cdr.detectChanges();
-
-        console.log('[ver-usuarios] Estado local tras toggle', {
-          idUsuario: usuario.id,
-          estadoLocal: nuevoEstado
-        });
       },
 
       // Se ejecuta si ocurre algún error.
       error: (err: HttpErrorResponse) => {
-        console.error('[ver-usuarios] PUT /inicio/cambiar-estado - error', {
-          status: err.status,
-          message: err.message,
-          error: err.error
-        });
-
         // Intentamos mostrar el mensaje que venga del backend.
         // Si no existe, mostramos uno genérico.
         this.errorCarga =
@@ -363,6 +353,7 @@ export class VerUsuariosComponent implements OnInit {
 
   // Borra un usuario con confirmacion previa
   borrarUsuario(usuario: Usuario): void {
+    // Requiere credenciales válidas para operación destructiva.
     if (!this.adminActualCorreo.trim() || !this.adminActualPassword.trim()) {
       this.errorCarga =
         'La sesión de admin no es válida. Vuelve a introducir la contraseña.';
@@ -371,6 +362,7 @@ export class VerUsuariosComponent implements OnInit {
       return;
     }
 
+    // Confirmación explícita para evitar borrados accidentales.
     const confirmado = confirm(`¿Estas seguro de que quieres borrar a ${usuario.nombre}?`);
 
     if (confirmado) {
@@ -385,6 +377,7 @@ export class VerUsuariosComponent implements OnInit {
         { params, observe: 'response' }
       ).subscribe({
         next: () => {
+          // Solo removemos de UI cuando backend confirma éxito.
           this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
           this.aplicarFiltros();
           this.cdr.detectChanges();
