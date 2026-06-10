@@ -59,7 +59,7 @@ export class HomeCiudadanoComponent implements OnInit {
     forkJoin({
       categorias: this.registroIncidenciaService.listarCategorias(),
       estados: this.registroIncidenciaService.listarEstados(),
-      incidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario, true)
+      incidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario)
     }).subscribe({
       next: ({ categorias, estados, incidencias }) => {
         console.log('Incidencias cargadas:', incidencias.length);
