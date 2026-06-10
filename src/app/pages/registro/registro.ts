@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
     imports: [FormsModule],
     templateUrl: './registro.html',
     styleUrl: './registro.css',
-  
+
 })
 export class RegistroComponent {
 
@@ -20,6 +20,7 @@ export class RegistroComponent {
     segundoApellido: string = '';
     correo: string = '';
     password: string = '';
+    repetirPassword: string = '';
 
     cargando: boolean = false; // Indica si se esta procesando el registro
     error: string = ''; // Mensaje de error a mostrar si el registro falla
@@ -36,7 +37,7 @@ export class RegistroComponent {
         const segundoApellido = this.segundoApellido.trim();
         const correo = this.correo.trim();
         const password = this.password.trim();
-
+        const repetirPassword = this.repetirPassword.trim();
         if (!dni || !nombre || !primerApellido || !correo || !password) {
             this.error = 'Completa todos los campos obligatorios antes de registrarte.';
             return;
@@ -50,6 +51,11 @@ export class RegistroComponent {
 
         if (password.length < 6) {
             this.error = 'La password debe tener al menos 6 caracteres.';
+            return;
+        }
+        // Comprobamos que las dos passwords coinciden antes de enviar la solicitud al backend
+        if (password !== this.repetirPassword.trim()) {
+            this.error = 'Las passwords no coinciden. Comprueba que has escrito la misma en ambos campos.';
             return;
         }
 
