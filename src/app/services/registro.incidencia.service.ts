@@ -39,14 +39,9 @@ export class RegistroIncidenciaService {
     );
   }
 
-  listarIncidenciasPorUsuario(idUsuario: number, enTramite: boolean): Observable<IncidenciaDTO[]> {
+  listarIncidenciasPorUsuario(idUsuario: number): Observable<IncidenciaDTO[]> {
     return this.http.get<IncidenciaDTO[]>(
-      `${this.api}/incidencias/usuario/${idUsuario}/activas`,
-      {
-        params: {
-          enTramite: String(enTramite),
-        },
-      }
+      `${this.api}/incidencias/usuario/${idUsuario}`
     );
   }
 
