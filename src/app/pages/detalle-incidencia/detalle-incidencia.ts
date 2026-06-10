@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
@@ -26,10 +26,11 @@ export class DetalleIncidenciaComponent implements OnInit {
 
   categoriaNombre: string = '';
   estadoNombreActual: string = '';
+  estadoActualId: number | null = null;
   descripcionActual: string = '';
   private estadosMap = new Map<number, string>();
 
-  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService) {
+  constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService, private cdr: ChangeDetectorRef) {
   }
 
   ngOnInit(): void {
@@ -37,6 +38,9 @@ export class DetalleIncidenciaComponent implements OnInit {
     this.idIncidencia = Number(
       this.route.snapshot.paramMap.get('id')
     );
+
+    console.log('ID recibido:', this.idIncidencia);
+
 
     if (!this.idIncidencia) {
       this.error = 'ID inválido';
@@ -66,9 +70,11 @@ export class DetalleIncidenciaComponent implements OnInit {
         this.estadoNombreActual = this.estadoActual
           ? this.obtenerNombreEstado(this.estadoActual.idEstado)
           : 'Sin estado';
+        this.estadoActualId = this.estadoActual?.idEstado ?? null;
         this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
 
         this.cargando = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.error = 'Error cargando detalle de la incidencia';
@@ -82,14 +88,20 @@ export class DetalleIncidenciaComponent implements OnInit {
   }
 
   eliminarIncidencia(): void {
-    this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
-      next: () => {
-        this.router.navigate(['/home']);
-      },
-      error: () => {
-        this.error = 'Error al eliminar la incidencia';
-      }
-    });
+    const confirmado: boolean = window.confirm("¿Estás seguro de que quieres eliminar la incidencia?");
+    if (confirmado) {
+      this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
+        next: () => {
+          console.log("Incidencia eliminada");
+          this.router.navigate(['/home']);
+        },
+        error: () => {
+          this.error = 'Error al eliminar la incidencia';
+        }
+      });
+    } else {
+      console.log("Eliminación cancelada");
+    }
   }
 
   obtenerNombreEstadoLista(idEstado: number): string {
@@ -104,4 +116,7 @@ export class DetalleIncidenciaComponent implements OnInit {
     return this.estadosMap.get(idEstado) ?? `Estado ${idEstado}`;
   }
 
+  irModificarIncidencia(): void {
+    this.router.navigate(['/modificar-incidencia', this.incidencia!.id]);
+  }
 }

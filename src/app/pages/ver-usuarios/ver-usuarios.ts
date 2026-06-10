@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 // Interfaz que define como es un usuario en esta lista
 interface Usuario {
@@ -10,8 +12,10 @@ interface Usuario {
   dni: string;
   correo: string;
   esAdmin: boolean;
-  activo: boolean;
+  estadoCuenta: boolean
 }
+
+
 
 @Component({
   selector: 'app-ver-usuarios',
@@ -20,6 +24,7 @@ interface Usuario {
   imports: [CommonModule, FormsModule]
 })
 export class VerUsuariosComponent implements OnInit {
+
 
   // Lista completa de usuarios
   todosLosUsuarios: Usuario[] = [];
@@ -40,30 +45,161 @@ export class VerUsuariosComponent implements OnInit {
   usuariosPorPagina: number = 20;
   totalPaginas: number = 1;
 
-  constructor(private router: Router) { }
+  // Credenciales del admin autenticado para operaciones sensibles
+  // (listar, activar/desactivar y borrar usuarios).
+  adminActualCorreo = '';
+  adminActualPassword = '';
+
+  // Controla la visibilidad del modal de confirmación de acceso.
+  // Se usa para forzar revalidación antes de operaciones administrativas.
+  mostrarPopupCredenciales = false;
+
+  // Estado visual para bloquear acciones repetidas mientras se carga.
+  cargando = false;
+
+  // Mensaje de error mostrado en pantalla cuando falla alguna operación.
+  errorCarga = '';
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private http: HttpClient,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
-    this.cargarUsuarios();
+    // Protegemos la ruta: solo usuarios autenticados y administradores.
+    const usuario = this.authService.getUsuario();
+    if (!usuario) {
+      this.router.navigate(['/']);
+      return;
+    }
+    if (!usuario.esAdmin) {
+      this.router.navigate(['/']);
+      return;
+    }
+
+    // Guardamos el correo del admin actual y pedimos contraseña
+    // para confirmar acceso a la gestión de usuarios.
+    this.adminActualCorreo = usuario.correo;
+    this.errorCarga = 'Introduce tu contraseña para cargar usuarios.';
+    this.mostrarPopupCredenciales = true;
   }
 
-  // Carga los datos de prueba
-  // Mas adelante esto sera una llamada al backend
-  cargarUsuarios(): void {
-    this.todosLosUsuarios = [
-      { id: 1, nombre: 'Ivan', dni: '12345678A', correo: 'ivan@correo.com', esAdmin: false, activo: true },
-      { id: 2, nombre: 'Cintia', dni: '87654321B', correo: 'cintia@correo.com', esAdmin: false, activo: true },
-      { id: 3, nombre: 'Jose', dni: '11223344C', correo: 'jose@correo.com', esAdmin: true, activo: false },
-      { id: 4, nombre: 'Alvaro', dni: '00000000A', correo: 'alvaro@urbeo.com', esAdmin: true, activo: true },
-      { id: 5, nombre: 'Rafa', dni: '55667788D', correo: 'rafa@correo.com', esAdmin: false, activo: true },
-    ];
+  confirmarCredenciales(): void {
+    // Reutilizamos la carga de usuarios como punto único de validación.
+    this.cargarUsuarios(this.adminActualPassword);
+  }
 
-    this.aplicarFiltros();
+
+  cargarUsuarios(passwordActual?: string): void {
+    // Evita lanzar peticiones duplicadas al pulsar varias veces.
+    if (this.cargando) {
+      return;
+    }
+
+    if (typeof passwordActual === 'string') {
+      this.adminActualPassword = passwordActual;
+    }
+
+    // Si faltan credenciales no tiene sentido consultar el backend.
+    if (!this.adminActualCorreo.trim() || !this.adminActualPassword.trim()) {
+      this.errorCarga = 'Introduce tu contraseña para cargar usuarios.';
+      return;
+    }
+
+    // Inicializamos estado de carga y limpiamos errores antiguos.
+    this.cargando = true;
+    this.errorCarga = '';
+    const params: { [key: string]: string } = {
+      correo: this.adminActualCorreo,
+      password: this.adminActualPassword.trim()
+    };
+    if (this.filtroDni.trim()) {
+      params['dni'] = this.filtroDni.trim();
+    }
+    if (this.filtroNombre.trim()) {
+      params['nombre'] = this.filtroNombre.trim();
+    }
+
+    // El backend puede devolver array directo o un objeto con data.
+    // Soportamos ambos formatos para evitar errores de integración.
+    this.http.get<Usuario[] | { data: Usuario[] }>(
+      'http://localhost:8080/inicio/usuarios',
+      { params, observe: 'response' }).subscribe({
+        next: (response) => {
+          try {
+            // Limpiamos el estado de carga inmediatamente para evitar quedarse bloqueado
+            // si hay cualquier problema posterior de parseo o filtrado.
+            this.cargando = false;
+            this.mostrarPopupCredenciales = false;
+
+            const respuesta = response.body;
+            const usuariosCrudos = Array.isArray(respuesta)
+              ? respuesta
+              : respuesta && Array.isArray(respuesta.data)
+                ? respuesta.data
+                : [];
+
+            // Normalizamos la respuesta para que el resto de la UI
+            // trabaje con un modelo consistente de Usuario.
+            this.todosLosUsuarios = usuariosCrudos
+              .filter((usuario) => !!usuario && typeof usuario === 'object')
+              .map((usuario) => {
+                return {
+                  id: usuario.id ?? 0,
+                  nombre: usuario.nombre ?? '',
+                  dni: usuario.dni ?? '',
+                  correo: usuario.correo ?? '',
+                  esAdmin: usuario.esAdmin === true,
+                  estadoCuenta: usuario.estadoCuenta === true
+                };
+              });
+
+            this.aplicarFiltros();
+          } finally {
+            // Forzamos refresco por robustez ante callbacks async.
+            this.cdr.detectChanges();
+          }
+
+        },
+        error: (err: HttpErrorResponse) => {
+          // Cerramos el estado de carga y mostramos el mejor mensaje posible.
+          this.cargando = false;
+          this.errorCarga =
+            err?.error?.message ||
+            err?.error?.detail ||
+            'No se pudieron cargar los usuarios.';
+          // Garantiza que el modal/screen refleje el nuevo estado.
+          this.cdr.detectChanges();
+
+        }
+      });
+
+
+
+
   }
 
   // Cambia entre ver ciudadanos o admins
   cambiarTipo(tipo: string): void {
+    if (this.filtroTipo === tipo) {
+      return;
+    }
+
     this.filtroTipo = tipo;
     // Volvemos a la primera pagina al cambiar de tipo
+    this.paginaActual = 1;
+    this.aplicarFiltros();
+  }
+
+  onFiltroInput(campo: 'dni' | 'nombre', valor: string): void {
+    // Actualiza el filtro correspondiente según el input que cambió.
+    if (campo === 'dni') {
+      this.filtroDni = valor;
+    } else {
+      this.filtroNombre = valor;
+    }
+
     this.paginaActual = 1;
     this.aplicarFiltros();
   }
@@ -71,10 +207,15 @@ export class VerUsuariosComponent implements OnInit {
   // Filtra la lista segun los filtros activos y actualiza la paginacion
   aplicarFiltros(): void {
 
-    let resultado = this.todosLosUsuarios.filter(u => {
+    const resultado = this.todosLosUsuarios.filter(u => {
 
       // Filtramos por tipo de usuario
-      const esTipoCorrector = this.filtroTipo === 'admin' ? u.esAdmin : !u.esAdmin;
+      const esTipoCorrector =
+        this.filtroTipo === 'admin'
+          ? u.esAdmin
+          : this.filtroTipo === 'ciudadano'
+            ? !u.esAdmin
+            : true;
 
       // Filtramos por DNI si hay texto escrito
       // toLowerCase hace la busqueda insensible a mayusculas
@@ -117,49 +258,138 @@ export class VerUsuariosComponent implements OnInit {
 
   // Cambia a la pagina indicada
   cambiarPagina(pagina: number): void {
+    // Solo recalculamos el trozo visible para no reprocesar filtros.
     this.paginaActual = pagina;
     this.paginar();
   }
 
-  // Activa o desactiva un usuario
+  // Activa o desactiva la cuenta de un usuario
   toggleEstado(usuario: Usuario): void {
 
-    // Si es admin comprobamos que no sea el ultimo antes de desactivar
-    if (usuario.esAdmin && usuario.activo) {
-      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.activo);
+    // Si el usuario es administrador y actualmente está activo,
+    // comprobamos que no sea el último administrador del sistema.
+    if (usuario.esAdmin && usuario.estadoCuenta) {
+
+      // Obtenemos todos los administradores que siguen activos.
+      const adminsActivos = this.todosLosUsuarios.filter(
+        u => u.esAdmin && u.estadoCuenta
+      );
+
+      // Si sólo queda un administrador activo, no permitimos desactivarlo.
+      // Esto evita que el sistema se quede sin ningún admin.
       if (adminsActivos.length <= 1) {
         alert('No puedes desactivar el ultimo admin del sistema');
-        return;
+        return; // Salimos del método
       }
     }
 
-    // Cambiamos el estado
-    usuario.activo = !usuario.activo;
-    console.log('Estado cambiado:', usuario.nombre, usuario.activo);
-    // Aqui mas adelante llamaremos al backend
+    // Verificamos que el administrador actual tenga credenciales válidas.
+    // trim() elimina espacios al principio y al final.
+    if (
+      !this.adminActualCorreo.trim() ||
+      !this.adminActualPassword.trim()
+    ) {
+
+      // Guardamos un mensaje de error para mostrarlo en pantalla.
+      this.errorCarga =
+        'La sesión de admin no es válida. Vuelve a introducir la contraseña.';
+
+      // Mostramos el popup para volver a introducir credenciales.
+      this.mostrarPopupCredenciales = true;
+
+      return; // No continuamos con la operación
+    }
+
+    // Invertimos el estado actual del usuario.
+    // Si está activo (true) pasará a desactivado (false).
+    // Si está desactivado (false) pasará a activo (true).
+    const nuevoEstado = !usuario.estadoCuenta;
+
+    // Construimos los parámetros que enviaremos al backend.
+    const params: { [key: string]: string } = {
+
+      // Correo del administrador que realiza la acción.
+      correo: this.adminActualCorreo,
+
+      // Contraseña del administrador.
+      password: this.adminActualPassword.trim(),
+
+      // ID del usuario cuyo estado queremos modificar.
+      idUsuario: String(usuario.id),
+
+      // Nuevo estado que queremos asignar.
+      estadoCuenta: String(nuevoEstado)
+    };
+
+    // Realizamos una petición PUT al backend para actualizar el estado.
+    this.http.put<void>(
+      'http://localhost:8080/inicio/cambiar-estado',
+      null, // No enviamos body, sólo parámetros
+      { params, observe: 'response' }
+    ).subscribe({
+
+      // Se ejecuta si la operación se realiza correctamente.
+      next: () => {
+        // Actualización inmutable para asegurar refresco de UI.
+        this.todosLosUsuarios = this.todosLosUsuarios.map((u) =>
+          u.id === usuario.id ? { ...u, estadoCuenta: nuevoEstado } : u
+        );
+        // Reaplica filtros y paginación porque pudo cambiar de vista.
+        this.aplicarFiltros();
+        this.cdr.detectChanges();
+      },
+
+      // Se ejecuta si ocurre algún error.
+      error: (err: HttpErrorResponse) => {
+        // Intentamos mostrar el mensaje que venga del backend.
+        // Si no existe, mostramos uno genérico.
+        this.errorCarga =
+          err?.error?.message ||
+          err?.error?.detail ||
+          'No se pudo cambiar el estado del usuario.';
+      }
+    });
   }
 
   // Borra un usuario con confirmacion previa
   borrarUsuario(usuario: Usuario): void {
-
-    // Si es admin comprobamos que no sea el ultimo
-    if (usuario.esAdmin) {
-      const adminsActivos = this.todosLosUsuarios.filter(u => u.esAdmin && u.activo);
-      if (adminsActivos.length <= 1) {
-        alert('No puedes borrar el ultimo admin del sistema');
-        return;
-      }
+    // Requiere credenciales válidas para operación destructiva.
+    if (!this.adminActualCorreo.trim() || !this.adminActualPassword.trim()) {
+      this.errorCarga =
+        'La sesión de admin no es válida. Vuelve a introducir la contraseña.';
+      this.mostrarPopupCredenciales = true;
+      this.cdr.detectChanges();
+      return;
     }
 
+    // Confirmación explícita para evitar borrados accidentales.
     const confirmado = confirm(`¿Estas seguro de que quieres borrar a ${usuario.nombre}?`);
 
     if (confirmado) {
-      // Eliminamos el usuario del array local
-      // filter devuelve un nuevo array sin el usuario borrado
-      this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
-      console.log('Usuario borrado:', usuario.nombre);
-      // Aqui mas adelante llamaremos al backend
-      this.aplicarFiltros();
+      const params: { [key: string]: string } = {
+        correo: this.adminActualCorreo,
+        password: this.adminActualPassword.trim(),
+        idUsuario: String(usuario.id)
+      };
+
+      this.http.delete<void>(
+        'http://localhost:8080/inicio/eliminar-cuenta',
+        { params, observe: 'response' }
+      ).subscribe({
+        next: () => {
+          // Solo removemos de UI cuando backend confirma éxito.
+          this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
+          this.aplicarFiltros();
+          this.cdr.detectChanges();
+        },
+        error: (err: HttpErrorResponse) => {
+          this.errorCarga =
+            err?.error?.message ||
+            err?.error?.detail ||
+            'No se pudo borrar el usuario.';
+          this.cdr.detectChanges();
+        }
+      });
     }
   }
 

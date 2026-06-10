@@ -1,0 +1,164 @@
+.modificar-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.modificar-container header {
+  margin-bottom: 2rem;
+}
+
+.modificar-container header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.modificar-card,
+.historial {
+  background-color: var(--color-blanco);
+  padding: 1.5rem;
+  border-radius: var(--radio-borde-grande);
+  box-shadow: var(--sombra-suave);
+  margin-bottom: 1.5rem;
+}
+
+.historial h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.registro {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.registro p {
+  margin-bottom: 0.3rem;
+}
+
+/* Campos del formulario */
+.campo-form {
+  margin-bottom: 1.2rem;
+}
+
+.campo-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  margin-bottom: 0.5rem;
+}
+
+.campo-form input,
+.campo-form textarea,
+.campo-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-blanco);
+}
+
+.campo-form input:focus,
+.campo-form textarea:focus,
+.campo-form select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.campo-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.campo-form p {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+  margin-top: 0.3rem;
+}
+
+/* Acciones */
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.acciones button {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  flex: 1;
+  min-width: 150px;
+}
+
+.btn-guardar {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.btn-guardar:hover {
+  background-color: var(--color-primario-hover);
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+
+.btn-cancelar:hover {
+  background-color: var(--color-primario-claro);
+}
+
+.btn-eliminar {
+  background-color: var(--color-denegada);
+  color: var(--color-blanco);
+  flex: 1;
+  min-width: 150px;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+  transform: translateY(-2px);
+}
+
+.error {
+  color: var(--color-denegada);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.campo-info {
+  margin-bottom: 0.9rem;
+}
+
+.campo-info label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.campo-info p {
+  color: var(--color-texto);
+  font-size: 0.95rem;
+}

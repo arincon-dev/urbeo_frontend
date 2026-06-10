@@ -15,6 +15,8 @@ import { CrearAdminComponent } from './pages/crear-admin/crear-admin';
 import { PerfilAdminComponent } from './pages/perfil-admin/perfil-admin';
 import { VerUsuariosComponent } from './pages/ver-usuarios/ver-usuarios';
 import { DetalleIncidenciaComponent } from './pages/detalle-incidencia/detalle-incidencia';
+import { ModificarIncidenciaComponent } from './pages/modificar-incidencia/modificar-incidencia';
+import { MapaIncidenciasComponent } from './maps/mapa-incidencias/mapa-incidencias';
 
 // Este array define las rutas de la aplicación
 // Cada objeto es una ruta: { path: 'url', component: ComponenteQueSeMustra }
@@ -38,6 +40,8 @@ export const routes: Routes = [
 
   { path: 'detalle-incidencia/:id', component: DetalleIncidenciaComponent },
 
+  {path: 'modificar-incidencia/:id', component: ModificarIncidenciaComponent},
+
   { path: 'home-admin', component: HomeAdminComponent },
 
   { path: 'crear-admin', component: CrearAdminComponent },
@@ -45,6 +49,8 @@ export const routes: Routes = [
   { path: 'perfil-admin', component: PerfilAdminComponent },
 
   { path: 'ver-usuarios', component: VerUsuariosComponent },
+
+  { path: 'mapa', component: MapaIncidenciasComponent },
 
   // Ruta comodín: si alguien escribe una URL que no existe,
   // lo redirigimos al inicio en lugar de mostrar una página en blanco

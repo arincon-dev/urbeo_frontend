@@ -39,9 +39,18 @@
   margin-bottom: 0.3rem;
 }
 
+.acciones-izquierda {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.acciones-derecha {
+  display: flex;
+}
+
 .acciones {
   display: flex;
-  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
 }
 
@@ -64,7 +73,18 @@
   background-color: #dc2626;
 }
 
+.btn-modificar {
+  background-color: var(--color-denegada);
+  color: var(--color-blanco);
+  border: none;
+}
+
+.btn-modificar:hover {
+  background-color: #2687dc;
+}
+
 .btn-home {
+  
   background-color: transparent;
   color: var(--color-primario);
   border: 2px solid var(--color-primario);
