@@ -46,9 +46,14 @@
   align-items: center;
 }
 
-.incidencia-categoria {
+.estado-resuelta {
+  color: green;
   font-weight: 600;
-  color: var(--color-texto);
+}
+
+.estado-rechazada {
+  color: red;
+  font-weight: 600;
 }
 
 .incidencia-ubicacion,
