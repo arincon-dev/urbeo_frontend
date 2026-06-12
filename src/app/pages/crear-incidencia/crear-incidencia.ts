@@ -26,6 +26,8 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
   //Variables campos formulario
   categoriaSeleccionada: number | null = null;
   ubicacion: string = ''; 
+  latitud: number | null = null;
+  longitud: number | null = null;
   descripcion: string = '';
 
   imagenSeleccionada: string | null = null; // Para almacenar la imagen seleccionada
@@ -54,7 +56,7 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
 
         this.cargando = false;
 
-        // 🔥 FORZAR REFRESH
+        // FORZAR REFRESH
         this.cdr.detectChanges();
       },
       error: () => {
@@ -98,6 +100,10 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
 
+      // Guardamos las coordenadas seleccionadas
+      this.latitud = lat;
+      this.longitud = lng;
+
       if (this.marker) {
         this.marker.setLatLng(e.latlng);
       } else {
@@ -119,17 +125,6 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
       });
     });
 
-    /*this.map.on('click', (e: any) => {
-      const lat = e.latlng.lat.toFixed(6);
-      const lng = e.latlng.lng.toFixed(6);
-      this.ubicacion = `${lat}, ${lng}`;
-
-      if (this.marker) {
-        this.marker.setLatLng(e.latlng);
-      } else {
-        this.marker = L.marker(e.latlng).addTo(this.map);
-      }
-    });*/
   }  
 
   seleccionarImagen(event: Event): void {
@@ -168,6 +163,11 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    if (this.latitud === null || this.longitud === null) {
+    this.errorFormulario = 'Selecciona una ubicación en el mapa.';
+    return;
+    }
+
     if (!this.descripcion.trim()) {
       this.errorFormulario = 'Descripcion obligatoria.';
       return;
@@ -191,6 +191,8 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
     this.registroIncidenciaService.crearIncidencia(idUsuario, {
       idCategoria: this.categoriaSeleccionada,
       ubicacion: this.ubicacion.trim(),
+      latitud: this.latitud,
+      longitud: this.longitud,
       idEstado: estadoInicial.id,
       descripcion: this.descripcion.trim(),
       imagen: this.imagenBytes,
