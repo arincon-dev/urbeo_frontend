@@ -41,6 +41,7 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
   imagenBytes: number[] | null = null;
   map: any;
   marker: any;
+  private iconDefault: any;
   private http = inject(HttpClient);
 
   cargando = false;
@@ -82,58 +83,107 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     }, 100);
   }
 
-  private initMap() {
+  /*private initMap() {
 
-  this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
+    this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
 
-  const iconDefault = L.icon({
-    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-    iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-  });
-
-  L.Marker.prototype.options.icon = iconDefault;
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(this.map);
-
-  this.map.on('click', (e: any) => {
-
-    const lat = e.latlng.lat;
-    const lng = e.latlng.lng;
-
-    this.latitud = lat;
-    this.longitud = lng;
-
-    if (this.marker) {
-      this.marker.setLatLng(e.latlng);
-    } else {
-      this.marker = L.marker(e.latlng).addTo(this.map);
-    }
-
-    this.ubicacionEditada = 'Obteniendo dirección...';
-    this.cdr.detectChanges();
-
-    this.http.get<any>(
-      `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
-    ).subscribe({
-      next: (data) => {
-        this.ubicacionEditada =
-          data?.display_name ?? `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-
-        this.cdr.detectChanges();
-      },
-      error: () => {
-        this.ubicacionEditada = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-        this.cdr.detectChanges();
-      }
+    const iconDefault = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
     });
 
+    this.iconDefault = iconDefault;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(this.map);
+
+    this.map.on('click', (e: any) => {
+
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      this.latitud = lat;
+      this.longitud = lng;
+
+      if (this.marker) {
+        this.map.removeLayer(this.marker);
+      }
+      this.marker = L.marker(e.latlng, { icon: this.iconDefault }).addTo(this.map);
+
+      this.ubicacionEditada = 'Obteniendo dirección...';
+      this.cdr.detectChanges();
+
+      this.http.get<any>(
+        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
+      ).subscribe({
+        next: (data) => {
+          this.ubicacionEditada =
+            data?.display_name ?? `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.ubicacionEditada = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          this.cdr.detectChanges();
+        }
+      });
+
+      });
+  }*/
+
+  private initMap() {
+    this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
+
+    this.iconDefault = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+    });
+
+    L.Marker.prototype.options.icon = this.iconDefault;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(this.map);
+
+    this.map.on('click', (e: any) => {
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      this.latitud = lat;
+      this.longitud = lng;
+
+      if (this.marker) {
+        this.map.removeLayer(this.marker);
+      }
+      this.marker = L.marker(e.latlng, { icon: this.iconDefault }).addTo(this.map);
+
+      this.ubicacionEditada = 'Obteniendo dirección...';
+      this.cdr.detectChanges();
+
+      this.http.get<any>(
+        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
+      ).subscribe({
+        next: (data) => {
+          this.ubicacionEditada =
+            data?.display_name ?? `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.ubicacionEditada = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          this.cdr.detectChanges();
+        }
+      });
     });
   }
 
@@ -152,16 +202,12 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     );
 
     if (this.marker) {
-      this.marker.setLatLng([
-        this.latitud,
-        this.longitud
-      ]);
-    } else {
-      this.marker = L.marker([
-        this.latitud,
-        this.longitud
-      ]).addTo(this.map);
+      this.map.removeLayer(this.marker);
     }
+    this.marker = L.marker(
+      [this.latitud, this.longitud],
+      { icon: this.iconDefault }
+    ).addTo(this.map);
   }
 
   private obtenerUsuario(): void {
@@ -212,14 +258,13 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
           ) {
             this.map.setView([this.latitud, this.longitud], 17);
 
-            if (this.marker) {
-              this.marker.setLatLng([this.latitud, this.longitud]);
-            } else {
-              this.marker = L.marker([
-                this.latitud,
-                this.longitud
-              ]).addTo(this.map);
+          if (this.marker) {
+              this.map.removeLayer(this.marker);
             }
+            this.marker = L.marker(
+              [this.latitud, this.longitud],
+              { icon: this.iconDefault }
+            ).addTo(this.map);
           }         
 
           this.cargando = false;
@@ -286,6 +331,8 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     this.registroSvc.actualizarIncidencia(this.idIncidencia, {
       idCategoria: this.categoriaSeleccionada,
       ubicacion: this.ubicacionEditada.trim(),
+      latitud: this.latitud ?? undefined,
+      longitud: this.longitud ?? undefined,
     }).subscribe({
       next: () => {
         // Luego creamos un nuevo registro con los cambios
