@@ -42,6 +42,31 @@ export class RegistroIncidenciaService {
       `${this.api}/incidencias/usuario/${idUsuario}`);
   }
 
+  listarIncidenciasPorUsuarioYEstado(idUsuario: number, enTramite: boolean = false): Observable<IncidenciaDTO[]> {
+    let params = new HttpParams().set('enTramite', String(enTramite));
+
+    // Inyección de cabeceras de autenticación requeridas por el backend
+    let headers = new HttpHeaders();
+    const datosSesion = localStorage.getItem('usuarioSesion');
+    if (datosSesion) {
+      try {
+        const usuario = JSON.parse(datosSesion);
+        if (usuario.correo && usuario.password) {
+          headers = headers
+            .set('correo', usuario.correo)
+            .set('password', usuario.password);
+        }
+      } catch (e) {
+        console.error('Error al parsear el usuario de la sesión para las cabeceras', e);
+      }
+    }
+
+    return this.http.get<IncidenciaDTO[]>(
+      `${this.api}/incidencias/usuario/${idUsuario}/activas`,
+      { params, headers }
+    );
+  }
+
   listarIncidenciasConFiltros(
     idCategoria?: number,
     idEstado?: number,
