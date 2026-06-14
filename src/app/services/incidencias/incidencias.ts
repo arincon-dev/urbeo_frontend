@@ -13,30 +13,17 @@ export class IncidenciasService {
 
   constructor(private http: HttpClient) { }
 
-  private getHeaders(): HttpHeaders {
-    const usuarioString = localStorage.getItem('usuarioSesion');
-    const usuario = usuarioString ? JSON.parse(usuarioString) : null;
-
-    const correo = usuario?.correo ?? '';
-    const password = localStorage.getItem('password') ?? '';
-
-    return new HttpHeaders({
-      correo: correo,
-      password: password
-    });
-  }
-
   cargarIncidencias(): Observable<Incidencia[]> {
-    return this.http.get<Incidencia[]>(this.apiUrl, { headers: this.getHeaders() });
+    return this.http.get<Incidencia[]>(this.apiUrl);
   }
 
   crearIncidencia(incidencia: Incidencia): Observable<Incidencia> {
-    return this.http.post<Incidencia>(this.apiUrl, incidencia, { headers: this.getHeaders() });
+    return this.http.post<Incidencia>(this.apiUrl, incidencia);
   }
 
   guardarIncidencia(incidencia: Incidencia): Observable<Incidencia> {
     if (incidencia.id) {
-      return this.http.put<Incidencia>(`${this.apiUrl}/${incidencia.id}`, incidencia, { headers: this.getHeaders() });
+      return this.http.put<Incidencia>(`${this.apiUrl}/${incidencia.id}`, incidencia);
     } else {
       return this.crearIncidencia(incidencia);
     }

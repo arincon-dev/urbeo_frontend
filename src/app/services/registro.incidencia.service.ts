@@ -19,48 +19,27 @@ export class RegistroIncidenciaService {
 
   constructor(private http: HttpClient) { }
 
-  private getHeaders(): HttpHeaders {
-    const usuarioString = localStorage.getItem('usuarioSesion');
-    const usuario = usuarioString ? JSON.parse(usuarioString) : null;
-
-    const correo = usuario?.correo ?? '';
-    const password = localStorage.getItem('password') ?? '';
-
-    return new HttpHeaders({
-      correo: correo,
-      password: password
-    });
-  }
-
 
   obtenerIncidencia(id: number): Observable<IncidenciaDTO> {
     return this.http.get<IncidenciaDTO>(
-      `${this.api}/incidencias/${id}`,
-      { headers: this.getHeaders() }
-    );
+      `${this.api}/incidencias/${id}`);
   }
 
   crearIncidencia(idUsuario: number, payload: CreacionIncidenciaDTO): Observable<IncidenciaDTO> {
     return this.http.post<IncidenciaDTO>(
       `${this.api}/incidencias/${idUsuario}`,
-      payload,
-      { headers: this.getHeaders() }
-    );
+      payload);
   }
 
   actualizarIncidencia(id: number, payload: IncidenciaPostDTO): Observable<IncidenciaDTO> {
     return this.http.put<IncidenciaDTO>(
       `${this.api}/incidencias/${id}`,
-      payload,
-      { headers: this.getHeaders() }
-    );
+      payload);
   }
 
   listarIncidenciasPorUsuario(idUsuario: number): Observable<IncidenciaDTO[]> {
     return this.http.get<IncidenciaDTO[]>(
-      `${this.api}/incidencias/usuario/${idUsuario}`,
-      { headers: this.getHeaders() }
-    );
+      `${this.api}/incidencias/usuario/${idUsuario}`);
   }
 
   listarIncidenciasConFiltros(
@@ -90,43 +69,36 @@ export class RegistroIncidenciaService {
 
     return this.http.get<IncidenciaDTO[]>(
       `${this.api}/incidencias`,
-      { params, headers: this.getHeaders() }
+      { params }
     );
   }
 
   listarCategorias(): Observable<CategoriaDTO[]> {
-    return this.http.get<CategoriaDTO[]>(`${this.api}/categorias`, { headers: this.getHeaders() });
+    return this.http.get<CategoriaDTO[]>(`${this.api}/categorias`);
   }
 
   listarEstados(): Observable<EstadoDTO[]> {
-    return this.http.get<EstadoDTO[]>(`${this.api}/estados`,
-      { headers: this.getHeaders() });
+    return this.http.get<EstadoDTO[]>(`${this.api}/estados`);
   }
 
   obtenerRegistros(idIncidencia: number): Observable<IncidenciaRegistroDTO[]> {
     return this.http.get<IncidenciaRegistroDTO[]>(
-      `${this.api}/registro-incidencia/lista-registros/${idIncidencia}`,
-      { headers: this.getHeaders() }
-    );
+      `${this.api}/registro-incidencia/lista-registros/${idIncidencia}`);
   }
 
   obtenerUltimoRegistro(idIncidencia: number): Observable<IncidenciaRegistroDTO | null> {
     return this.http.get<IncidenciaRegistroDTO | null>(
-      `${this.api}/registro-incidencia/ultimo-registro/${idIncidencia}`,
-      { headers: this.getHeaders() }
-    );
+      `${this.api}/registro-incidencia/ultimo-registro/${idIncidencia}`);
   }
 
   crearRegistro(idUsuario: number, payload: IncidenciaRegistroDTO): Observable<IncidenciaRegistroDTO> {
     return this.http.post<IncidenciaRegistroDTO>(
       `${this.api}/registro-incidencia/registro/${idUsuario}`,
-      payload,
-      { headers: this.getHeaders() }
-    );
+      payload);
   }
 
   eliminarIncidencia(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.api}/incidencias/${id}`, { headers: this.getHeaders() });
+    return this.http.delete<void>(`${this.api}/incidencias/${id}`);
   }
 }
 
