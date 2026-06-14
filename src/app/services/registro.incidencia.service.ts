@@ -20,11 +20,15 @@ export class RegistroIncidenciaService {
   constructor(private http: HttpClient) { }
 
   private getHeaders(): HttpHeaders {
-    const correo = localStorage.getItem('correo') || '';
-    const password = localStorage.getItem('password') || '';
+    const usuarioString = localStorage.getItem('usuarioSesion');
+    const usuario = usuarioString ? JSON.parse(usuarioString) : null;
+
+    const correo = usuario?.correo ?? '';
+    const password = localStorage.getItem('password') ?? '';
+
     return new HttpHeaders({
-      'correo': correo,
-      'password': password
+      correo: correo,
+      password: password
     });
   }
 
