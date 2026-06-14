@@ -124,6 +124,9 @@ export class PerfilCiudadanoComponent implements OnInit {
     ).subscribe({
 
       next: () => {
+        if (isPlatformBrowser(this.platformId)) {
+          localStorage.setItem('passwordSesion', this.passwordNueva);
+        }
         this.cerrarModalPassword();
       },
 
