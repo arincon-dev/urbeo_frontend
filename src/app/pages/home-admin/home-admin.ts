@@ -127,6 +127,10 @@ export class HomeAdminComponent implements OnInit {
     });
   }
 
+    irDetalleIncidencia(id: number): void {
+    this.router.navigate(['/detalle-incidencia', id]);
+  }
+
   // Abre el modal de detalle con la incidencia que se ha pulsado
   abrirDetalle(incidencia: Incidencia): void {
     this.incidenciaSeleccionada = incidencia;

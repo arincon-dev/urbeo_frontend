@@ -47,7 +47,7 @@
   <!-- Lista de incidencias -->
   <div class="lista-incidencias">
     <button class="tarjeta-incidencia" *ngFor="let incidencia of incidenciasFiltradas"
-      (click)="abrirDetalle(incidencia)">
+      (click)="irDetalleIncidencia(incidencia.id)">
 
       <div class="tarjeta-fila">
         <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
