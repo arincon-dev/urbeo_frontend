@@ -91,7 +91,7 @@ export class RegistroIncidenciaService {
   }
 
   listarCategorias(): Observable<CategoriaDTO[]> {
-    return this.http.get<CategoriaDTO[]>(`${this.api}/categorias`);
+    return this.http.get<CategoriaDTO[]>(`${this.api}/categorias`, { headers: this.getHeaders() });
   }
 
   listarEstados(): Observable<EstadoDTO[]> {
