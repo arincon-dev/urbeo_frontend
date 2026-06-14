@@ -108,6 +108,7 @@ export class LoginComponent {
                         'usuarioSesion',
                         JSON.stringify(usuarioSesion)
                     );
+                    localStorage.setItem('password', this.password);
 
                     this.authService.guardarSesion(usuarioSesion);
                     localStorage.setItem('passwordSesion', this.password);
