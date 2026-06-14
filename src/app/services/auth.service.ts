@@ -85,6 +85,14 @@ export class AuthService {
     return this.getUsuario()?.esAdmin === true;
   }
 
+  //Coge la contraseña y la guarda en local
+  getPassword(): string | null {
+    if (isPlatformBrowser(this.platformId)) {
+      return localStorage.getItem('passwordSesion');
+    }
+    return null;
+  }
+
   // Elimina el usuario de la sesion
   // Lo llamamos cuando el usuario cierra sesion
   cerrarSesion(): void {
@@ -92,6 +100,7 @@ export class AuthService {
 
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem(this.claveSesion);
+      localStorage.removeItem('passwordSesion');
     }
   }
 
