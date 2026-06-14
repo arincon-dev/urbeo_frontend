@@ -2,7 +2,8 @@ import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectorRef } from '@angu
 import { Router } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
-import { IncidenciaDTO } from '../../models/incidencia.models';
+import { IncidenciaDTO, CategoriaDTO, EstadoDTO } from '../../models/incidencia.models';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-historico-incidencias',
@@ -13,23 +14,22 @@ import { IncidenciaDTO } from '../../models/incidencia.models';
 })
 export class HistoricoIncidenciasComponent implements OnInit {
 
-  // Ahora usamos directamente el tipo IncidenciaDTO que viene del backend
-  incidencias: IncidenciaDTO[] = [];
-
+  incidencias: any[] = [];
+  categorias: CategoriaDTO[] = [];
+  estados: EstadoDTO[] = [];
   cargando: boolean = false;
   error: string = '';
 
   private readonly change = inject(ChangeDetectorRef);
-  
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
   private readonly registroIncidenciaService = inject(RegistroIncidenciaService);
 
   ngOnInit(): void {
-    this.cargarHistorico();
+    this.cargarDatosIniciales();
   }
 
-  private cargarHistorico(): void {
+  private cargarDatosIniciales(): void {
     const idUsuario = this.obtenerUsuarioId();
     if (idUsuario === null) {
       this.error = 'No se pudo identificar el usuario. Vuelve a iniciar sesión.';
@@ -39,18 +39,46 @@ export class HistoricoIncidenciasComponent implements OnInit {
     this.cargando = true;
     this.error = '';
 
-    // Una única petición limpia al backend
-    this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario).subscribe({
-      next: (data: IncidenciaDTO[]) => {
-        this.incidencias = data.filter(i => {
-          const estado = (i.estado ?? '').toLowerCase();
-          return (
-          estado.includes('resuelta') ||
-          estado.includes('solucionada') ||
-          estado.includes('rechazada') ||
-          estado.includes('denegada')
-          );
+    // Se cargan en paralelo categorías, estados y el histórico 
+    forkJoin({
+      listaCategorias: this.registroIncidenciaService.listarCategorias(),
+      listaEstados: this.registroIncidenciaService.listarEstados(),
+      listaIncidencias: this.registroIncidenciaService.listarIncidenciasPorUsuarioYEstado(idUsuario, false)
+    }).subscribe({
+      next: (resultado) => {
+        this.categorias = resultado.listaCategorias;
+        this.estados = resultado.listaEstados;
+        this.incidencias = resultado.listaIncidencias;
+
+        // Procesamos las incidencias cruzando los IDs numéricos con sus nombres textuales
+        this.incidencias.forEach(incidencia => {
+          
+          // 1. Mapeo de Categoría
+          const catEncontrada = this.categorias.find(c => c.id === incidencia.idCategoria);
+          incidencia.textoCategoria = catEncontrada ? catEncontrada.nombre : 'General';
+
+          // 2. Mapeo de Estado
+          incidencia.textoEstado = 'Cargando...';
+          
+          this.registroIncidenciaService.obtenerUltimoRegistro(incidencia.id).subscribe({
+            next: (registro) => {
+              if (registro && registro.idEstado) {
+                // Buscamos el nombre del estado utilizando el idEstado (4 o 5)
+                const estadoEncontrado = this.estados.find(e => e.id === registro.idEstado);
+                incidencia.textoEstado = estadoEncontrado ? estadoEncontrado.nombre : 'Resuelta';
+              } else {
+                // Si el registro de historial viniera vacío por algún motivo, asumimos Resuelta 
+                incidencia.textoEstado = 'Resuelta';
+              }
+              this.change.detectChanges();
+            },
+            error: () => {
+              incidencia.textoEstado = 'Resuelta';
+              this.change.detectChanges();
+            }
+          });
         });
+
         this.cargando = false;
         this.change.detectChanges();
       },
@@ -63,20 +91,6 @@ export class HistoricoIncidenciasComponent implements OnInit {
     });
   }
 
-  obtenerClaseEstado(estado: string | undefined): string {
-    if (!estado) return '';    
-
-    const estadoNormalizado = estado.toLowerCase();
-
-    if (estadoNormalizado.includes('resuelta') || estadoNormalizado.includes('solucionada')) {
-      return 'estado-resuelta';
-    }
-    if (estadoNormalizado.includes('rechazada') || estadoNormalizado.includes('denegada')) {
-      return 'estado-rechazada';
-    }
-    return '';
-  }
-
   irDetalle(idIncidencia: number): void {
     this.router.navigate(['/detalle-incidencia', idIncidencia]);
   }
@@ -87,16 +101,21 @@ export class HistoricoIncidenciasComponent implements OnInit {
 
   private obtenerUsuarioId(): number | null {
     if (!isPlatformBrowser(this.platformId)) return null;
-
     try {
       const datos = localStorage.getItem('usuarioSesion');
       if (!datos) return null;
-
       const usuario = JSON.parse(datos) as { id?: number };
       return typeof usuario.id === 'number' ? usuario.id : null;
     } catch {
       return null;
     }
   }
-  
+
+  obtenerClaseEstado(textoEstado: string): string {
+    if (!textoEstado) return '';
+    const texto = textoEstado.toLowerCase();
+    if (texto.includes('resuelta')) return 'estado-resuelta';
+    if (texto.includes('rechazada')) return 'estado-rechazada';
+    return '';
+  }
 }
