@@ -23,10 +23,14 @@
             </div>
 
             <!-- Ubicación -->
-            <div class="campo-form">
+            <div class="campo-form" *ngIf="!esAdmin">
                 <label for="ubicacion">Ubicación</label>
                 <input id="ubicacion" type="text" [(ngModel)]="ubicacionEditada" name="ubicacion"
                     placeholder="Ej: Calle Mayor 5, Granada" required />
+            </div>
+            <div class="campo-form" *ngIf="esAdmin">
+                <label>Ubicación</label>
+                <span>{{ ubicacionEditada }}</span>
             </div>
 
             <!-- Mapa -->
@@ -36,11 +40,15 @@
             </div>
 
             <!-- Descripción -->
-            <div class="campo-form">
+            <div class="campo-form" *ngIf="!esAdmin">
                 <label for="descripcion">Descripción</label>
                 <textarea id="descripcion" [(ngModel)]="descripcionEditada" name="descripcion"
                     placeholder="Describe los cambios o el estado actual" rows="4" required>
                 </textarea>
+            </div>
+            <div class="campo-form" *ngIf="esAdmin">
+                <label>Descripción</label>
+                <span>{{ descripcionEditada }}</span>
             </div>
 
             <!-- Imagen (opcional) -->
@@ -50,9 +58,17 @@
                 <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
             </div>
 
-            <!-- Comentario Admin (solo para administradores) -->
+            <!-- Comentario Admin -->
             <div class="campo-form" *ngIf="esAdmin">
                 <label for="comentarioAdmin">Comentario del administrador</label>
+                <textarea id="comentarioAdmin" [(ngModel)]="comentarioAdmin" name="comentarioAdmin"
+                    placeholder="Agrega un comentario sobre la incidencia" rows="3" required>
+                </textarea>
+            </div>
+
+            <!-- Comentario Admin -->
+            <div class="campo-form" *ngIf="!esAdmin">
+                <label for="comentarioAdmin">Comentario del usuario</label>
                 <textarea id="comentarioAdmin" [(ngModel)]="comentarioAdmin" name="comentarioAdmin"
                     placeholder="Agrega un comentario sobre la incidencia" rows="3" required>
                 </textarea>
