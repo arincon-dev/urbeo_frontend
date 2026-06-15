@@ -63,10 +63,14 @@
         <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
 
         <!-- Boton de envio -->
-        <button type="submit">Crear incidencia</button>
+        <button type="submit" class="btn-crear">
+            Crear incidencia
+        </button>
 
     </form>
 
-    <button (click)="irHome()">Volver al home</button>
+    <button class="btn-home" (click)="irHome()">
+        Volver al home
+    </button>
 
 </div>

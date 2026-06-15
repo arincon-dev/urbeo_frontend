@@ -142,11 +142,11 @@
 }
 
 .comentario-historico {
-  margin-top: 0.5rem;
-  padding: 0.75rem;
-  background-color: rgba(46, 125, 50, 0.08);
-  border-left: 4px solid #2e7d32; /
-  border-radius: var(--radio-borde);
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background-color: rgba(46, 125, 50, 0.08);
+    border-left: 4px solid #2e7d32;
+    border-radius: var(--radio-borde);
 }
 
 .comentario-historico.rechazada {
