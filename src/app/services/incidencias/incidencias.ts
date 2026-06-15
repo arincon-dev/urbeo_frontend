@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';  
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Incidencia } from '../../models/incidencia.models'
 
 @Injectable({
@@ -10,8 +10,8 @@ import { Incidencia } from '../../models/incidencia.models'
 export class IncidenciasService {
 
   private apiUrl = 'http://localhost:8080/api/incidencias';
-  
-  constructor(private http: HttpClient) {}
+
+  constructor(private http: HttpClient) { }
 
   cargarIncidencias(): Observable<Incidencia[]> {
     return this.http.get<Incidencia[]>(this.apiUrl);

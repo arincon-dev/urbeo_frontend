@@ -110,6 +110,7 @@ export class LoginComponent {
                     );
 
                     this.authService.guardarSesion(usuarioSesion);
+                    localStorage.setItem('passwordSesion', this.password);
                 }
 
                 // Forzamos la actualización de la vista

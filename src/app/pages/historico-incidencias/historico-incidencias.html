@@ -1,35 +1,50 @@
-<!-- Contenedor principal de la pagina de historico -->
 <div class="historico-container">
 
   <header class="historico-header">
-    <h1>Historico de incidencias</h1>
+    <h1>Histórico de incidencias</h1>
   </header>
 
-  <p *ngIf="cargando">Cargando historico...</p>
+  <p *ngIf="cargando">Cargando histórico...</p>
   <p class="error" *ngIf="error">{{ error }}</p>
 
-  <!-- Mensaje cuando no hay incidencias -->
   <p *ngIf="!cargando && !error && incidencias.length === 0">No tienes incidencias pasadas.</p>
 
-  <!-- Lista de incidencias -->
-  <div class="lista-incidencias">
+  <div class="lista-incidencias" *ngIf="!cargando && incidencias.length > 0">
 
-    <!-- Al hacer clic abre el modal de detalle con esa incidencia -->
     <button
+      type="button"
       class="tarjeta-incidencia"
       *ngFor="let incidencia of incidencias"
       (click)="irDetalle(incidencia.id)">
 
       <div class="tarjeta-fila">
-        <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
-        <span class="incidencia-estado" [ngClass]="obtenerClaseEstado(incidencia.estado)">
-          {{ incidencia.estado }}
+        <span class="incidencia-categoria">
+          {{ incidencia.textoCategoria }}
+        </span>
+        <span class="incidencia-estado" [ngClass]="obtenerClaseEstado(incidencia.textoEstado)">
+          {{ incidencia.textoEstado }}
         </span>
       </div>
 
       <div class="tarjeta-fila">
-        <span class="incidencia-ubicacion">{{ incidencia.ubicacion }}</span>
-        <span class="incidencia-fecha">{{ incidencia.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+        <span class="incidencia-ubicacion">
+          {{ incidencia.ubicacion ? incidencia.ubicacion : ('Incidencia registrada en: ' + incidencia.latitud + ', ' + incidencia.longitud) }}
+        </span>
+        <span class="incidencia-fecha" *ngIf="incidencia.fechaCreacion">
+          {{ incidencia.fechaCreacion | date:'dd/MM/yyyy' }}
+        </span>
+      </div>
+
+      <div class="comentario-historico" *ngIf="incidencia.textoEstado?.toLowerCase()?.includes('resuelta')">
+        <p class="comentario-texto">
+          <strong>Nota de resolución:</strong> Esta incidencia ha sido solucionada con éxito por los servicios municipales. Gracias por colaborar en la mejora de la ciudad.
+        </p>
+      </div>
+
+      <div class="comentario-historico rechazada" *ngIf="incidencia.textoEstado?.toLowerCase()?.includes('rechazada')">
+        <p class="comentario-texto">
+          <strong>Nota de revisión:</strong> Esta incidencia ha sido denegada o archivada. Haz clic en la tarjeta para abrir el detalle y ver los motivos del rechazo.
+        </p>
       </div>
 
     </button>

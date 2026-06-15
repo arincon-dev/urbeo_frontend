@@ -35,14 +35,16 @@
   text-align: left;
   cursor: pointer;
   box-shadow: var(--sombra-suave);
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  font-family: inherit; /* Asegura que herede la fuente de tu app */
 }
 
 .tarjeta-incidencia:hover {
   border-color: var(--color-primario);
+  box-shadow: var(--sombra-media, 0 4px 6px rgba(0,0,0,0.05));
 }
 
 .tarjeta-fila {
@@ -54,6 +56,17 @@
 .incidencia-categoria {
   font-weight: 600;
   color: var(--color-texto);
+}
+
+/* Clases de estado dinámicas en base a tu BBDD */
+.estado-resuelta {
+  color: #2e7d32; 
+  font-weight: 600;
+}
+
+.estado-rechazada {
+  color: #c62828; 
+  font-weight: 600;
 }
 
 .incidencia-ubicacion,
@@ -70,14 +83,13 @@
   border-radius: var(--radio-borde);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .historico-container .btn-home:hover {
   background-color: var(--color-primario-claro);
 }
 
-/* Estilos del modal de detalle */
 .campo-info {
   margin-bottom: 1rem;
 }
@@ -127,4 +139,32 @@
 .comentario-fecha {
   font-size: 0.75rem;
   color: var(--color-texto-suave);
+}
+
+.comentario-historico {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background-color: rgba(46, 125, 50, 0.08);
+  border-left: 4px solid #2e7d32; /
+  border-radius: var(--radio-borde);
+}
+
+.comentario-historico.rechazada {
+  background-color: rgba(198, 40, 40, 0.08); 
+  border-left: 4px solid #c62828; 
+}
+
+.comentario-historico .comentario-texto {
+  font-size: 0.85rem;
+  color: var(--color-texto);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.comentario-historico strong {
+  color: #2e7d32;
+}
+
+.comentario-historico.rechazada strong {
+  color: #c62828;
 }

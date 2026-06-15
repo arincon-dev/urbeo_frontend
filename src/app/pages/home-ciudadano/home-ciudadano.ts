@@ -59,10 +59,9 @@ export class HomeCiudadanoComponent implements OnInit {
     forkJoin({
       categorias: this.registroIncidenciaService.listarCategorias(),
       estados: this.registroIncidenciaService.listarEstados(),
-      incidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario, true)
+      incidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario)
     }).subscribe({
       next: ({ categorias, estados, incidencias }) => {
-        console.log('Incidencias cargadas:', incidencias.length);
         
         if (incidencias.length === 0) {
           this.incidencias = [];
@@ -84,15 +83,13 @@ export class HomeCiudadanoComponent implements OnInit {
 
         forkJoin(registroObservables).subscribe({
           next: (registros) => {
-            console.log('Registros cargados:', registros.length);
-            const categoriasMap = this.crearMapaCategorias(categorias);
             const estadosMap = this.crearMapaEstados(estados);
 
             this.incidencias = incidencias.map((incidencia, index) => {
               const ultimoRegistro = registros[index];
               return {
                 id: incidencia.id,
-                tipo: categoriasMap.get(incidencia.idCategoria) ?? 'Sin categoria',
+                tipo: incidencia.categoria ?? 'Sin categoria',
                 descripcion: ultimoRegistro?.descripcion ?? 'Sin descripcion',
                 estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Pendiente') : 'Pendiente',
               };
@@ -117,12 +114,6 @@ export class HomeCiudadanoComponent implements OnInit {
         this.cdr.markForCheck();
       }
     });
-  }
-
-  private crearMapaCategorias(categorias: CategoriaDTO[]): Map<number, string> {
-    const map = new Map<number, string>();
-    categorias.forEach((categoria) => map.set(categoria.id, categoria.nombre));
-    return map;
   }
 
   private crearMapaEstados(estados: EstadoDTO[]): Map<number, string> {

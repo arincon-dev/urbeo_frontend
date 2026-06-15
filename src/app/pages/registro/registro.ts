@@ -12,6 +12,8 @@ import { Router } from '@angular/router';
 })
 export class RegistroComponent {
 
+    private readonly letrasDni = 'TRWAGMYFPDXBNJZSQVHLCKE';
+
     // Variables enlazadas con los inputs del formulario mediante [(ngModel)]
     // Empiezan vacías y se van rellenando cuando el usuario escribe
     dni: string = '';
@@ -31,7 +33,7 @@ export class RegistroComponent {
     registrar(): void {
         this.error = '';
 
-        const dni = this.dni.trim();
+        const dni = this.dni.trim().toUpperCase();
         const nombre = this.nombre.trim();
         const primerApellido = this.primerApellido.trim();
         const segundoApellido = this.segundoApellido.trim();
@@ -43,9 +45,8 @@ export class RegistroComponent {
             return;
         }
 
-        const dniRegex = /^\d{8}[A-Z]$/;
-        if (!dniRegex.test(dni)) {
-            this.error = 'El DNI debe tener 8 números y una letra mayúscula. Ej: 12345678A';
+        if (!this.esDniValido(dni)) {
+            this.error = 'El DNI no es válido. Debe tener 8 números y la letra de control correcta. Ej: 12345678Z';
             return;
         }
 
@@ -103,5 +104,17 @@ export class RegistroComponent {
         }
 
         return 'Error al registrar. Por favor, intentalo de nuevo.';
+    }
+
+    private esDniValido(dni: string): boolean {
+        const dniRegex = /^\d{8}[A-Z]$/;
+        if (!dniRegex.test(dni)) {
+            return false;
+        }
+
+        const numero = Number(dni.slice(0, 8));
+        const letra = dni.slice(8);
+        const letraEsperada = this.letrasDni[numero % 23];
+        return letra === letraEsperada;
     }
 }

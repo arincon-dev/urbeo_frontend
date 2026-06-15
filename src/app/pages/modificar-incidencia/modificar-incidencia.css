@@ -167,3 +167,10 @@
   color: var(--color-texto);
   font-size: 0.95rem;
 }
+
+#map-ubicacion {
+    height: 400px;
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}

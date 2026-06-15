@@ -2,11 +2,20 @@ export interface IncidenciaDTO {
   id: number;
   idUsuarioCreacion: number;
   ubicacion: string;
+  latitud?: number;
+  longitud?: number;
   idCategoria: number;
+  // NUEVOS CAMPOS OPTIONALS: Vienen del backend solo en el listado del histórico
+  categoria?: string;
+  descripcion?: string;
+  estado?: string;
+  fechaCreacion?: string; // El formato LocalDate de Java viaja como un String (YYYY-MM-DD)
 }
 
 export interface IncidenciaPostDTO {
   ubicacion: string;
+  latitud?: number;
+  longitud?: number;
   idCategoria: number;
 }
 
@@ -14,6 +23,8 @@ export interface CreacionIncidenciaDTO {
   idUsuarioCreacion?: number;
   idCategoria: number;
   ubicacion: string;
+  latitud?: number;
+  longitud?: number;
   idEstado: number;
   descripcion: string;
   imagen: number[] | null;
