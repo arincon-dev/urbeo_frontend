@@ -11,28 +11,22 @@
             <!-- Categoría -->
             <div class="campo-form">
                 <label for="categoria">Categoría de incidencia</label>
-                <select 
-                    id="categoria" 
-                    [(ngModel)]="categoriaSeleccionada" 
-                    name="categoria"
-                    required>
+                <select *ngIf="!esAdmin" id="categoria" [(ngModel)]="categoriaSeleccionada" name="categoria" required>
                     <option [ngValue]="null" disabled>Selecciona una categoría</option>
                     <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
                         {{ categoria.nombre }}
                     </option>
                 </select>
+                <span *ngIf="esAdmin">
+                    {{ obtenerNombreCategoria(categoriaSeleccionada) }}
+                </span>
             </div>
 
             <!-- Ubicación -->
             <div class="campo-form">
                 <label for="ubicacion">Ubicación</label>
-                <input 
-                    id="ubicacion" 
-                    type="text" 
-                    [(ngModel)]="ubicacionEditada" 
-                    name="ubicacion"
-                    placeholder="Ej: Calle Mayor 5, Granada"
-                    required />
+                <input id="ubicacion" type="text" [(ngModel)]="ubicacionEditada" name="ubicacion"
+                    placeholder="Ej: Calle Mayor 5, Granada" required />
             </div>
 
             <!-- Mapa -->
@@ -44,37 +38,23 @@
             <!-- Descripción -->
             <div class="campo-form">
                 <label for="descripcion">Descripción</label>
-                <textarea 
-                    id="descripcion" 
-                    [(ngModel)]="descripcionEditada" 
-                    name="descripcion"
-                    placeholder="Describe los cambios o el estado actual"
-                    rows="4"
-                    required>
+                <textarea id="descripcion" [(ngModel)]="descripcionEditada" name="descripcion"
+                    placeholder="Describe los cambios o el estado actual" rows="4" required>
                 </textarea>
             </div>
 
             <!-- Imagen (opcional) -->
             <div class="campo-form">
                 <label for="imagen">Imagen (opcional)</label>
-                <input 
-                    id="imagen"
-                    type="file" 
-                    accept="image/*" 
-                    (change)="seleccionarImagen($event)" />
+                <input id="imagen" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
                 <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
             </div>
 
             <!-- Comentario Admin (solo para administradores) -->
             <div class="campo-form" *ngIf="esAdmin">
                 <label for="comentarioAdmin">Comentario del administrador</label>
-                <textarea 
-                    id="comentarioAdmin" 
-                    [(ngModel)]="comentarioAdmin" 
-                    name="comentarioAdmin"
-                    placeholder="Agrega un comentario sobre la incidencia"
-                    rows="3"
-                    required>
+                <textarea id="comentarioAdmin" [(ngModel)]="comentarioAdmin" name="comentarioAdmin"
+                    placeholder="Agrega un comentario sobre la incidencia" rows="3" required>
                 </textarea>
             </div>
 
@@ -105,6 +85,6 @@
 
     <!-- Botón eliminar -->
     <div class="acciones" *ngIf="!cargando && !error">
-        <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+        <button *ngIf="!esAdmin" class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
     </div>
 </div>

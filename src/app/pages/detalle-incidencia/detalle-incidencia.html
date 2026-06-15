@@ -45,7 +45,7 @@
     <div class="acciones">
         <div class="acciones-izquierda">
             <button *ngIf="estadoActualId === 1" class="btn-modificar" (click)="irModificarIncidencia()">Modificar incidencia</button>
-            <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+            <button *ngIf="!esAdmin" class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
         </div>
         <div class="acciones-derecha">
             <button class="btn-home" (click)="irHome()">Volver al home</button>

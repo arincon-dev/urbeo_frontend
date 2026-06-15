@@ -245,9 +245,9 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
 
           // Inicializar valores editables
           this.categoriaSeleccionada = incidencia.idCategoria;
-          this.ubicacionEditada = incidencia.ubicacion;           
+          this.ubicacionEditada = incidencia.ubicacion;
           this.latitud = incidencia.latitud ?? null;
-          this.longitud = incidencia.longitud ?? null;          
+          this.longitud = incidencia.longitud ?? null;
           this.descripcionEditada = this.estadoActual?.descripcion ?? '';
           this.mostrarUbicacionGuardada();
 
@@ -258,14 +258,14 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
           ) {
             this.map.setView([this.latitud, this.longitud], 17);
 
-          if (this.marker) {
+            if (this.marker) {
               this.map.removeLayer(this.marker);
             }
             this.marker = L.marker(
               [this.latitud, this.longitud],
               { icon: this.iconDefault }
             ).addTo(this.map);
-          }         
+          }
 
           this.cargando = false;
           this.cdr.detectChanges();
@@ -383,6 +383,11 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
 
   obtenerNombreEstadoLista(idEstado: number): string {
     return this.estadosMap.get(idEstado) ?? `Estado ${idEstado}`;
+  }
+
+  obtenerNombreCategoria(id: number | null): string {
+    if (!id || !this.categorias?.length) return '';
+    return this.categorias.find(c => c.id === id)?.nombre || '';
   }
 
 }
