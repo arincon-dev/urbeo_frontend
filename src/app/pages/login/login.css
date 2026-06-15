@@ -25,6 +25,8 @@
   border-radius: var(--radio-borde-grande);
   box-shadow: var(--sombra-suave);
   margin-bottom: 1rem;
+
+  border: 3px solid var(--color-borde);
 }
 
 /* Boton de envio del formulario */

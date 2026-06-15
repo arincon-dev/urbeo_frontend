@@ -24,6 +24,8 @@
   border-radius: var(--radio-borde-grande);
   box-shadow: var(--sombra-suave);
   margin-bottom: 1.5rem;
+
+  border: 3px solid var(--color-borde);
 }
 
 .acciones {
