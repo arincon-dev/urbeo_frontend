@@ -16,22 +16,22 @@
   <!-- Barra de filtros -->
   <div class="filtros">
 
-    <select [(ngModel)]="filtroEstado" (change)="aplicarFiltros()" name="estado">
-      <option value="todos">Todos los estados</option>
-      <option value="enTramite">En tramite</option>
-      <option *ngFor="let estado of estados" [value]="estado.id">{{ estado.nombre }}</option>
+    <select [(ngModel)]="filtroEstado" (ngModelChange)="aplicarFiltros()" name="estado" [disabled]="estados.length === 0">
+      <option [ngValue]="'todos'">Todos los estados</option>
+      <option [ngValue]="'enTramite'">En tramite</option>
+      <option *ngFor="let estado of estados" [ngValue]="estado.id">{{ estado.nombre }}</option>
     </select>
 
-    <select [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()" name="categoria">
+    <select [(ngModel)]="filtroCategoria" (ngModelChange)="aplicarFiltros()" name="categoria" [disabled]="categorias.length === 0">
       <option [ngValue]="null">Todas las categorias</option>
       <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
         {{ categoria.nombre }}
       </option>
     </select>
 
-    <select [(ngModel)]="filtroOrden" (change)="aplicarFiltros()" name="orden">
-      <option value="reciente">Mas recientes primero</option>
-      <option value="antigua">Mas antiguas primero</option>
+    <select [(ngModel)]="filtroOrden" (ngModelChange)="aplicarFiltros()" name="orden">
+      <option [ngValue]="'reciente'">Mas recientes primero</option>
+      <option [ngValue]="'antigua'">Mas antiguas primero</option>
     </select>
 
   </div>

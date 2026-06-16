@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +24,7 @@ interface Incidencia {
 @Component({
   selector: 'app-home-admin',
   templateUrl: './home-admin.html',
-  styleUrl: './home-admin.css',
+  styleUrls: ['./home-admin.css'],
   // CommonModule es necesario para *ngFor, *ngIf y [ngClass]
   // FormsModule es necesario para [(ngModel)]
   imports: [CommonModule, FormsModule]
@@ -43,9 +43,9 @@ export class HomeAdminComponent implements OnInit {
 
   // Valores de los tres filtros
   // Por defecto mostramos las que estan en tramite ordenadas por mas reciente
-  filtroEstado: string = 'enTramite';
+  filtroEstado: 'todos' | 'enTramite' | number = 'enTramite';
   filtroCategoria: number | null = null;
-  filtroOrden: string = 'reciente';
+  filtroOrden: 'reciente' | 'antigua' = 'reciente';
 
   // Variables del modal de detalle
   incidenciaSeleccionada: Incidencia | null = null;
@@ -61,7 +61,11 @@ export class HomeAdminComponent implements OnInit {
   error: string = '';
   private readonly platformId = inject(PLATFORM_ID);
 
-  constructor(private router: Router, private registroIncidenciaService: RegistroIncidenciaService) {}
+  constructor(
+    private router: Router,
+    private registroIncidenciaService: RegistroIncidenciaService,
+    private cdr: ChangeDetectorRef,
+  ) {}
 
   ngOnInit(): void {
     this.cargarCatalogos();
@@ -78,11 +82,13 @@ export class HomeAdminComponent implements OnInit {
       next: ({ categorias, estados }) => {
         this.categorias = categorias;
         this.estados = estados;
+        this.cdr.detectChanges();
         this.aplicarFiltros();
       },
       error: () => {
         this.error = 'No se pudieron cargar los catalogos de incidencias.';
         this.cargando = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -105,6 +111,7 @@ export class HomeAdminComponent implements OnInit {
           this.todasLasIncidencias = [];
           this.incidenciasFiltradas = [];
           this.cargando = false;
+          this.cdr.detectChanges();
           return;
         }
 
@@ -113,16 +120,19 @@ export class HomeAdminComponent implements OnInit {
             this.todasLasIncidencias = this.mapearIncidencias(incidencias, ultimosRegistros);
             this.incidenciasFiltradas = this.ordenarIncidencias(this.todasLasIncidencias);
             this.cargando = false;
+            this.cdr.detectChanges();
           },
           error: () => {
             this.error = 'No se pudieron cargar los estados actuales de las incidencias.';
             this.cargando = false;
+            this.cdr.detectChanges();
           }
         });
       },
       error: () => {
         this.error = 'No se pudieron cargar las incidencias.';
         this.cargando = false;
+        this.cdr.detectChanges();
       }
     });
   }
