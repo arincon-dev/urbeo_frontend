@@ -22,6 +22,8 @@ export class RegistroComponent {
     segundoApellido: string = '';
     correo: string = '';
     password: string = '';
+    preguntaSeguridad: string = '';
+    respuestaSeguridad: string = '';
 
     cargando: boolean = false; // Indica si se esta procesando el registro
     error: string = ''; // Mensaje de error a mostrar si el registro falla
@@ -38,8 +40,10 @@ export class RegistroComponent {
         const segundoApellido = this.segundoApellido.trim();
         const correo = this.correo.trim();
         const password = this.password.trim();
+        const preguntaSeguridad = this.preguntaSeguridad.trim();
+        const respuestaSeguridad = this.respuestaSeguridad.trim();
 
-        if (!dni || !nombre || !primerApellido || !correo || !password) {
+        if (!dni || !nombre || !primerApellido || !correo || !password || !preguntaSeguridad || !respuestaSeguridad) {
             this.error = 'Completa todos los campos obligatorios antes de registrarte.';
             return;
         }
@@ -62,7 +66,9 @@ export class RegistroComponent {
             primerApellido,
             segundoApellido: segundoApellido || null,
             correo,
-            password
+            password,
+            preguntaSeguridad,
+            respuestaSeguridad
         };
         this.http.post("http://localhost:8080/inicio/registro", payload).subscribe({
             next: () => {

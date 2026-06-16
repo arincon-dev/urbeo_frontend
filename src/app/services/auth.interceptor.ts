@@ -1,8 +1,13 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  // No añadir headers a login, registro ni al mapa público
-  const urlsSinAuth = ['/inicio/iniciar-sesion', '/inicio/registro'];
+  // No añadir headers a endpoints públicos de inicio de sesión/registro/recuperación
+  const urlsSinAuth = [
+    '/inicio/iniciar-sesion',
+    '/inicio/registro',
+    '/inicio/recuperar-password/pregunta',
+    '/inicio/recuperar-password'
+  ];
   const necesitaAuth = !urlsSinAuth.some(url => req.url.includes(url));
 
   if (necesitaAuth) {

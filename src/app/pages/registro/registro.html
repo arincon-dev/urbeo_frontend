@@ -41,6 +41,16 @@
             <input id="password" type="password" [(ngModel)]="password" name="password" required />
         </div>
 
+        <div class="campo">
+            <label for="preguntaSeguridad">Pregunta de seguridad</label>
+            <input id="preguntaSeguridad" type="text" [(ngModel)]="preguntaSeguridad" name="preguntaSeguridad" required />
+        </div>
+
+        <div class="campo">
+            <label for="respuestaSeguridad">Respuesta de seguridad</label>
+            <input id="respuestaSeguridad" type="text" [(ngModel)]="respuestaSeguridad" name="respuestaSeguridad" required />
+        </div>
+
         @if (error) {
             <p class="mensaje-error">{{ error }}</p>
         }
