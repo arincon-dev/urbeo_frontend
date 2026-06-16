@@ -16,13 +16,13 @@
   <!-- Barra de filtros -->
   <div class="filtros">
 
-    <select [(ngModel)]="filtroEstado" (ngModelChange)="aplicarFiltros()" name="estado">
-      <option [ngValue]="null">Todos los estados</option>
+    <select [(ngModel)]="filtroEstado" (ngModelChange)="aplicarFiltros()" name="estado" [disabled]="estados.length === 0">
+      <option [ngValue]="'todos'">Todos los estados</option>
       <option [ngValue]="'enTramite'">En tramite</option>
       <option *ngFor="let estado of estados" [ngValue]="estado.id">{{ estado.nombre }}</option>
     </select>
 
-    <select [(ngModel)]="filtroCategoria" (ngModelChange)="aplicarFiltros()" name="categoria">
+    <select [(ngModel)]="filtroCategoria" (ngModelChange)="aplicarFiltros()" name="categoria" [disabled]="categorias.length === 0">
       <option [ngValue]="null">Todas las categorias</option>
       <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
         {{ categoria.nombre }}
