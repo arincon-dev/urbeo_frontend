@@ -124,3 +124,29 @@
   height: 50px;
   object-fit: contain;
 }
+
+.incidencia-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.estado-pendiente {
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.estado-en-tramite {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.estado-aceptada {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.estado-rechazada {
+  color: #c62828;
+  font-weight: 600;
+}

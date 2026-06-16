@@ -4,12 +4,12 @@
     <!-- Cabecera con el titulo y el icono de perfil -->
     <header class="home-header">
 
-  <!-- Icono pequeno en la cabecera -->
-  <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
+        <!-- Icono pequeno en la cabecera -->
+        <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
 
-  <button class="btn-perfil" (click)="irPerfil()">Mi perfil</button>
+        <button class="btn-perfil" (click)="irPerfil()">Mi perfil</button>
 
-</header>
+    </header>
 
     <!-- Seccion de acciones principales -->
     <div class="acciones">
@@ -44,8 +44,28 @@
                 (click)="irDetalleIncidencia(incidencia.id)">
 
                 <!-- Mostramos el tipo y la descripcion de cada incidencia -->
-                <span class="incidencia-tipo">{{ incidencia.tipo }}</span>
-                <span class="incidencia-descripcion">{{ incidencia.descripcion }}</span>
+                <div class="incidencia-cabecera">
+
+                    <span class="incidencia-tipo">
+                        {{ incidencia.tipo }}
+                    </span>
+
+                    <span [ngClass]="{
+        'estado-pendiente': incidencia.estado === 'Pendiente',
+        'estado-en-tramite': incidencia.estado === 'En trámite' || incidencia.estado === 'En tramite',
+        'estado-aceptada': incidencia.estado === 'Aceptada',
+        'estado-rechazada': incidencia.estado === 'Rechazada'
+      }">
+
+                        {{ incidencia.estado }}
+
+                    </span>
+
+                </div>
+
+                <span class="incidencia-descripcion">
+                    {{ incidencia.descripcion }}
+                </span>
 
             </button>
         </div>
