@@ -158,6 +158,8 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     }).addTo(this.map);
 
     this.map.on('click', (e: any) => {
+      if (this.esAdmin) return;
+
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
 
