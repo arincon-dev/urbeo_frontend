@@ -246,15 +246,15 @@ export class HomeAdminComponent implements OnInit {
   }
 
   private construirPeticionesFiltro() {
-    const idEstadoSeleccionado = this.obtenerIdEstadoFiltro();
-    const enTramiteSeleccionado = this.filtroEstado === 'enTramite';
-
     if (this.filtroEstado === 'todos') {
       return [
         this.registroIncidenciaService.listarIncidenciasConFiltros(this.filtroCategoria ?? undefined, undefined, undefined, undefined, true),
         this.registroIncidenciaService.listarIncidenciasConFiltros(this.filtroCategoria ?? undefined, undefined, undefined, undefined, false),
       ];
     }
+
+    const idEstadoSeleccionado = this.obtenerIdEstadoSeleccionado();
+    const enTramiteSeleccionado = !this.esEstadoCerrado(idEstadoSeleccionado);
 
     return [
       this.registroIncidenciaService.listarIncidenciasConFiltros(
@@ -302,22 +302,44 @@ export class HomeAdminComponent implements OnInit {
     return resultado;
   }
 
-  private obtenerIdEstadoFiltro(): number | null {
-    if (this.filtroEstado === 'todos' || this.filtroEstado === 'enTramite') {
-      return null;
+  private obtenerIdEstadoSeleccionado(): number | null {
+    if (typeof this.filtroEstado === 'number') {
+      return this.filtroEstado;
     }
 
-    const idEstado = Number(this.filtroEstado);
-    return Number.isNaN(idEstado) ? null : idEstado;
+    if (this.filtroEstado === 'enTramite') {
+      const estadoTramite = this.estados.find((estado) => this.esEstadoTramite(estado));
+      return estadoTramite?.id ?? null;
+    }
+
+    return null;
+  }
+
+  private esEstadoCerrado(idEstado: number | null): boolean {
+    if (idEstado == null) {
+      return false;
+    }
+
+    const estado = this.estados.find((item) => item.id === idEstado);
+    if (!estado) {
+      return false;
+    }
+
+    const nombreNormalizado = this.normalizarEstadoNombre(estado.nombre);
+    return nombreNormalizado === 'resuelta' || nombreNormalizado === 'rechazada';
   }
 
   esEstadoTramite(estado: EstadoDTO): boolean {
-    const nombreNormalizado = estado.nombre
+    const nombreNormalizado = this.normalizarEstadoNombre(estado.nombre);
+
+    return nombreNormalizado.includes('tramite');
+  }
+
+  private normalizarEstadoNombre(nombre: string): string {
+    return nombre
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
-
-    return nombreNormalizado.includes('tramite');
   }
 
   private obtenerUsuarioId(): number | null {
