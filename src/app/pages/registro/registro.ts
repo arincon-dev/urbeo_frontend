@@ -22,6 +22,7 @@ export class RegistroComponent {
     segundoApellido: string = '';
     correo: string = '';
     password: string = '';
+    repetirPassword: string = '';
     preguntaSeguridad: string = '';
     respuestaSeguridad: string = '';
 
@@ -40,10 +41,11 @@ export class RegistroComponent {
         const segundoApellido = this.segundoApellido.trim();
         const correo = this.correo.trim();
         const password = this.password.trim();
+        const repetirPassword = this.repetirPassword.trim();
         const preguntaSeguridad = this.preguntaSeguridad.trim();
         const respuestaSeguridad = this.respuestaSeguridad.trim();
 
-        if (!dni || !nombre || !primerApellido || !correo || !password || !preguntaSeguridad || !respuestaSeguridad) {
+        if (!dni || !nombre || !primerApellido || !correo || !password || !repetirPassword || !preguntaSeguridad || !respuestaSeguridad) {
             this.error = 'Completa todos los campos obligatorios antes de registrarte.';
             return;
         }
@@ -55,6 +57,11 @@ export class RegistroComponent {
 
         if (password.length < 6) {
             this.error = 'La password debe tener al menos 6 caracteres.';
+            return;
+        }
+
+        if (password !== repetirPassword) {
+            this.error = 'Las passwords no coinciden. Comprueba que has escrito la misma en ambos campos.';
             return;
         }
 
