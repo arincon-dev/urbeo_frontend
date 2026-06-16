@@ -1,121 +1,200 @@
-.perfil-container,
 .crear-incidencia-container {
-  max-width: 600px;
-  margin: 0 auto;
+
+  max-width: 850px;
+
+  margin: 2rem auto;
+
   padding: 2rem;
+
+  background: rgba(255, 255, 255, .95);
+
+  border-radius: 32px;
+
+  box-shadow:
+    0 20px 60px rgba(109, 76, 255, .12);
+
+  border: 1px solid rgba(255, 255, 255, .8);
+
+  backdrop-filter: blur(10px);
 }
 
-.perfil-container header,
+/* HEADER */
+
 .crear-incidencia-container header {
+
+  text-align: center;
+
   margin-bottom: 2rem;
 }
 
-.perfil-container header h1,
-.crear-incidencia-container header h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
+.crear-incidencia-container h1 {
+
+  font-size: 2.2rem;
+
+  font-weight: 800;
+
   color: var(--color-texto);
 }
 
-.datos-usuario,
+/* FORMULARIO */
+
 .crear-incidencia-container form {
-  background-color: var(--color-blanco);
-  padding: 1.5rem;
-  border-radius: var(--radio-borde-grande);
-  box-shadow: var(--sombra-suave);
-  margin-bottom: 1.5rem;
 
-  border: 3px solid var(--color-borde);
-}
-
-.acciones {
   display: flex;
+
   flex-direction: column;
-  gap: 0.75rem;
+
+  gap: 1rem;
 }
 
-.acciones button {
-  padding: 0.75rem;
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.btn-modificar,
-.crear-incidencia-container button[type="submit"] {
-  background-color: var(--color-primario);
-  color: var(--color-blanco);
-  border: none;
-}
-
-.btn-modificar:hover,
-.crear-incidencia-container button[type="submit"]:hover {
-  background-color: var(--color-primario-hover);
-}
-
-.btn-home,
-.btn-cerrar-sesion {
-  background-color: transparent;
-  color: var(--color-primario);
-  border: 2px solid var(--color-primario);
-}
-
-.btn-home:hover,
-.btn-cerrar-sesion:hover {
-  background-color: var(--color-primario-claro);
-}
-
-.btn-eliminar {
-  background-color: transparent;
-  color: var(--color-denegada);
-  border: 2px solid var(--color-denegada);
-}
-
-.btn-eliminar:hover {
-  background-color: #fef2f2;
-}
+/* MAPA */
 
 #map-ubicacion {
-  height: 250px;
+
   width: 100%;
-  border-radius: var(--radio-borde);
-  margin-bottom: 0.5rem;
-  border: 1px solid #ddd;
+
+  height: 320px;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  border: 2px solid #ececff;
+
+  box-shadow:
+    0 10px 25px rgba(109, 76, 255, .08);
 }
 
-.btn-crear {
-  width: 100%;
-  padding: 0.75rem;
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  font-weight: 600;
+/* INPUT FILE */
+
+input[type="file"] {
+
+  padding: .8rem;
+
+  border: 2px dashed #dcd2ff;
+
+  border-radius: 14px;
+
+  background: #faf9ff;
+
   cursor: pointer;
-  transition: background-color 0.2s;
-  background-color: var(--color-primario);
-  color: var(--color-blanco);
+}
+
+/* MENSAJE IMAGEN */
+
+.campo p {
+
+  margin-top: .5rem;
+
+  color: var(--color-texto-suave);
+
+  font-size: .9rem;
+}
+
+/* BOTONES */
+
+.btn-crear {
+
+  width: 100%;
+
+  height: 56px;
+
   border: none;
+
+  border-radius: 14px;
+
+  color: white;
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  background: var(--color-gradiente);
+
+  cursor: pointer;
+
+  transition: all .25s ease;
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, .25);
 }
 
 .btn-crear:hover {
-  background-color: var(--color-primario-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(124, 58, 237, .35);
 }
 
 .btn-home {
+
   width: 100%;
-  padding: 0.75rem;
-  margin-top: 0.5rem;
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  background-color: transparent;
+
+  height: 56px;
+
+  margin-top: .5rem;
+
+  border-radius: 14px;
+
+  border: 2px solid #dcd2ff;
+
+  background: white;
+
   color: var(--color-primario);
-  border: 2px solid var(--color-primario);
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .25s ease;
 }
 
 .btn-home:hover {
-  background-color: var(--color-primario-claro);
+
+  background: #f8f6ff;
+
+  transform: translateY(-2px);
+}
+
+/* ERROR */
+
+.error {
+
+  text-align: center;
+
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .crear-incidencia-container {
+
+    margin: 1rem;
+
+    padding: 1.5rem;
+  }
+
+  .crear-incidencia-container h1 {
+
+    font-size: 1.8rem;
+  }
+
+  #map-ubicacion {
+
+    height: 250px;
+  }
+}
+
+.crear-subtitle {
+
+  text-align: center;
+
+  color: var(--color-texto-suave);
+
+  margin-bottom: 2rem;
 }

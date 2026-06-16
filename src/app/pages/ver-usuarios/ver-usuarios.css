@@ -1,293 +1,461 @@
 .ver-usuarios-container {
-    max-width: 800px;
-    margin: 0 auto;
+
+    max-width: 1100px;
+
+    margin: 2rem auto;
+
     padding: 2rem;
+
     position: relative;
 
-    background-color: var(--color-blanco);
-    border: 3px solid var(--color-borde);
-    border-radius: var(--radio-borde-grande);
-    box-shadow: var(--sombra-suave);
+    background: rgba(255,255,255,.95);
+
+    border-radius: 32px;
+
+    box-shadow:
+        0 20px 60px rgba(109,76,255,.12);
+
+    border: 1px solid rgba(255,255,255,.8);
+
+    backdrop-filter: blur(10px);
 }
 
-.credenciales-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.45);
+/* HEADER */
+
+.ver-usuarios-header {
+
     display: flex;
+
     align-items: center;
+
+    gap: 1.5rem;
+
+    margin-bottom: 2rem;
+}
+
+.logo-header {
+
+    width: 180px;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+.ver-usuarios-header h1 {
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    color: var(--color-texto);
+
+    margin-bottom: .25rem;
+}
+
+.ver-usuarios-header p {
+
+    color: var(--color-texto-suave);
+
+    font-size: .95rem;
+}
+
+/* MODAL CREDENCIALES */
+
+.credenciales-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15,23,42,.45);
+
+    display: flex;
+
+    align-items: center;
+
     justify-content: center;
+
     z-index: 1000;
 }
 
 .credenciales-modal {
-    width: min(92vw, 420px);
-    background: var(--color-blanco);
-    border-radius: var(--radio-borde);
-    box-shadow: var(--sombra-media);
-    border: 1px solid var(--color-borde);
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+
+    width: min(92vw, 450px);
+
+    background: white;
+
+    padding: 2rem;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.15);
 }
 
 .credenciales-modal h2 {
-    margin: 0;
-    font-size: 1.1rem;
-    color: var(--color-texto);
+
+    margin-bottom: .5rem;
 }
 
 .credenciales-modal p {
-    margin: 0;
+
+    margin-bottom: 1rem;
+
     color: var(--color-texto-suave);
-    font-size: 0.9rem;
 }
 
 .credenciales-modal input {
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-borde);
-    font-size: 0.95rem;
-}
 
-.credenciales-modal input:focus {
-    outline: none;
-    border-color: var(--color-primario);
+    width: 100%;
+
+    margin-bottom: 1rem;
 }
 
 .credenciales-modal button {
-    padding: 0.6rem 0.8rem;
-    border: 2px solid var(--color-primario);
-    border-radius: var(--radio-borde);
-    background: var(--color-primario);
-    color: var(--color-blanco);
-    font-weight: 600;
+
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    color: white;
+
+    font-weight: 700;
+
+    background: var(--color-gradiente);
+
     cursor: pointer;
 }
 
-.credenciales-modal button[disabled] {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
+/* FILTROS */
 
-.ver-usuarios-header {
+.filtros {
+
     display: flex;
-    align-items: center;
+
+    flex-direction: column;
+
     gap: 1rem;
+
     margin-bottom: 2rem;
 }
 
-.ver-usuarios-header h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--color-texto);
-}
-
-/* Filtros */
-.filtros {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-/* Botones de tipo ciudadano/admin */
 .filtro-tipo {
+
     display: flex;
-    gap: 0.5rem;
+
+    gap: .75rem;
 }
 
 .filtro-tipo button {
-    padding: 0.5rem 1.5rem;
-    border: 2px solid var(--color-primario);
-    border-radius: var(--radio-borde);
-    background-color: transparent;
+
+    padding: .8rem 1.5rem;
+
+    border-radius: 14px;
+
+    border: 2px solid #dcd2ff;
+
+    background: white;
+
     color: var(--color-primario);
-    font-weight: 600;
+
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s;
+
+    transition: all .25s ease;
 }
 
-/* Clase activo se aplica con [class.activo] en el HTML */
 .filtro-tipo button.activo {
-    background-color: var(--color-primario);
-    color: var(--color-blanco);
+
+    background: var(--color-gradiente);
+
+    border: none;
+
+    color: white;
 }
 
 .filtro-tipo button:hover {
-    background-color: var(--color-primario-claro);
+
+    transform: translateY(-2px);
 }
 
-.filtro-tipo button.activo:hover {
-    background-color: var(--color-primario-hover);
-}
+/* INPUTS */
 
-/* Inputs de busqueda por texto */
 .filtro-texto {
+
     display: flex;
+
     gap: 1rem;
 }
 
 .filtro-texto input {
+
     flex: 1;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-borde);
-    font-size: 0.9rem;
-    color: var(--color-texto);
 }
 
-.filtro-texto input:focus {
-    outline: none;
-    border-color: var(--color-primario);
-}
+/* LISTA */
 
-/* Lista de usuarios */
 .lista-usuarios {
+
     display: flex;
+
     flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+
+    gap: 1rem;
+
+    margin-bottom: 2rem;
 }
 
-/* Tarjeta de cada usuario */
+/* TARJETAS */
+
 .tarjeta-usuario {
+
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
-    padding: 1rem;
-    background-color: var(--color-blanco);
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-borde);
-    box-shadow: var(--sombra-suave);
+
+    padding: 1.25rem;
+
+    background: white;
+
+    border: 1px solid #ececff;
+
+    border-radius: 20px;
+
+    transition: all .25s ease;
+}
+
+.tarjeta-usuario:hover {
+
+    transform: translateY(-2px);
+
+    border-color: var(--color-primario);
+
+    box-shadow:
+        0 10px 25px rgba(109,76,255,.12);
 }
 
 .usuario-info {
+
     display: flex;
+
     flex-direction: column;
-    gap: 0.2rem;
+
+    gap: .3rem;
 }
 
 .usuario-nombre {
-    font-weight: 600;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
     color: var(--color-texto);
 }
 
 .usuario-dni,
 .usuario-correo {
-    font-size: 0.8rem;
+
     color: var(--color-texto-suave);
+
+    font-size: .9rem;
 }
 
-/* Botones de accion por usuario */
+/* ACCIONES */
+
 .usuario-acciones {
+
     display: flex;
+
     align-items: center;
-    gap: 0.5rem;
+
+    gap: .75rem;
 }
 
-/* Badge de estado activo o inactivo */
+/* BADGE */
+
 .estado-badge {
-    padding: 0.25rem 0.75rem;
+
+    padding: .35rem .9rem;
+
     border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    background-color: var(--color-pendiente);
-    color: var(--color-blanco);
+
+    font-size: .75rem;
+
+    font-weight: 700;
+
+    background: #9ca3af;
+
+    color: white;
 }
 
 .estado-badge.activo {
-    background-color: var(--color-solucionada);
+
+    background: #22c55e;
 }
 
+/* ACTIVAR */
+
 .btn-toggle {
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--color-primario);
-    border-radius: var(--radio-borde);
-    background-color: transparent;
+
+    padding: .6rem 1rem;
+
+    border-radius: 12px;
+
+    border: 2px solid #dcd2ff;
+
+    background: white;
+
     color: var(--color-primario);
-    font-size: 0.8rem;
-    font-weight: 600;
+
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s;
+
+    transition: all .25s ease;
 }
 
 .btn-toggle:hover {
-    background-color: var(--color-primario-claro);
+
+    background: #f8f6ff;
 }
 
+/* BORRAR */
+
 .btn-borrar {
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--color-denegada);
-    border-radius: var(--radio-borde);
-    background-color: transparent;
+
+    padding: .6rem 1rem;
+
+    border-radius: 12px;
+
+    border: 2px solid var(--color-denegada);
+
+    background: white;
+
     color: var(--color-denegada);
-    font-size: 0.8rem;
-    font-weight: 600;
+
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s;
+
+    transition: all .25s ease;
 }
 
 .btn-borrar:hover {
-    background-color: #fef2f2;
+
+    background: #fef2f2;
 }
 
-/* Paginacion */
+/* PAGINACIÓN */
+
 .paginacion {
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
+
     gap: 1rem;
-    margin-bottom: 1.5rem;
+
+    margin-bottom: 2rem;
 }
 
 .paginacion button {
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-borde);
-    background-color: var(--color-blanco);
-    color: var(--color-texto);
+
+    height: 44px;
+
+    padding: 0 1rem;
+
+    border-radius: 12px;
+
+    border: 2px solid #dcd2ff;
+
+    background: white;
+
     cursor: pointer;
-    transition: background-color 0.2s;
 }
 
-.paginacion button:hover:not([disabled]) {
-    background-color: var(--color-primario-claro);
-    border-color: var(--color-primario);
-}
+/* HOME */
 
-/* Boton deshabilitado cuando estamos en la primera o ultima pagina */
-.paginacion button[disabled] {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.paginacion span {
-    font-size: 0.9rem;
-    color: var(--color-texto-suave);
-}
-
-/* Boton volver al home */
 .btn-home {
+
     width: 100%;
-    padding: 0.75rem;
-    background-color: transparent;
+
+    height: 56px;
+
+    border-radius: 14px;
+
+    border: 2px solid #dcd2ff;
+
+    background: white;
+
     color: var(--color-primario);
-    border: 2px solid var(--color-primario);
-    border-radius: var(--radio-borde);
-    font-size: 0.95rem;
-    font-weight: 600;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s;
+
+    transition: all .25s ease;
 }
 
 .btn-home:hover {
-    background-color: var(--color-primario-claro);
+
+    background: #f8f6ff;
+
+    transform: translateY(-2px);
 }
 
-.logo-header {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .ver-usuarios-container {
+
+        margin: 1rem;
+
+        padding: 1.5rem;
+    }
+
+    .ver-usuarios-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .logo-header {
+
+        width: 150px;
+    }
+
+    .filtro-texto {
+
+        flex-direction: column;
+    }
+
+    .tarjeta-usuario {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 1rem;
+    }
+
+    .usuario-acciones {
+
+        width: 100%;
+
+        flex-wrap: wrap;
+    }
 }

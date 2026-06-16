@@ -1,5 +1,6 @@
 <!-- Contenedor principal de la página de registro -->
 <div class="registro-container">
+    <img src="/logo-banner.png" alt="Urbeo" class="registro-logo" />
 
     <h2>Crear cuenta</h2>
 
@@ -48,12 +49,14 @@
 
         <div class="campo">
             <label for="preguntaSeguridad">Pregunta de seguridad</label>
-            <input id="preguntaSeguridad" type="text" [(ngModel)]="preguntaSeguridad" name="preguntaSeguridad" required />
+            <input id="preguntaSeguridad" type="text" [(ngModel)]="preguntaSeguridad" name="preguntaSeguridad"
+                required />
         </div>
 
         <div class="campo">
             <label for="respuestaSeguridad">Respuesta de seguridad</label>
-            <input id="respuestaSeguridad" type="text" [(ngModel)]="respuestaSeguridad" name="respuestaSeguridad" required />
+            <input id="respuestaSeguridad" type="text" [(ngModel)]="respuestaSeguridad" name="respuestaSeguridad"
+                required />
         </div>
 
         @if (error) {

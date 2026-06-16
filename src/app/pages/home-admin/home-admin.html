@@ -3,15 +3,33 @@
 
   <header class="home-admin-header">
 
-    <!-- Logo pequeño -->
-    <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
+  <div class="header-info">
 
-    <!-- Boton de perfil en la esquina -->
-    <button class="btn-perfil" (click)="irPerfil()">Mi perfil</button>
+    <img
+      src="/logo-banner.png"
+      alt="Urbeo"
+      class="logo-header"
+    />
 
-  </header>
+    <div>
+      <h1>Panel de Administración</h1>
 
-  <h1>Incidencias del municipio</h1>
+      <p>
+        Incidencias del municipio
+      </p>
+    </div>
+
+  </div>
+
+  <button
+    class="btn-perfil"
+    (click)="irPerfil()">
+
+    Mi perfil
+
+  </button>
+
+</header>
 
   <!-- Barra de filtros -->
   <div class="filtros">

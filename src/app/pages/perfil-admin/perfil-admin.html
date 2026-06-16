@@ -2,8 +2,14 @@
 <div class="perfil-admin-container">
 
   <header class="perfil-admin-header">
-    <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
-    <h1>Perfil Admin</h1>
+
+    <img src="/logo-banner.png" alt="Urbeo" class="logo-header" />
+
+    <div>
+      <h1>Administrador</h1>
+      <p>Gestión de incidencias y usuarios</p>
+    </div>
+
   </header>
 
   <!-- Datos del admin, no editables -->
@@ -69,12 +75,7 @@
 
       <div class="campo">
         <label for="passwordEliminar">Contrasena</label>
-        <input
-          id="passwordEliminar"
-          type="password"
-          [(ngModel)]="passwordEliminar"
-          name="passwordEliminar"
-          required />
+        <input id="passwordEliminar" type="password" [(ngModel)]="passwordEliminar" name="passwordEliminar" required />
       </div>
 
       <p class="error" *ngIf="errorEliminarCuenta">{{ errorEliminarCuenta }}</p>
@@ -101,31 +102,17 @@
 
       <div class="campo">
         <label for="passwordActual">Password actual</label>
-        <input
-          id="passwordActual"
-          type="password"
-          [(ngModel)]="passwordActual"
-          name="passwordActual"
-          required />
+        <input id="passwordActual" type="password" [(ngModel)]="passwordActual" name="passwordActual" required />
       </div>
 
       <div class="campo">
         <label for="passwordNueva">Nueva password</label>
-        <input
-          id="passwordNueva"
-          type="password"
-          [(ngModel)]="passwordNueva"
-          name="passwordNueva"
-          required />
+        <input id="passwordNueva" type="password" [(ngModel)]="passwordNueva" name="passwordNueva" required />
       </div>
 
       <div class="campo">
         <label for="passwordConfirmar">Confirmar nueva password</label>
-        <input
-          id="passwordConfirmar"
-          type="password"
-          [(ngModel)]="passwordConfirmar"
-          name="passwordConfirmar"
+        <input id="passwordConfirmar" type="password" [(ngModel)]="passwordConfirmar" name="passwordConfirmar"
           required />
       </div>
 

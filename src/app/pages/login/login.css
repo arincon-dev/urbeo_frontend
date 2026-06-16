@@ -1,67 +1,161 @@
 .registro-container,
 .login-container {
+
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
+
   justify-content: center;
   align-items: center;
+
   padding: 2rem;
 }
 
+/* Título */
 .registro-container h2,
 .login-container h2 {
-  font-size: 1.75rem;
-  font-weight: 700;
+
+  font-size: 2.2rem;
+
+  font-weight: 800;
+
   color: var(--color-texto);
-  margin-bottom: 2rem;
+
+  margin-bottom: 1.5rem;
+
+  text-align: center;
 }
 
+/* Card */
 .registro-container form,
 .login-container form {
-  width: 100%;
-  max-width: 420px;
-  background-color: var(--color-blanco);
-  padding: 2rem;
-  border-radius: var(--radio-borde-grande);
-  box-shadow: var(--sombra-suave);
-  margin-bottom: 1rem;
 
-  border: 3px solid var(--color-borde);
+  width: 100%;
+  max-width: 460px;
+
+  background: rgba(255,255,255,.95);
+
+  padding: 2.5rem;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(255,255,255,.8);
+
+  box-shadow:
+    0 20px 60px rgba(109,76,255,.12);
+
+  backdrop-filter: blur(10px);
+
+  margin-bottom: 1rem;
 }
 
-/* Boton de envio del formulario */
+/* Botón principal */
 .registro-container form button[type="submit"],
 .login-container form button[type="submit"] {
+
   width: 100%;
-  padding: 0.75rem;
-  background-color: var(--color-primario);
-  color: var(--color-blanco);
+
+  height: 56px;
+
   border: none;
-  border-radius: var(--radio-borde);
+
+  border-radius: 14px;
+
   font-size: 1rem;
-  font-weight: 600;
+
+  font-weight: 700;
+
+  color: white;
+
+  background: var(--color-gradiente);
+
   cursor: pointer;
-  margin-top: 0.5rem;
-  transition: background-color 0.2s;
+
+  transition: all .25s ease;
+
+  margin-top: 1rem;
 }
 
 .registro-container form button[type="submit"]:hover,
 .login-container form button[type="submit"]:hover {
-  background-color: var(--color-primario-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 30px rgba(124,58,237,.25);
 }
 
-/* Boton volver, fuera del formulario */
+/* Botones inferiores */
 .registro-container > button,
 .login-container > button {
-  background: none;
+
+  background: transparent;
+
   border: none;
+
   color: var(--color-primario);
-  font-size: 0.9rem;
+
+  font-size: .95rem;
+
+  font-weight: 600;
+
   cursor: pointer;
-  text-decoration: underline;
+
+  margin-top: .5rem;
+
+  transition: .2s;
 }
 
 .registro-container > button:hover,
 .login-container > button:hover {
+
   color: var(--color-primario-hover);
+
+  transform: translateY(-1px);
+}
+
+/* Error */
+.login-container .error,
+.registro-container .error {
+
+  margin-top: .5rem;
+
+  margin-bottom: .5rem;
+
+  text-align: center;
+
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .registro-container form,
+  .login-container form {
+
+    max-width: 100%;
+
+    padding: 2rem;
+  }
+
+  .registro-container h2,
+  .login-container h2 {
+
+    font-size: 1.8rem;
+  }
+}
+
+.login-logo {
+
+  width: 260px;
+
+  max-width: 80%;
+
+  margin-bottom: 1rem;
+
+  filter:
+    drop-shadow(
+      0 10px 20px rgba(124,58,237,.15)
+    );
 }

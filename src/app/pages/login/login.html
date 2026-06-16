@@ -1,6 +1,8 @@
 <!-- Contenedor principal de la página de login -->
 <div class="login-container">
 
+    <img src="/logo-banner.png" alt="Urbeo" class="login-logo" />
+
     <h2>Login</h2>
 
     <!-- El formulario llama a iniciarSesion() cuando se envía -->
@@ -24,7 +26,7 @@
 
     <!-- Mensaje de error que aparece si las credenciales son incorrectas -->
     @if (error) {
-        <p class="error">{{ error }}</p>
+    <p class="error">{{ error }}</p>
     }
 
     <button (click)="irRecuperarPassword()">¿Olvidaste tu contraseña?</button>
