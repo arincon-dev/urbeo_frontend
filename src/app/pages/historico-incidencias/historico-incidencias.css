@@ -1,10 +1,10 @@
 .historico-container {
 
-  max-width: 900px;
+  width: min(95%, 900px);
 
-  margin: 2rem auto;
+  margin: 1.5rem auto;
 
-  padding: 2rem;
+  padding: clamp(1.5rem, 2vw, 2rem);
 
   background: rgba(255,255,255,.95);
 
@@ -29,7 +29,7 @@
 
 .historico-header h1 {
 
-  font-size: 2.2rem;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
 
   font-weight: 800;
 
@@ -55,7 +55,7 @@
 
   width: 100%;
 
-  padding: 1.25rem;
+  padding: clamp(1rem, 1.5vw, 1.25rem);
 
   background: white;
 
@@ -159,6 +159,8 @@
   line-height: 1.5;
 
   font-size: .9rem;
+
+  word-break: break-word;
 }
 
 .comentario-historico strong {
@@ -200,6 +202,10 @@
   color: var(--color-texto);
 
   font-size: .95rem;
+
+  line-height: 1.5;
+
+  word-break: break-word;
 }
 
 .cronologia {
@@ -240,6 +246,10 @@
   margin-bottom: .25rem;
 
   color: var(--color-texto);
+
+  line-height: 1.5;
+
+  word-break: break-word;
 }
 
 .comentario-fecha {
@@ -255,7 +265,7 @@
 
   width: 100%;
 
-  height: 56px;
+  min-height: 56px;
 
   border-radius: 14px;
 
@@ -281,7 +291,17 @@
   transform: translateY(-2px);
 }
 
-/* RESPONSIVE */
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+  .historico-container {
+
+    width: 95%;
+  }
+}
+
+/* MÓVIL */
 
 @media (max-width: 768px) {
 
@@ -302,5 +322,22 @@
     flex-direction: column;
 
     align-items: flex-start;
+  }
+}
+
+/* PORTÁTILES PEQUEÑOS */
+
+@media (max-height: 850px) {
+
+  .historico-container {
+
+    margin: 1rem auto;
+  }
+
+  .cronologia {
+
+    margin-top: 1.5rem;
+
+    padding-top: 1rem;
   }
 }

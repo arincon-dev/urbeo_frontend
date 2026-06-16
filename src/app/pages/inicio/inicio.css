@@ -1,18 +1,20 @@
 .inicio-container {
-  min-height: 100vh;
+
+  min-height: calc(100dvh - 4rem);
 
   display: flex;
   flex-direction: column;
+
   justify-content: center;
   align-items: center;
 
-  gap: 1.5rem;
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
 
-  width: 100%;
-  max-width: 850px;
+  width: min(95%, 850px);
 
-  margin: 2rem auto;
-  padding: 3rem;
+  margin: 1rem auto;
+
+  padding: clamp(1.5rem, 2vw, 3rem);
 
   background: rgba(255, 255, 255, 0.92);
 
@@ -25,23 +27,36 @@
 }
 
 .inicio-container h1 {
-  font-size: 3rem;
+
+  font-size: clamp(2rem, 4vw, 3rem);
+
   font-weight: 700;
+
   color: var(--color-primario);
+
   letter-spacing: -0.05em;
+
+  text-align: center;
 }
 
 .inicio-container p {
+
   color: var(--color-texto);
-  font-size: 1.4rem;
+
+  font-size: clamp(1rem, 2vw, 1.4rem);
+
   font-weight: 600;
+
   text-align: center;
+
   margin: 0;
 }
 
 /* Logo */
 .inicio-container .logo-banner {
-  width: 420px;
+
+  width: clamp(220px, 28vw, 420px);
+
   max-width: 90%;
 
   object-fit: contain;
@@ -53,8 +68,10 @@
 
 /* Ilustración ciudad */
 .city-illustration {
-  width: 100%;
-  max-width: 550px;
+
+  width: min(100%, 550px);
+
+  max-height: 25vh;
 
   object-fit: contain;
 
@@ -63,18 +80,25 @@
 
 /* Contenedor botones */
 .inicio-container .botones {
+
   display: flex;
+
   gap: 1rem;
+
   justify-content: center;
+
   flex-wrap: wrap;
 }
 
 /* Estilo común botones */
 .inicio-container .botones button {
+
   width: 220px;
+
   height: 58px;
 
   font-size: 1.05rem;
+
   font-weight: 700;
 
   border-radius: 14px;
@@ -86,6 +110,7 @@
 
 /* Registrarse */
 .inicio-container .botones button:first-child {
+
   border: none;
 
   color: white;
@@ -97,6 +122,7 @@
 }
 
 .inicio-container .botones button:first-child:hover {
+
   transform: translateY(-2px);
 
   box-shadow:
@@ -105,6 +131,7 @@
 
 /* Login */
 .inicio-container .botones button:last-child {
+
   background: white;
 
   color: var(--color-primario);
@@ -113,32 +140,55 @@
 }
 
 .inicio-container .botones button:last-child:hover {
+
   background: #f8f6ff;
 
   transform: translateY(-2px);
 }
 
-/* Responsive */
+/* Tablets */
 @media (max-width: 768px) {
+
   .inicio-container {
+
     margin: 1rem;
+
     padding: 2rem;
   }
 
-  .logo-banner {
-    width: 300px;
-  }
-
   .city-illustration {
-    max-width: 400px;
+
+    max-height: 20vh;
   }
 
   .inicio-container .botones {
+
     width: 100%;
+
     flex-direction: column;
   }
 
   .inicio-container .botones button {
+
     width: 100%;
+  }
+}
+
+/* Portátiles pequeños */
+@media (max-height: 850px) {
+
+  .inicio-container {
+
+    gap: 0.8rem;
+  }
+
+  .city-illustration {
+
+    max-height: 18vh;
+  }
+
+  .logo-banner {
+
+    width: clamp(180px, 22vw, 320px);
   }
 }

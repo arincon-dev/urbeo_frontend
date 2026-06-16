@@ -1,10 +1,10 @@
 .detalle-container {
 
-  max-width: 900px;
+  width: min(95%, 900px);
 
-  margin: 2rem auto;
+  margin: 1.5rem auto;
 
-  padding: 2rem;
+  padding: clamp(1.5rem, 2vw, 2rem);
 
   background: rgba(255,255,255,.95);
 
@@ -29,7 +29,7 @@
 
 .detalle-container header h1 {
 
-  font-size: 2.2rem;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
 
   font-weight: 800;
 
@@ -43,7 +43,7 @@
 
   background: white;
 
-  padding: 2rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
 
   border-radius: 24px;
 
@@ -61,6 +61,7 @@
 }
 
 .campo-info:last-child {
+
   margin-bottom: 0;
 }
 
@@ -88,6 +89,8 @@
   font-size: .95rem;
 
   line-height: 1.5;
+
+  word-break: break-word;
 }
 
 /* HISTORIAL */
@@ -133,6 +136,7 @@
 }
 
 .registro p:last-child {
+
   margin-bottom: 0;
 }
 
@@ -147,6 +151,8 @@
   gap: 1rem;
 
   margin-top: 2rem;
+
+  flex-wrap: wrap;
 }
 
 .acciones-izquierda,
@@ -155,13 +161,15 @@
   display: flex;
 
   gap: 1rem;
+
+  flex-wrap: wrap;
 }
 
 /* BOTONES */
 
 .acciones button {
 
-  height: 52px;
+  min-height: 52px;
 
   padding: 0 1.4rem;
 
@@ -234,7 +242,22 @@
   transform: translateY(-2px);
 }
 
-/* RESPONSIVE */
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+  .detalle-container {
+
+    width: 95%;
+  }
+
+  .acciones {
+
+    gap: .75rem;
+  }
+}
+
+/* MÓVIL */
 
 @media (max-width: 768px) {
 
@@ -243,6 +266,11 @@
     margin: 1rem;
 
     padding: 1.5rem;
+  }
+
+  .detalle-container header h1 {
+
+    font-size: 1.8rem;
   }
 
   .acciones {
@@ -254,15 +282,28 @@
   .acciones-derecha {
 
     flex-direction: column;
+
+    width: 100%;
   }
 
   .acciones button {
 
     width: 100%;
   }
+}
 
-  .detalle-container header h1 {
+/* PORTÁTILES PEQUEÑOS */
 
-    font-size: 1.8rem;
+@media (max-height: 850px) {
+
+  .detalle-card,
+  .historial {
+
+    padding: 1.25rem;
+  }
+
+  .acciones {
+
+    margin-top: 1.5rem;
   }
 }

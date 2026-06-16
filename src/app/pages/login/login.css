@@ -1,22 +1,41 @@
 .registro-container,
 .login-container {
 
-  min-height: 100vh;
+  min-height: 100dvh;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: center;
+
   align-items: center;
 
-  padding: 2rem;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+/* Logo */
+
+.login-logo {
+
+  width: clamp(180px, 20vw, 260px);
+
+  max-width: 80%;
+
+  margin-bottom: 1rem;
+
+  filter:
+    drop-shadow(
+      0 10px 20px rgba(124,58,237,.15)
+    );
 }
 
 /* Título */
+
 .registro-container h2,
 .login-container h2 {
 
-  font-size: 2.2rem;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
 
   font-weight: 800;
 
@@ -28,15 +47,15 @@
 }
 
 /* Card */
+
 .registro-container form,
 .login-container form {
 
-  width: 100%;
-  max-width: 460px;
+  width: min(100%, 460px);
 
   background: rgba(255,255,255,.95);
 
-  padding: 2.5rem;
+  padding: clamp(1.5rem, 2vw, 2.5rem);
 
   border-radius: 28px;
 
@@ -51,12 +70,13 @@
 }
 
 /* Botón principal */
+
 .registro-container form button[type="submit"],
 .login-container form button[type="submit"] {
 
   width: 100%;
 
-  height: 56px;
+  min-height: 56px;
 
   border: none;
 
@@ -87,6 +107,7 @@
 }
 
 /* Botones inferiores */
+
 .registro-container > button,
 .login-container > button {
 
@@ -116,6 +137,7 @@
 }
 
 /* Error */
+
 .login-container .error,
 .registro-container .error {
 
@@ -128,15 +150,33 @@
   font-weight: 600;
 }
 
-/* Responsive */
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+  .registro-container form,
+  .login-container form {
+
+    width: min(100%, 500px);
+  }
+}
+
+/* MÓVIL */
+
 @media (max-width: 768px) {
+
+  .registro-container,
+  .login-container {
+
+    padding: 1rem;
+  }
 
   .registro-container form,
   .login-container form {
 
     max-width: 100%;
 
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   .registro-container h2,
@@ -144,18 +184,31 @@
 
     font-size: 1.8rem;
   }
+
+  .login-logo {
+
+    width: 200px;
+  }
 }
 
-.login-logo {
+/* PORTÁTILES PEQUEÑOS */
 
-  width: 260px;
+@media (max-height: 850px) {
 
-  max-width: 80%;
+  .login-logo {
 
-  margin-bottom: 1rem;
+    width: 180px;
+  }
 
-  filter:
-    drop-shadow(
-      0 10px 20px rgba(124,58,237,.15)
-    );
+  .registro-container h2,
+  .login-container h2 {
+
+    margin-bottom: 1rem;
+  }
+
+  .registro-container form,
+  .login-container form {
+
+    padding: 1.5rem;
+  }
 }

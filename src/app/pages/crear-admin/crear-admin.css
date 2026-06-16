@@ -1,10 +1,10 @@
 .crear-admin-container {
 
-  max-width: 700px;
+  width: min(95%, 700px);
 
-  margin: 2rem auto;
+  margin: 1.5rem auto;
 
-  padding: 2rem;
+  padding: clamp(1.5rem, 2vw, 2rem);
 
   background: rgba(255,255,255,.95);
 
@@ -33,7 +33,7 @@
 
 .logo-header {
 
-  width: 180px;
+  width: clamp(120px, 12vw, 180px);
 
   height: auto;
 
@@ -42,7 +42,7 @@
 
 .crear-admin-header h1 {
 
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
 
   font-weight: 800;
 
@@ -64,7 +64,7 @@
 
   background: white;
 
-  padding: 2rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
 
   border-radius: 24px;
 
@@ -80,7 +80,7 @@
 
   width: 100%;
 
-  height: 56px;
+  min-height: 56px;
 
   margin-top: .5rem;
 
@@ -127,7 +127,7 @@
 
   width: 100%;
 
-  height: 56px;
+  min-height: 56px;
 
   border-radius: 14px;
 
@@ -173,7 +173,17 @@
   font-weight: 600;
 }
 
-/* RESPONSIVE */
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+  .crear-admin-container {
+
+    width: 95%;
+  }
+}
+
+/* MÓVIL */
 
 @media (max-width: 768px) {
 
@@ -189,6 +199,8 @@
     flex-direction: column;
 
     align-items: flex-start;
+
+    gap: 1rem;
   }
 
   .logo-header {
@@ -199,5 +211,20 @@
   .crear-admin-header h1 {
 
     font-size: 1.8rem;
+  }
+}
+
+/* PORTÁTILES PEQUEÑOS */
+
+@media (max-height: 850px) {
+
+  .crear-admin-header {
+
+    margin-bottom: 1.5rem;
+  }
+
+  .crear-admin-container form {
+
+    padding: 1.25rem;
   }
 }

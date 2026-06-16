@@ -1,19 +1,21 @@
 .registro-container {
 
-  min-height: 100vh;
+  min-height: 100dvh;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: center;
+
   align-items: center;
 
-  padding: 2rem;
+  padding: clamp(1rem, 2vw, 2rem);
 }
 
 .registro-logo {
 
-  width: 320px;
+  width: clamp(220px, 25vw, 320px);
 
   max-width: 90%;
 
@@ -27,7 +29,7 @@
 
 .registro-container h2 {
 
-  font-size: 2.2rem;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
 
   font-weight: 800;
 
@@ -40,13 +42,11 @@
 
 .registro-container form {
 
-  width: 100%;
-
-  max-width: 720px;
+  width: min(100%, 720px);
 
   background: rgba(255,255,255,.95);
 
-  padding: 2.5rem;
+  padding: clamp(1.5rem, 2vw, 2.5rem);
 
   border-radius: 28px;
 
@@ -58,34 +58,35 @@
   backdrop-filter: blur(10px);
 
   margin-bottom: 1rem;
-}
-
-/* Grid para que no sea una columna infinita */
-.registro-container form {
 
   display: grid;
 
   grid-template-columns:
-    repeat(2, 1fr);
+    repeat(2, minmax(0, 1fr));
 
   gap: 1rem 1.5rem;
 }
 
 /* Campos */
+
 .registro-container .campo {
+
   margin-bottom: 0;
 }
 
-/* Campos que deben ocupar todo el ancho */
+/* Campos ancho completo */
+
 .registro-container .campo:nth-child(5),
 .registro-container .campo:nth-child(6),
 .registro-container .campo:nth-child(7),
 .registro-container .campo:nth-child(8),
 .registro-container .campo:nth-child(9) {
+
   grid-column: span 2;
 }
 
 /* Error */
+
 .mensaje-error {
 
   grid-column: span 2;
@@ -95,14 +96,15 @@
   margin-top: .5rem;
 }
 
-/* Botón crear cuenta */
+/* Botón */
+
 .registro-container form button[type="submit"] {
 
   grid-column: span 2;
 
   width: 100%;
 
-  height: 56px;
+  min-height: 56px;
 
   border: none;
 
@@ -139,6 +141,7 @@
 }
 
 /* Volver */
+
 .registro-container > button {
 
   background: transparent;
@@ -163,8 +166,24 @@
   transform: translateY(-1px);
 }
 
-/* Responsive */
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+  .registro-container form {
+
+    width: 100%;
+  }
+}
+
+/* MÓVILES */
+
 @media (max-width: 768px) {
+
+  .registro-container {
+
+    padding: 1rem;
+  }
 
   .registro-container form {
 
@@ -172,7 +191,7 @@
 
     max-width: 100%;
 
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   .registro-container .campo:nth-child(5),
@@ -187,6 +206,27 @@
   }
 
   .registro-logo {
-    width: 260px;
+
+    width: 220px;
+  }
+}
+
+/* PORTÁTILES PEQUEÑOS */
+
+@media (max-height: 850px) {
+
+  .registro-logo {
+
+    width: 200px;
+  }
+
+  .registro-container h2 {
+
+    margin-bottom: 1rem;
+  }
+
+  .registro-container form {
+
+    padding: 1.5rem;
   }
 }

@@ -1,10 +1,10 @@
 .home-admin-container {
 
-  max-width: 1100px;
+  width: min(95%, 1100px);
 
-  margin: 2rem auto;
+  margin: 1.5rem auto;
 
-  padding: 2rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
 
   background: rgba(255,255,255,.95);
 
@@ -29,6 +29,8 @@
   align-items: center;
 
   margin-bottom: 2rem;
+
+  gap: 1rem;
 }
 
 .header-info {
@@ -42,7 +44,7 @@
 
 .logo-header {
 
-  width: 180px;
+  width: clamp(120px, 12vw, 180px);
 
   height: auto;
 
@@ -51,7 +53,7 @@
 
 .header-info h1 {
 
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
 
   font-weight: 800;
 
@@ -113,7 +115,9 @@
 
 .filtros select {
 
-  min-width: 220px;
+  flex: 1 1 220px;
+
+  min-width: 180px;
 
   height: 50px;
 
@@ -155,7 +159,7 @@
 
   width: 100%;
 
-  padding: 1.2rem;
+  padding: clamp(1rem, 1.5vw, 1.2rem);
 
   background: white;
 
@@ -193,6 +197,8 @@
   justify-content: space-between;
 
   align-items: center;
+
+  gap: .5rem;
 }
 
 .incidencia-categoria {
@@ -274,7 +280,24 @@
   color: var(--color-texto-suave);
 }
 
-/* RESPONSIVE */
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+  .home-admin-container {
+
+    width: 95%;
+
+    margin: 1rem auto;
+  }
+
+  .header-info h1 {
+
+    font-size: 1.6rem;
+  }
+}
+
+/* MÓVIL */
 
 @media (max-width: 768px) {
 
@@ -304,6 +327,21 @@
   .logo-header {
 
     width: 150px;
+  }
+
+  .filtros {
+
+    flex-direction: column;
+  }
+
+  .filtros select {
+
+    width: 100%;
+  }
+
+  .btn-perfil {
+
+    width: 100%;
   }
 
   .tarjeta-fila {
