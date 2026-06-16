@@ -9,8 +9,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     '/inicio/recuperar-password'
   ];
   const necesitaAuth = !urlsSinAuth.some(url => req.url.includes(url));
+  const requestYaIncluyeCredenciales =
+    req.headers.has('correo') && req.headers.has('password');
 
-  if (necesitaAuth) {
+  if (necesitaAuth && !requestYaIncluyeCredenciales) {
     const correo = localStorage.getItem('passwordSesion') ? 
       JSON.parse(localStorage.getItem('usuarioSesion') || '{}').correo : '';
     const password = localStorage.getItem('passwordSesion') || '';

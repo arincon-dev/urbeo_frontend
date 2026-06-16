@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 @Component({
   selector: 'app-crear-admin',
   templateUrl: './crear-admin.html',
@@ -22,7 +22,9 @@ export class CrearAdminComponent {
     segundoApellido: '',
     correo: '',
     password: '',
-    confirmarPassword: ''
+    confirmarPassword: '',
+    preguntaSeguridad: '',
+    respuestaSeguridad: ''
   };
 
   cargando = false;
@@ -83,6 +85,11 @@ export class CrearAdminComponent {
       return;
     }
 
+    if (!this.nuevoAdmin.preguntaSeguridad.trim() || !this.nuevoAdmin.respuestaSeguridad.trim()) {
+      this.error = 'La pregunta y respuesta de seguridad son obligatorias';
+      return;
+    }
+
     if (this.nuevoAdmin.password !== this.nuevoAdmin.confirmarPassword) {
       this.error = 'Las passwords no coinciden';
       return;
@@ -100,10 +107,10 @@ export class CrearAdminComponent {
   return;
 }
 
-const params = {
-  correo: this.adminActualCorreo,
-  password: this.adminActualPassword
-};
+const headers = new HttpHeaders({
+  correo: this.adminActualCorreo.trim(),
+  password: this.adminActualPassword.trim()
+});
 
 const body = {
   id: null,
@@ -114,7 +121,9 @@ const body = {
   correo: this.nuevoAdmin.correo,
   estadoCuenta: true,
   esAdmin: true,
-  password: this.nuevoAdmin.password
+  password: this.nuevoAdmin.password,
+  preguntaSeguridad: this.nuevoAdmin.preguntaSeguridad.trim(),
+  respuestaSeguridad: this.nuevoAdmin.respuestaSeguridad.trim()
 };
 
 this.cargando = true;
@@ -122,7 +131,7 @@ this.cargando = true;
 this.http.post(
   'http://localhost:8080/inicio/crear-admin',
   body,
-  { params }
+  { headers }
 ).subscribe({
   next: () => {
     this.exito = 'Admin creado correctamente.';
@@ -134,7 +143,9 @@ this.http.post(
       segundoApellido: '',
       correo: '',
       password: '',
-      confirmarPassword: ''
+      confirmarPassword: '',
+      preguntaSeguridad: '',
+      respuestaSeguridad: ''
     };
     this.cargando = false;
     this.router.navigate(['/home-admin']);
