@@ -52,13 +52,19 @@
 
         <!-- Seccion para subir imagen, es opcional -->
         <div class="campo">
-            <label>Imagen (opcional)</label>
+        <input 
+            type="file" 
+            accept="image/jpeg, image/png, image/jpg" 
+            (change)="seleccionarImagen($event)" 
+            [disabled]="cargando" />
 
-            <!-- El input de archivo se cierra con /> antes de que empiece el parrafo -->
-            <input type="file" accept="image/*" (change)="seleccionarImagen($event)" />
-
-            <!-- Este parrafo es independiente del input de arriba -->
-            <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
+        <p *ngIf="imagenSeleccionada" class="archivo-nombre">
+            📷 Archivo listo: {{ imagenSeleccionada }}
+        </p>
+        
+            <div *ngIf="errorFormulario" class="mensaje-error">
+                {{ errorFormulario }}
+            </div>
         </div>
 
         <!-- Mensaje de error del formulario -->
