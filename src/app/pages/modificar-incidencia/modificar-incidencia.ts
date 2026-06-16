@@ -372,8 +372,8 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     });
   }
 
-  irHome(): void {
-    this.router.navigate(['/home']);
+  irDetalle(): void {
+    this.router.navigate(['/detalle-incidencia', this.idIncidencia]);
   }
 
   eliminarIncidencia(): void {
