@@ -311,6 +311,15 @@ export class HomeAdminComponent implements OnInit {
     return Number.isNaN(idEstado) ? null : idEstado;
   }
 
+  esEstadoTramite(estado: EstadoDTO): boolean {
+    const nombreNormalizado = estado.nombre
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+
+    return nombreNormalizado.includes('tramite');
+  }
+
   private obtenerUsuarioId(): number | null {
     if (!isPlatformBrowser(this.platformId)) {
       return null;

@@ -17,9 +17,10 @@
   <div class="filtros">
 
     <select [(ngModel)]="filtroEstado" (ngModelChange)="aplicarFiltros()" name="estado" [disabled]="estados.length === 0">
-      <option [ngValue]="'todos'">Todos los estados</option>
       <option [ngValue]="'enTramite'">En tramite</option>
-      <option *ngFor="let estado of estados" [ngValue]="estado.id">{{ estado.nombre }}</option>
+      <ng-container *ngFor="let estado of estados">
+        <option *ngIf="!esEstadoTramite(estado)" [ngValue]="estado.id">{{ estado.nombre }}</option>
+      </ng-container>
     </select>
 
     <select [(ngModel)]="filtroCategoria" (ngModelChange)="aplicarFiltros()" name="categoria" [disabled]="categorias.length === 0">
