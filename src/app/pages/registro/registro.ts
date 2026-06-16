@@ -41,10 +41,11 @@ export class RegistroComponent {
         const segundoApellido = this.segundoApellido.trim();
         const correo = this.correo.trim();
         const password = this.password.trim();
+        const repetirPassword = this.repetirPassword.trim();
         const preguntaSeguridad = this.preguntaSeguridad.trim();
         const respuestaSeguridad = this.respuestaSeguridad.trim();
 
-        if (!dni || !nombre || !primerApellido || !correo || !password || !preguntaSeguridad || !respuestaSeguridad) {
+        if (!dni || !nombre || !primerApellido || !correo || !password || !repetirPassword || !preguntaSeguridad || !respuestaSeguridad) {
             this.error = 'Completa todos los campos obligatorios antes de registrarte.';
             return;
         }
@@ -60,6 +61,11 @@ export class RegistroComponent {
         }
         // Comprobamos que las dos passwords coinciden antes de enviar la solicitud al backend
         if (password !== this.repetirPassword.trim()) {
+            this.error = 'Las passwords no coinciden. Comprueba que has escrito la misma en ambos campos.';
+            return;
+        }
+
+        if (password !== repetirPassword) {
             this.error = 'Las passwords no coinciden. Comprueba que has escrito la misma en ambos campos.';
             return;
         }
