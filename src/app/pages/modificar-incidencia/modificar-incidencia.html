@@ -35,7 +35,7 @@
 
             <!-- Mapa -->
             <div class="campo-form">
-                <label>Pulsa en el mapa</label>
+                <label *ngIf="!esAdmin">Pulsa en el mapa</label>
                 <div id="map-ubicacion"></div>
             </div>
 
