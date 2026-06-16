@@ -74,6 +74,13 @@
                 </textarea>
             </div>
 
+            <div class="campo-form" *ngIf="esAdmin">
+                <label for="nuevoEstado">Cambiar estado</label>
+                <select id="nuevoEstado" [(ngModel)]="nuevoEstado" name="nuevoEstado">
+                    <option *ngFor="let estado of estados" [value]="estado.id">{{ estado.nombre }}</option>
+                </select>
+            </div>
+
             <!-- Mensaje de error del formulario -->
             <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
 

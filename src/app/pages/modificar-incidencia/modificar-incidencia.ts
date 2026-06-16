@@ -39,6 +39,7 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
   comentarioAdmin: string = '';
   imagenSeleccionada: string | null = null;
   imagenBytes: number[] | null = null;
+  nuevoEstado: number | null = null;
   map: any;
   marker: any;
   private iconDefault: any;
@@ -249,6 +250,8 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
           this.latitud = incidencia.latitud ?? null;
           this.longitud = incidencia.longitud ?? null;
           this.descripcionEditada = this.estadoActual?.descripcion ?? '';
+          this.nuevoEstado = this.estadoActual?.idEstado ?? null;
+
           this.mostrarUbicacionGuardada();
 
           if (
@@ -336,10 +339,14 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     }).subscribe({
       next: () => {
         // Luego creamos un nuevo registro con los cambios
+        const idEstadoFinal = this.esAdmin && this.nuevoEstado
+          ? this.nuevoEstado
+          : this.estadoActual?.idEstado ?? 1;
+
         const nuevoRegistro: IncidenciaRegistroDTO = {
           idIncidencia: this.idIncidencia,
           idUsuario: this.idUsuarioActual!,
-          idEstado: this.estadoActual?.idEstado ?? 1,
+          idEstado: idEstadoFinal,
           descripcion: this.descripcionEditada.trim(),
           imagen: this.imagenBytes,
           comentarioAdmin: this.comentarioAdmin.trim() || null,
