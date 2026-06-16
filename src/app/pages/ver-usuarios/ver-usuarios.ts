@@ -64,7 +64,7 @@ export class VerUsuariosComponent implements OnInit {
     private authService: AuthService,
     private http: HttpClient,
     private cdr: ChangeDetectorRef
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     // Protegemos la ruta: solo usuarios autenticados y administradores.
@@ -129,7 +129,7 @@ export class VerUsuariosComponent implements OnInit {
         next: (response) => {
           try {
             // Limpiamos el estado de carga inmediatamente para evitar quedarse bloqueado
-            // si hay cualquier problema posterior de parseo o filtrado.
+            // si hay cualquier problema posterior de filtrado.
             this.cargando = false;
             this.mostrarPopupCredenciales = false;
 

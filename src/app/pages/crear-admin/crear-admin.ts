@@ -11,6 +11,8 @@ import {HttpClient, HttpErrorResponse} from '@angular/common/http';
   imports: [CommonModule, FormsModule]
 })
 export class CrearAdminComponent {
+  private readonly letrasDni = 'TRWAGMYFPDXBNJZSQVHLCKE';
+
   public adminActualCorreo = '';
   public adminActualPassword = '';
   public nuevoAdmin = {
@@ -86,11 +88,12 @@ export class CrearAdminComponent {
       return;
     }
 
-    const dniRegex = /^\d{8}[A-Z]$/;
-    if (!dniRegex.test(this.nuevoAdmin.dni)) {
-      this.error = 'El DNI debe tener 8 numeros y una letra mayuscula. Ej: 12345678A';
+    const dniNormalizado = this.nuevoAdmin.dni.trim().toUpperCase();
+    if (!this.esDniValido(dniNormalizado)) {
+      this.error = 'El DNI no es valido. Debe tener 8 numeros y la letra de control correcta. Ej: 12345678Z';
       return;
     }
+    this.nuevoAdmin.dni = dniNormalizado;
 
     if (!this.adminActualCorreo.trim()) {
   this.error = 'No se pudo obtener el correo del admin logueado.';
@@ -166,6 +169,18 @@ this.http.post(
 
   irHome(): void {
     this.router.navigate(['/home-admin']);
+  }
+
+  private esDniValido(dni: string): boolean {
+    const dniRegex = /^\d{8}[A-Z]$/;
+    if (!dniRegex.test(dni)) {
+      return false;
+    }
+
+    const numero = Number(dni.slice(0, 8));
+    const letra = dni.slice(8);
+    const letraEsperada = this.letrasDni[numero % 23];
+    return letra === letraEsperada;
   }
 
 }
