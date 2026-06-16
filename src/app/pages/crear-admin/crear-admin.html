@@ -2,98 +2,62 @@
 <div class="crear-admin-container">
 
   <header class="crear-admin-header">
-    <img src="/logo-icono.png" alt="Urbeo" class="logo-header" />
-    <h1>Crear nuevo admin</h1>
+
+    <img src="/logo-banner.png" alt="Urbeo" class="logo-header" />
+
+    <div>
+      <h1>Crear Administrador</h1>
+      <p>Alta de nuevos administradores del sistema</p>
+    </div>
+
   </header>
 
   <form (ngSubmit)="crearAdmin()">
 
     <div class="campo">
       <label for="adminActualPassword">Tu password de administrador</label>
-      <input
-        id="adminActualPassword"
-        type="password"
-        [(ngModel)]="adminActualPassword"
-        name="adminActualPassword"
-        placeholder="Introduce tu password actual"
-        required />
+      <input id="adminActualPassword" type="password" [(ngModel)]="adminActualPassword" name="adminActualPassword"
+        placeholder="Introduce tu password actual" required />
     </div>
 
     <div class="campo">
       <label for="dni">DNI</label>
-      <input
-        id="dni"
-        type="text"
-        [(ngModel)]="nuevoAdmin.dni"
-        name="dni"
-        placeholder="Ej: 12345678A"
-        required />
+      <input id="dni" type="text" [(ngModel)]="nuevoAdmin.dni" name="dni" placeholder="Ej: 12345678A" required />
     </div>
 
     <div class="campo">
       <label for="nombre">Nombre</label>
-      <input
-        id="nombre"
-        type="text"
-        [(ngModel)]="nuevoAdmin.nombre"
-        name="nombre"
-        placeholder="Ej: Juan"
-        required />
+      <input id="nombre" type="text" [(ngModel)]="nuevoAdmin.nombre" name="nombre" placeholder="Ej: Juan" required />
     </div>
 
     <div class="campo">
       <label for="primerApellido">Primer apellido</label>
-      <input
-        id="primerApellido"
-        type="text"
-        [(ngModel)]="nuevoAdmin.primerApellido"
-        name="primerApellido"
-        placeholder="Ej: Perez"
-        required />
+      <input id="primerApellido" type="text" [(ngModel)]="nuevoAdmin.primerApellido" name="primerApellido"
+        placeholder="Ej: Perez" required />
     </div>
 
     <div class="campo">
       <label for="segundoApellido">Segundo apellido</label>
-      <input
-        id="segundoApellido"
-        type="text"
-        [(ngModel)]="nuevoAdmin.segundoApellido"
-        name="segundoApellido"
-        placeholder="Ej: Garcia"
-        required />
+      <input id="segundoApellido" type="text" [(ngModel)]="nuevoAdmin.segundoApellido" name="segundoApellido"
+        placeholder="Ej: Garcia" required />
     </div>
 
     <div class="campo">
       <label for="correo">Correo electronico</label>
-      <input
-        id="correo"
-        type="email"
-        [(ngModel)]="nuevoAdmin.correo"
-        name="correo"
-        placeholder="correo@ejemplo.com"
+      <input id="correo" type="email" [(ngModel)]="nuevoAdmin.correo" name="correo" placeholder="correo@ejemplo.com"
         required />
     </div>
 
     <div class="campo">
       <label for="passwordNuevo">Password del nuevo admin</label>
-      <input
-        id="passwordNuevo"
-        type="password"
-        [(ngModel)]="nuevoAdmin.password"
-        name="passwordNuevo"
-        placeholder="Minimo 6 caracteres"
-        required />
+      <input id="passwordNuevo" type="password" [(ngModel)]="nuevoAdmin.password" name="passwordNuevo"
+        placeholder="Minimo 6 caracteres" required />
     </div>
 
     <div class="campo">
       <label for="confirmarPassword">Confirmar password</label>
-      <input
-        id="confirmarPassword"
-        type="password"
-        [(ngModel)]="nuevoAdmin.confirmarPassword"
-        name="confirmarPassword"
-        placeholder="Repite la password"
-        required />
+      <input id="confirmarPassword" type="password" [(ngModel)]="nuevoAdmin.confirmarPassword" name="confirmarPassword"
+        placeholder="Repite la password" required />
     </div>
 
     <!-- Mensaje de error del formulario -->

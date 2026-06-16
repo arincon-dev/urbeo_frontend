@@ -1,88 +1,208 @@
 .perfil-admin-container {
-  max-width: 600px;
-  margin: 0 auto;
+
+  max-width: 800px;
+
+  margin: 2rem auto;
+
   padding: 2rem;
 
-  background-color: var(--color-blanco);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio-borde-grande);
-  box-shadow: var(--sombra-suave);
+  background: rgba(255,255,255,.95);
+
+  border-radius: 32px;
+
+  box-shadow:
+    0 20px 60px rgba(109,76,255,.12);
+
+  border: 1px solid rgba(255,255,255,.8);
+
+  backdrop-filter: blur(10px);
 }
 
+/* HEADER */
+
 .perfil-admin-header {
+
   display: flex;
+
   align-items: center;
-  gap: 1rem;
+
+  gap: 1.5rem;
+
   margin-bottom: 2rem;
 }
 
-.perfil-admin-header h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-texto);
+.logo-header {
+
+  width: 180px;
+
+  height: auto;
+
+  object-fit: contain;
 }
+
+.perfil-admin-header h1 {
+
+  font-size: 2rem;
+
+  font-weight: 800;
+
+  color: var(--color-texto);
+
+  margin-bottom: .25rem;
+}
+
+.perfil-admin-header p {
+
+  color: var(--color-texto-suave);
+
+  font-size: .95rem;
+}
+
+/* DATOS */
 
 .datos-admin {
-  background-color: var(--color-blanco);
-  padding: 1.5rem;
-  border-radius: var(--radio-borde-grande);
-  box-shadow: var(--sombra-suave);
-  margin-bottom: 1.5rem;
+
+  background: white;
+
+  padding: 2rem;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 25px rgba(109,76,255,.08);
+
+  margin-bottom: 2rem;
 }
 
+/* ACCIONES */
+
 .acciones {
+
   display: flex;
+
   flex-direction: column;
-  gap: 0.75rem;
+
+  gap: 1rem;
 }
 
 .acciones button {
-  padding: 0.75rem;
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  font-weight: 600;
+
+  height: 56px;
+
+  border-radius: 14px;
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
   cursor: pointer;
-  transition: background-color 0.2s;
-  border: none;
+
+  transition: all .25s ease;
 }
+
+/* PRINCIPALES */
 
 .btn-modificar,
 .btn-crear-admin {
-  background-color: var(--color-primario);
-  color: var(--color-blanco);
+
+  border: none;
+
+  color: white;
+
+  background: var(--color-gradiente);
+
+  box-shadow:
+    0 8px 20px rgba(124,58,237,.25);
 }
 
 .btn-modificar:hover,
 .btn-crear-admin:hover {
-  background-color: var(--color-primario-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(124,58,237,.35);
 }
+
+/* SECUNDARIOS */
 
 .btn-ver-usuarios,
 .btn-home {
-  background-color: transparent;
+
+  background: white;
+
   color: var(--color-primario);
-  border: 2px solid var(--color-primario) !important;
+
+  border: 2px solid #dcd2ff !important;
 }
 
 .btn-ver-usuarios:hover,
 .btn-home:hover {
-  background-color: var(--color-primario-claro);
+
+  background: #f8f6ff;
+
+  transform: translateY(-2px);
 }
 
-.btn-cerrar-sesion,
+/* PELIGRO */
+
+.btn-cerrar-sesion {
+
+  background: white;
+
+  color: #f59e0b;
+
+  border: 2px solid #f59e0b !important;
+}
+
+.btn-cerrar-sesion:hover {
+
+  background: #fffbeb;
+
+  transform: translateY(-2px);
+}
+
 .btn-eliminar {
-  background-color: transparent;
+
+  background: white;
+
   color: var(--color-denegada);
+
   border: 2px solid var(--color-denegada) !important;
 }
 
-.btn-cerrar-sesion:hover,
 .btn-eliminar:hover {
-  background-color: #fef2f2;
+
+  background: #fef2f2;
+
+  transform: translateY(-2px);
 }
 
-.logo-header {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .perfil-admin-container {
+
+    margin: 1rem;
+
+    padding: 1.5rem;
+  }
+
+  .perfil-admin-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .logo-header {
+
+    width: 150px;
+  }
+
+  .perfil-admin-header h1 {
+
+    font-size: 1.8rem;
+  }
 }

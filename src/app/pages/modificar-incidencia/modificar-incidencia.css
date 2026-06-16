@@ -1,176 +1,331 @@
 .modificar-container {
-  max-width: 760px;
-  margin: 0 auto;
+
+  max-width: 950px;
+
+  margin: 2rem auto;
+
   padding: 2rem;
 
-  background-color: var(--color-blanco);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio-borde-grande);
-  box-shadow: var(--sombra-suave);
+  background: rgba(255,255,255,.95);
+
+  border-radius: 32px;
+
+  box-shadow:
+    0 20px 60px rgba(109,76,255,.12);
+
+  border: 1px solid rgba(255,255,255,.8);
+
+  backdrop-filter: blur(10px);
 }
 
+/* HEADER */
+
 .modificar-container header {
+
+  text-align: center;
+
   margin-bottom: 2rem;
 }
 
 .modificar-container header h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
+
+  font-size: 2.2rem;
+
+  font-weight: 800;
+
   color: var(--color-texto);
 }
+
+/* TARJETAS */
 
 .modificar-card,
 .historial {
-  background-color: var(--color-blanco);
-  padding: 1.5rem;
-  border-radius: var(--radio-borde-grande);
-  box-shadow: var(--sombra-suave);
+
+  background: white;
+
+  padding: 2rem;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 25px rgba(109,76,255,.08);
+
   margin-bottom: 1.5rem;
 }
 
-.historial h2 {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-}
+/* FORMULARIO */
 
-.registro {
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-borde);
-  padding: 0.8rem;
-  margin-bottom: 0.75rem;
-}
-
-.registro p {
-  margin-bottom: 0.3rem;
-}
-
-/* Campos del formulario */
 .campo-form {
-  margin-bottom: 1.2rem;
+
+  margin-bottom: 1.5rem;
 }
 
 .campo-form label {
+
   display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-texto);
-  margin-bottom: 0.5rem;
+
+  margin-bottom: .4rem;
+
+  font-size: .8rem;
+
+  font-weight: 700;
+
+  color: var(--color-texto-suave);
+
+  text-transform: uppercase;
+
+  letter-spacing: .08em;
 }
 
 .campo-form input,
 .campo-form textarea,
 .campo-form select {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  font-family: inherit;
-  color: var(--color-texto);
-  background-color: var(--color-blanco);
-}
 
-.campo-form input:focus,
-.campo-form textarea:focus,
-.campo-form select:focus {
-  outline: none;
-  border-color: var(--color-primario);
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+  width: 100%;
 }
 
 .campo-form textarea {
+
+  min-height: 120px;
+
   resize: vertical;
-  min-height: 100px;
 }
 
 .campo-form p {
-  font-size: 0.85rem;
+
+  margin-top: .5rem;
+
   color: var(--color-texto-suave);
-  margin-top: 0.3rem;
+
+  font-size: .9rem;
 }
 
-/* Acciones */
+/* CAMPOS SOLO LECTURA */
+
+.campo-form span {
+
+  display: block;
+
+  padding: 1rem;
+
+  border-radius: 14px;
+
+  background: #faf9ff;
+
+  border: 1px solid #ececff;
+
+  color: var(--color-texto);
+}
+
+/* MAPA */
+
+#map-ubicacion {
+
+  width: 100%;
+
+  height: 350px;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  border: 2px solid #ececff;
+
+  box-shadow:
+    0 10px 25px rgba(109,76,255,.08);
+}
+
+/* FILE INPUT */
+
+input[type="file"] {
+
+  padding: .8rem;
+
+  border: 2px dashed #dcd2ff;
+
+  border-radius: 14px;
+
+  background: #faf9ff;
+
+  cursor: pointer;
+}
+
+/* HISTORIAL */
+
+.historial h2 {
+
+  font-size: 1.2rem;
+
+  font-weight: 700;
+
+  color: var(--color-texto);
+
+  margin-bottom: 1rem;
+}
+
+.registro {
+
+  padding: 1rem;
+
+  border-radius: 16px;
+
+  background: #faf9ff;
+
+  border: 1px solid #ececff;
+
+  margin-bottom: 1rem;
+
+  transition: all .25s ease;
+}
+
+.registro:hover {
+
+  border-color: var(--color-primario);
+
+  transform: translateY(-1px);
+}
+
+.registro p {
+
+  margin-bottom: .4rem;
+
+  line-height: 1.5;
+}
+
+.registro p:last-child {
+
+  margin-bottom: 0;
+}
+
+/* BOTONES */
+
 .acciones {
+
   display: flex;
-  justify-content: space-between;
+
   gap: 1rem;
+
   margin-top: 1.5rem;
+
   flex-wrap: wrap;
 }
 
 .acciones button {
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: none;
+
   flex: 1;
-  min-width: 150px;
+
+  min-width: 180px;
+
+  height: 56px;
+
+  border-radius: 14px;
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .25s ease;
 }
 
+/* GUARDAR */
+
 .btn-guardar {
-  background-color: var(--color-primario);
-  color: var(--color-blanco);
+
+  border: none;
+
+  color: white;
+
+  background: var(--color-gradiente);
+
+  box-shadow:
+    0 8px 20px rgba(124,58,237,.25);
 }
 
 .btn-guardar:hover {
-  background-color: var(--color-primario-hover);
+
   transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(124,58,237,.35);
 }
 
+/* CANCELAR */
+
 .btn-cancelar {
-  background-color: transparent;
+
+  background: white;
+
   color: var(--color-primario);
-  border: 2px solid var(--color-primario);
+
+  border: 2px solid #dcd2ff;
 }
 
 .btn-cancelar:hover {
-  background-color: var(--color-primario-claro);
-}
 
-.btn-eliminar {
-  background-color: var(--color-denegada);
-  color: var(--color-blanco);
-  flex: 1;
-  min-width: 150px;
-}
+  background: #f8f6ff;
 
-.btn-eliminar:hover {
-  background-color: #dc2626;
   transform: translateY(-2px);
 }
 
-.error {
+/* ELIMINAR */
+
+.btn-eliminar {
+
+  background: white;
+
   color: var(--color-denegada);
-  font-size: 0.9rem;
-  font-weight: 500;
-  margin-top: 0.5rem;
+
+  border: 2px solid var(--color-denegada);
 }
 
-.campo-info {
-  margin-bottom: 0.9rem;
+.btn-eliminar:hover {
+
+  background: #fef2f2;
+
+  transform: translateY(-2px);
 }
 
-.campo-info label {
-  display: block;
-  font-size: 0.75rem;
+/* ERROR */
+
+.error {
+
+  text-align: center;
+
   font-weight: 600;
-  color: var(--color-texto-suave);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.2rem;
+
+  margin-top: .75rem;
 }
 
-.campo-info p {
-  color: var(--color-texto);
-  font-size: 0.95rem;
-}
+/* RESPONSIVE */
 
-#map-ubicacion {
-    height: 400px;
+@media (max-width: 768px) {
+
+  .modificar-container {
+
+    margin: 1rem;
+
+    padding: 1.5rem;
+  }
+
+  .modificar-container header h1 {
+
+    font-size: 1.8rem;
+  }
+
+  .acciones {
+
+    flex-direction: column;
+  }
+
+  .acciones button {
+
     width: 100%;
-    border-radius: 8px;
-    margin-top: 10px;
+  }
+
+  #map-ubicacion {
+
+    height: 250px;
+  }
 }
