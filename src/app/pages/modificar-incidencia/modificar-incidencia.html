@@ -52,7 +52,7 @@
             </div>
 
             <!-- Imagen (opcional) -->
-            <div class="campo-form">
+            <div class="campo-form" *ngIf="!esAdmin">
                 <label for="imagen">Imagen (opcional)</label>
                 <input id="imagen" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
                 <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
