@@ -19,35 +19,18 @@ export class RegistroIncidenciaService {
 
   constructor(private http: HttpClient) { }
 
-
   obtenerIncidencia(id: number): Observable<IncidenciaDTO> {
-    return this.http.get<IncidenciaDTO>(
-      `${this.api}/incidencias/${id}`);
+    return this.http.get<IncidenciaDTO>(`${this.api}/incidencias/${id}`);
   }
 
   crearIncidencia(idUsuario: number, payload: CreacionIncidenciaDTO): Observable<IncidenciaDTO> {
-    return this.http.post<IncidenciaDTO>(
-      `${this.api}/incidencias/${idUsuario}`,
-      payload);
+    return this.http.post<IncidenciaDTO>(`${this.api}/incidencias/${idUsuario}`, payload);
   }
 
-  actualizarIncidencia(id: number, payload: IncidenciaPostDTO): Observable<IncidenciaDTO> {
-    return this.http.put<IncidenciaDTO>(
-      `${this.api}/incidencias/${id}`,
-      payload);
-  }
-
-  listarIncidenciasPorUsuario(idUsuario: number): Observable<IncidenciaDTO[]> {
-    return this.http.get<IncidenciaDTO[]>(
-      `${this.api}/incidencias/usuario/${idUsuario}`);
-  }
-
-  listarIncidenciasPorUsuarioYEstado(idUsuario: number, enTramite: boolean = false): Observable<IncidenciaDTO[]> {
-    let params = new HttpParams().set('enTramite', String(enTramite));
-
-    // Inyección de cabeceras de autenticación requeridas por el backend
+  crearIncidenciaConFoto(idUsuario: number, formData: FormData): Observable<IncidenciaRegistroDTO> {
     let headers = new HttpHeaders();
     const datosSesion = localStorage.getItem('usuarioSesion');
+    
     if (datosSesion) {
       try {
         const usuario = JSON.parse(datosSesion);
@@ -57,45 +40,47 @@ export class RegistroIncidenciaService {
             .set('password', usuario.password);
         }
       } catch (e) {
-        console.error('Error al parsear el usuario de la sesión para las cabeceras', e);
+        console.error('Error inyectando cabeceras de sesión', e);
       }
     }
-
-    return this.http.get<IncidenciaDTO[]>(
-      `${this.api}/incidencias/usuario/${idUsuario}/activas`,
-      { params, headers }
+    
+    return this.http.post<IncidenciaRegistroDTO>(
+      `${this.api}/registro-incidencia/registro/${idUsuario}`,
+      formData,
+      { headers }
     );
   }
 
-  listarIncidenciasConFiltros(
-    idCategoria?: number,
-    idEstado?: number,
-    fechaInicio?: string,
-    fechaFin?: string,
-    enTramite: boolean = false,
-  ): Observable<IncidenciaDTO[]> {
+  actualizarIncidencia(id: number, payload: IncidenciaPostDTO): Observable<IncidenciaDTO> {
+    return this.http.put<IncidenciaDTO>(`${this.api}/incidencias/${id}`, payload);
+  }
+
+  listarIncidenciasPorUsuario(idUsuario: number): Observable<IncidenciaDTO[]> {
+    return this.http.get<IncidenciaDTO[]>(`${this.api}/incidencias/usuario/${idUsuario}`);
+  }
+
+  listarIncidenciasPorUsuarioYEstado(idUsuario: number, enTramite: boolean = false): Observable<IncidenciaDTO[]> {
     let params = new HttpParams().set('enTramite', String(enTramite));
-
-    if (idCategoria != null) {
-      params = params.set('idCategoria', String(idCategoria));
+    let headers = new HttpHeaders();
+    const datosSesion = localStorage.getItem('usuarioSesion');
+    if (datosSesion) {
+      try {
+        const usuario = JSON.parse(datosSesion);
+        if (usuario.correo && usuario.password) {
+          headers = headers.set('correo', usuario.correo).set('password', usuario.password);
+        }
+      } catch (e) { }
     }
+    return this.http.get<IncidenciaDTO[]>(`${this.api}/incidencias/usuario/${idUsuario}/activas`, { params, headers });
+  }
 
-    if (idEstado != null) {
-      params = params.set('idEstado', String(idEstado));
-    }
-
-    if (fechaInicio) {
-      params = params.set('fechaInicio', fechaInicio);
-    }
-
-    if (fechaFin) {
-      params = params.set('fechaFin', fechaFin);
-    }
-
-    return this.http.get<IncidenciaDTO[]>(
-      `${this.api}/incidencias`,
-      { params }
-    );
+  listarIncidenciasConFiltros(idCategoria?: number, idEstado?: number, fechaInicio?: string, fechaFin?: string, enTramite: boolean = false): Observable<IncidenciaDTO[]> {
+    let params = new HttpParams().set('enTramite', String(enTramite));
+    if (idCategoria != null) params = params.set('idCategoria', String(idCategoria));
+    if (idEstado != null) params = params.set('idEstado', String(idEstado));
+    if (fechaInicio) params = params.set('fechaInicio', fechaInicio);
+    if (fechaFin) params = params.set('fechaFin', fechaFin);
+    return this.http.get<IncidenciaDTO[]>(`${this.api}/incidencias`, { params });
   }
 
   listarCategorias(): Observable<CategoriaDTO[]> {
@@ -107,23 +92,18 @@ export class RegistroIncidenciaService {
   }
 
   obtenerRegistros(idIncidencia: number): Observable<IncidenciaRegistroDTO[]> {
-    return this.http.get<IncidenciaRegistroDTO[]>(
-      `${this.api}/registro-incidencia/lista-registros/${idIncidencia}`);
+    return this.http.get<IncidenciaRegistroDTO[]>(`${this.api}/registro-incidencia/lista-registros/${idIncidencia}`);
   }
 
   obtenerUltimoRegistro(idIncidencia: number): Observable<IncidenciaRegistroDTO | null> {
-    return this.http.get<IncidenciaRegistroDTO | null>(
-      `${this.api}/registro-incidencia/ultimo-registro/${idIncidencia}`);
+    return this.http.get<IncidenciaRegistroDTO | null>(`${this.api}/registro-incidencia/ultimo-registro/${idIncidencia}`);
   }
 
   crearRegistro(idUsuario: number, payload: IncidenciaRegistroDTO): Observable<IncidenciaRegistroDTO> {
-    return this.http.post<IncidenciaRegistroDTO>(
-      `${this.api}/registro-incidencia/registro/${idUsuario}`,
-      payload);
+    return this.http.post<IncidenciaRegistroDTO>(`${this.api}/registro-incidencia/registro/${idUsuario}`, payload);
   }
 
   eliminarIncidencia(id: number): Observable<void> {
     return this.http.delete<void>(`${this.api}/incidencias/${id}`);
   }
 }
-
