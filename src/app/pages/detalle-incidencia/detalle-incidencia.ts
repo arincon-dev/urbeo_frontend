@@ -21,6 +21,7 @@ export class DetalleIncidenciaComponent implements OnInit {
   historial: IncidenciaRegistroDTO[] = [];
 
   cargando = false;
+  esAdmin = false;
   error = '';
   idIncidencia!: number;
 
@@ -34,6 +35,13 @@ export class DetalleIncidenciaComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    const usuarioString = localStorage.getItem('usuarioSesion');
+
+    if (usuarioString) {
+      const usuario = JSON.parse(usuarioString);
+      this.esAdmin = usuario.esAdmin === true;
+    }
 
     this.idIncidencia = Number(
       this.route.snapshot.paramMap.get('id')
@@ -84,7 +92,9 @@ export class DetalleIncidenciaComponent implements OnInit {
   }
 
   irHome(): void {
-    this.router.navigate(['/home']);
+    this.router.navigate([
+      this.esAdmin ? '/home-admin' : '/home'
+    ]);
   }
 
   eliminarIncidencia(): void {

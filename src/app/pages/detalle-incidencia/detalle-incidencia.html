@@ -8,6 +8,11 @@
 
     <section class="detalle-card" *ngIf="!cargando && !error && incidencia">
 
+        <div class="campo-info" *ngIf="esAdmin">
+            <label>Id usuario</label>
+            <p>{{ incidencia.idUsuarioCreacion }}</p>
+        </div>
+
         <div class="campo-info">
             <label>Categoria</label>
             <p>{{ categoriaNombre }}</p>
@@ -38,14 +43,23 @@
             <p><strong>Fecha:</strong> {{ registro.fecha | date:'dd/MM/yyyy' }}</p>
             <p><strong>Estado:</strong> {{ obtenerNombreEstadoLista(registro.idEstado) }}</p>
             <p><strong>Descripcion:</strong> {{ registro.descripcion || 'Sin descripcion' }}</p>
-            <p *ngIf="registro.comentarioAdmin"><strong>Comentario admin:</strong> {{ registro.comentarioAdmin }}</p>
+            <p *ngIf="registro.comentarioAdmin">
+                <strong>
+                    {{ registro.idUsuario === incidencia?.idUsuarioCreacion
+                    ? 'Comentario usuario:'
+                    : 'Comentario admin:' }}
+                </strong>
+                {{ registro.comentarioAdmin }}
+            </p>
         </div>
     </section>
 
     <div class="acciones">
         <div class="acciones-izquierda">
-            <button *ngIf="estadoActualId === 1" class="btn-modificar" (click)="irModificarIncidencia()">Modificar incidencia</button>
-            <button class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+            <button *ngIf="estadoActualId !== 4 && estadoActualId !== 5" class="btn-modificar"
+                (click)="irModificarIncidencia()">Modificar
+                incidencia</button>
+            <button *ngIf="!esAdmin" class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
         </div>
         <div class="acciones-derecha">
             <button class="btn-home" (click)="irHome()">Volver al home</button>

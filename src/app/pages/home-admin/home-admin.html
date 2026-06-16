@@ -47,8 +47,9 @@
   <!-- Lista de incidencias -->
   <div class="lista-incidencias">
     <button class="tarjeta-incidencia" *ngFor="let incidencia of incidenciasFiltradas"
-      (click)="abrirDetalle(incidencia)">
-
+      (click)="irDetalleIncidencia(incidencia.id)">
+      <!--(click)="abrirDetalle(incidencia)">-->
+      <!--(click)="irDetalleIncidencia(incidencia.id)">-->
       <div class="tarjeta-fila">
         <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
         <span [ngClass]="obtenerClaseEstado(incidencia.estado)">
@@ -97,7 +98,8 @@
 
     <div class="campo-info">
       <label>Fecha de creacion</label>
-      <p>{{ incidenciaSeleccionada.fechaCreacion ? (incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy') : 'Sin fecha' }}</p>
+      <p>{{ incidenciaSeleccionada.fechaCreacion ? (incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy') : 'Sin
+        fecha' }}</p>
     </div>
 
     <!-- Selector de estado, solo el admin puede cambiar esto -->
@@ -121,8 +123,8 @@
       <button class="btn-guardar" (click)="guardarCambios()">Guardar cambios</button>
       <button (click)="cerrarDetalle()">Cerrar</button>
     </div>
-    
+
   </div>
-  
+
 
 </div>
