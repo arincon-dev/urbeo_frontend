@@ -197,5 +197,12 @@ export class LoginComponent {
     volverInicio(): void {
         this.router.navigate(['/']);
     }
+
+    /**
+     * Navega a la página de recuperación de contraseña
+     */
+    irRecuperarPassword(): void {
+        this.router.navigate(['/recuperar-password']);
+    }
 }
 

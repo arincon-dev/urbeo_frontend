@@ -17,6 +17,7 @@ import { VerUsuariosComponent } from './pages/ver-usuarios/ver-usuarios';
 import { DetalleIncidenciaComponent } from './pages/detalle-incidencia/detalle-incidencia';
 import { ModificarIncidenciaComponent } from './pages/modificar-incidencia/modificar-incidencia';
 import { MapaIncidenciasComponent } from './maps/mapa-incidencias/mapa-incidencias';
+import { RecuperarPasswordComponent } from './pages/recuperar-password/recuperar-password';
 
 // Este array define las rutas de la aplicación
 // Cada objeto es una ruta: { path: 'url', component: ComponenteQueSeMustra }
@@ -29,6 +30,9 @@ export const routes: Routes = [
 
   // Ruta login: http://localhost:4200/login
   { path: 'login', component: LoginComponent },
+
+  // Ruta recuperar password: http://localhost:4200/recuperar-password
+  { path: 'recuperar-password', component: RecuperarPasswordComponent },
 
   { path: 'home', component: HomeCiudadanoComponent },
 

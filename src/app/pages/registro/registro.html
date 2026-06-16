@@ -41,10 +41,14 @@
             <input id="password" type="password" [(ngModel)]="password" name="password" required />
         </div>
 
-        <!-- Campo para repetir la password -->
         <div class="campo">
-            <label for="repetirPassword">Repetir password</label>
-            <input id="repetirPassword" type="password" [(ngModel)]="repetirPassword" name="repetirPassword" required />
+            <label for="preguntaSeguridad">Pregunta de seguridad</label>
+            <input id="preguntaSeguridad" type="text" [(ngModel)]="preguntaSeguridad" name="preguntaSeguridad" required />
+        </div>
+
+        <div class="campo">
+            <label for="respuestaSeguridad">Respuesta de seguridad</label>
+            <input id="respuestaSeguridad" type="text" [(ngModel)]="respuestaSeguridad" name="respuestaSeguridad" required />
         </div>
 
         @if (error) {
