@@ -8,6 +8,11 @@
 
     <section class="detalle-card" *ngIf="!cargando && !error && incidencia">
 
+        <div class="campo-info" *ngIf="esAdmin">
+            <label>Id usuario</label>
+            <p>{{ incidencia.idUsuarioCreacion }}</p>
+        </div>
+
         <div class="campo-info">
             <label>Categoria</label>
             <p>{{ categoriaNombre }}</p>
