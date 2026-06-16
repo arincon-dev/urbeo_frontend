@@ -342,7 +342,7 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
           idEstado: this.estadoActual?.idEstado ?? 1,
           descripcion: this.descripcionEditada.trim(),
           imagen: this.imagenBytes,
-          comentarioAdmin: this.esAdmin ? this.comentarioAdmin.trim() : null,
+          comentarioAdmin: this.comentarioAdmin.trim() || null,
         };
 
         this.registroSvc.crearRegistro(this.idUsuarioActual!, nuevoRegistro).subscribe({

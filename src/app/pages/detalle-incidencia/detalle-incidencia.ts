@@ -38,7 +38,7 @@ export class DetalleIncidenciaComponent implements OnInit {
 
     const usuarioString = localStorage.getItem('usuarioSesion');
 
-    if (usuarioString){
+    if (usuarioString) {
       const usuario = JSON.parse(usuarioString);
       this.esAdmin = usuario.esAdmin === true;
     }
