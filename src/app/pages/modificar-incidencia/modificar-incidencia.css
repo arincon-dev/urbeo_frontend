@@ -2,6 +2,11 @@
   max-width: 760px;
   margin: 0 auto;
   padding: 2rem;
+
+  background-color: var(--color-blanco);
+  border: 3px solid var(--color-borde);
+  border-radius: var(--radio-borde-grande);
+  box-shadow: var(--sombra-suave);
 }
 
 .modificar-container header {

@@ -44,7 +44,7 @@
         <div class="campo">
             <label for="descripcion">Descripcion</label>
             <textarea id="descripcion" [(ngModel)]="descripcion" name="descripcion"
-                placeholder="Describe la incidencia con el mayor detalle posible" rows="4" required>
+                placeholder="Describe la incidencia con el mayor detalle posible" rows="4" maxlength="255" required>
       </textarea>
         </div>
 
@@ -63,10 +63,14 @@
         <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
 
         <!-- Boton de envio -->
-        <button type="submit">Crear incidencia</button>
+        <button type="submit" class="btn-crear">
+            Crear incidencia
+        </button>
 
     </form>
 
-    <button (click)="irHome()">Volver al home</button>
+    <button class="btn-home" (click)="irHome()">
+        Volver al home
+    </button>
 
 </div>

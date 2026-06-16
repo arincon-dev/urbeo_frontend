@@ -131,10 +131,16 @@ export class PerfilCiudadanoComponent implements OnInit {
       },
 
       error: (err) => {
+        // Cubrimos varios formatos posibles en los que el backend puede enviar el error
+        // Si el backend devuelve un string directo, lo usamos tal cual
+        // Si devuelve un objeto, miramos los campos message, detail o error
+        // Si nada tiene texto, mostramos un mensaje genérico para que el usuario siempre vea algo
         this.errorPassword =
+          (typeof err?.error === 'string' && err.error.trim().length > 0 ? err.error : null) ||
           err?.error?.message ||
           err?.error?.detail ||
-          'No se ha podido cambiar la contraseña';
+          err?.error?.error ||
+          'No se ha podido cambiar la contraseña. Comprueba que la contraseña actual es correcta.';
       }
 
     });

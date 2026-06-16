@@ -24,6 +24,8 @@
   border-radius: var(--radio-borde-grande);
   box-shadow: var(--sombra-suave);
   margin-bottom: 1.5rem;
+
+  border: 3px solid var(--color-borde);
 }
 
 .acciones {
@@ -81,4 +83,39 @@
   border-radius: var(--radio-borde);
   margin-bottom: 0.5rem;
   border: 1px solid #ddd;
+}
+
+.btn-crear {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+}
+
+.btn-crear:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-home {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  background-color: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+
+.btn-home:hover {
+  background-color: var(--color-primario-claro);
 }

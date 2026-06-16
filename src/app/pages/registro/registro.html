@@ -41,8 +41,14 @@
             <input id="password" type="password" [(ngModel)]="password" name="password" required />
         </div>
 
+        <!-- Campo para repetir la password -->
+        <div class="campo">
+            <label for="repetirPassword">Repetir password</label>
+            <input id="repetirPassword" type="password" [(ngModel)]="repetirPassword" name="repetirPassword" required />
+        </div>
+
         @if (error) {
-            <p class="mensaje-error">{{ error }}</p>
+        <p class="mensaje-error">{{ error }}</p>
         }
 
         <!-- Botón de envío del formulario -->
@@ -51,7 +57,7 @@
         </button>
 
     </form>
-    
+
     <!-- Botón para volver al inicio, fuera del formulario -->
     <button (click)="volverInicio()">Volver al inicio</button>
 
