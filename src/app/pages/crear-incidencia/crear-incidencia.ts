@@ -3,8 +3,8 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
-import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
-import { CategoriaDTO, EstadoDTO } from '../../models/incidencia.models';
+import { RegistroIncidenciaService } from '../../services/registro.incidencia.service'; 
+import { CategoriaDTO, EstadoDTO, CreacionIncidenciaDTO } from '../../models/incidencia.models';
 import { PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -19,21 +19,19 @@ let L: any;
 })
 export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
 
-  //Array de categorias para el desplegable
   categorias: CategoriaDTO[] = [];
   estados: EstadoDTO[] = [];
 
-  //Variables campos formulario
   categoriaSeleccionada: number | null = null;
   ubicacion: string = ''; 
   latitud: number | null = null;
   longitud: number | null = null;
   descripcion: string = '';
 
-  imagenSeleccionada: string | null = null; // Para almacenar la imagen seleccionada
-  imagenBytes: number[] | null = null;
+  imagenSeleccionada: string | null = null; 
+  fotoArchivo: File | null = null;          
 
-  errorFormulario: string = ''; // Mensaje error en el formulario
+  errorFormulario: string = ''; 
   cargando: boolean = false;
   private readonly platformId = inject(PLATFORM_ID);
   map: any;
@@ -45,7 +43,6 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.cargando = true;
-
     forkJoin({
       categorias: this.registroIncidenciaService.listarCategorias(),
       estados: this.registroIncidenciaService.listarEstados(),
@@ -53,34 +50,29 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
       next: ({ categorias, estados }) => {
         this.categorias = categorias;
         this.estados = estados;
-
         this.cargando = false;
-
-        // FORZAR REFRESH
         this.cdr.detectChanges();
       },
       error: () => {
         this.errorFormulario = 'No se pudieron cargar categorias y estados.';
         this.cargando = false;
-
         this.cdr.detectChanges();
       }
     });
   }
 
   async ngAfterViewInit() {
-      if (!isPlatformBrowser(this.platformId)) return;
-      const leaflet = await import('leaflet');
-      L = (leaflet as any).default || leaflet;
-      setTimeout(() => {
-        this.initMap();
-        this.map.invalidateSize();
-      }, 100);
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
+    const leaflet = await import('leaflet');
+    L = (leaflet as any).default || leaflet;
+    setTimeout(() => {
+      this.initMap();
+      this.map.invalidateSize();
+    }, 100);
+  }
 
   private initMap() {
     this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
-
     const iconDefault = L.icon({
       iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
       iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
@@ -92,15 +84,11 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
     });
     L.Marker.prototype.options.icon = iconDefault;
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(this.map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(this.map);
 
     this.map.on('click', (e: any) => {
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
-
-      // Guardamos las coordenadas seleccionadas
       this.latitud = lat;
       this.longitud = lng;
 
@@ -124,52 +112,34 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
         }
       });
     });
-
   }  
 
   seleccionarImagen(event: Event): void {
-
-    //Obtenemos el elemento input del evento
-    //Hacemos un cast a HTMLInputElemnent para que TypeScript sepa que tiene files
-    const input = event.target as HTMLInputElement
-
-    //Comprobarmos archivos
+    const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      //guardamos el nombre del archivo para modificarlo en html
-      this.imagenSeleccionada = input.files[0].name; // Guardamos el nombre de la imagen seleccionada
+      const archivo = input.files[0];
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        const resultado = reader.result;
-        if (typeof resultado === 'string') {
-          const base64 = resultado.split(',')[1] ?? '';
-          const bytes = atob(base64);
-          this.imagenBytes = Array.from(bytes, (char) => char.charCodeAt(0));
-        }
-      };
-      reader.readAsDataURL(input.files[0]);
+      // 1. Validar Tipo
+    if (!archivo.type.startsWith('image/')) {
+      this.errorFormulario = 'El archivo seleccionado debe ser una imagen (PNG, JPG, JPEG).';
+      return;
+      }
+
+    // 2. Validar Tamaño (5 MB = 5 * 1024 * 1024 bytes)
+    if (archivo.size > 5242880) {
+      this.errorFormulario = 'La imagen no puede superar los 5 MB.';
+      return;
+    }
+
+    this.fotoArchivo = archivo;
+    this.imagenSeleccionada = archivo.name;
+    this.errorFormulario = ''; // Limpiar errores previos
     }
   }
 
   crearIncidencia(): void {
-
-    if (!this.categoriaSeleccionada) {
-      this.errorFormulario = 'Selecciona una categoría.';
-      return;
-    }
-
-    if (!this.ubicacion.trim()) {
-      this.errorFormulario = 'Ubicacion obligatoria.';
-      return;
-    }
-
-    if (this.latitud === null || this.longitud === null) {
-    this.errorFormulario = 'Selecciona una ubicación en el mapa.';
-    return;
-    }
-
-    if (!this.descripcion.trim()) {
-      this.errorFormulario = 'Descripcion obligatoria.';
+    if (!this.categoriaSeleccionada || !this.ubicacion.trim() || this.latitud === null || this.longitud === null || !this.descripcion.trim()) {
+      this.errorFormulario = 'Por favor, rellena todos los campos obligatorios del mapa y formulario.';
       return;
     }
 
@@ -188,15 +158,30 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
     this.errorFormulario = '';
     this.cargando = true;
 
-    this.registroIncidenciaService.crearIncidencia(idUsuario, {
+    const formData = new FormData();
+
+    // Estructuramos el objeto igual que tu CreacionIncidenciaDTO de Spring Boot
+    const payloadCreacion: CreacionIncidenciaDTO = {
+      idUsuarioCreacion: idUsuario,
       idCategoria: this.categoriaSeleccionada,
       ubicacion: this.ubicacion.trim(),
       latitud: this.latitud,
       longitud: this.longitud,
       idEstado: estadoInicial.id,
       descripcion: this.descripcion.trim(),
-      imagen: this.imagenBytes,
-    }).subscribe({
+      imagen: null // Viajará de forma independiente a través del archivo físico adjunto
+    };
+
+    // Metemos el JSON serializado como Blob indicando su tipo application/json
+    formData.append('datos', new Blob([JSON.stringify(payloadCreacion)], { type: 'application/json' }));
+
+    // Adjuntamos el archivo de la imagen si el usuario seleccionó uno
+    if (this.fotoArchivo) {
+      formData.append('imagen', this.fotoArchivo, this.fotoArchivo.name);
+    }
+
+    // Invocamos el servicio pasándole el FormData completo
+    this.registroIncidenciaService.crearIncidenciaConFoto(idUsuario, formData).subscribe({
       next: () => {
         this.cargando = false;
         this.router.navigate(['/home']);
@@ -213,31 +198,18 @@ export class CrearIncidenciaComponent implements OnInit, AfterViewInit {
   }
 
   private obtenerUsuarioId(): number | null {
-    if (!isPlatformBrowser(this.platformId)) {
-      return null;
-    }
-
+    if (!isPlatformBrowser(this.platformId)) return null;
     const datos = localStorage.getItem('usuarioSesion');
-    if (!datos) {
-      return null;
-    }
-
+    if (!datos) return null;
     const usuario = JSON.parse(datos) as { id?: number };
     return typeof usuario.id === 'number' ? usuario.id : null;
   }
 
   private obtenerEstadoInicial(): EstadoDTO | null {
     const estadoPendiente = this.estados.find((estado) => estado.nombre.toLowerCase().includes('pendiente'));
-    if (estadoPendiente) {
-      return estadoPendiente;
-    }
-
+    if (estadoPendiente) return estadoPendiente;
     const estadoEnTramite = this.estados.find((estado) => estado.nombre.toLowerCase().includes('tramite'));
-    if (estadoEnTramite) {
-      return estadoEnTramite;
-    }
-
+    if (estadoEnTramite) return estadoEnTramite;
     return this.estados.length > 0 ? this.estados[0] : null;
   }
-
 }
