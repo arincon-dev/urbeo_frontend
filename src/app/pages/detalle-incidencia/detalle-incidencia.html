@@ -32,6 +32,18 @@
             <label>Descripcion actual</label>
             <p>{{ descripcionActual }}</p>
         </div>
+
+        <div class="campo-info campo-foto" *ngIf="estadoActual">
+            <label>Evidencia Fotográfica</label>
+            <div class="tarjeta-foto-contenedor">
+                <img 
+                    [src]="'http://localhost:8080/registro-incidencia/registro/' + idIncidencia + '/foto'" 
+                    alt="Evidencia visual de la incidencia" 
+                    class="foto-perfil-incidencia"
+                    (error)="manejarErrorImagen($event)" />
+            </div>
+        </div>
+
     </section>
 
     <section class="historial" *ngIf="!cargando && !error">
