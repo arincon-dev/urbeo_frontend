@@ -54,7 +54,12 @@
             <div class="campo" *ngIf="!esAdmin">
                 <label for="imagen">Imagen (opcional)</label>
                 <input id="imagen" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
-                <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
+                <p *ngIf="imagenSeleccionada && imagenSeleccionada === 'Imagen existente'">
+                    Ya hay una imagen cargada. Selecciona otra solo si quieres reemplazarla.
+                </p>
+                <p *ngIf="imagenSeleccionada && imagenSeleccionada !== 'Imagen existente'">
+                    Nueva imagen: {{ imagenSeleccionada }}
+                </p>
             </div>
 
             <!-- Comentario Admin -->
