@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import {
   CategoriaDTO,
   CreacionIncidenciaDTO,
@@ -138,6 +139,14 @@ export class RegistroIncidenciaService {
 
   eliminarIncidencia(id: number): Observable<void> {
     return this.http.delete<void>(`${this.api}/incidencias/${id}`);
+  }
+
+  obtenerFotoRegistro(idRegistro: number): Observable<Uint8Array> {
+    return this.http.get(`${this.api}/registro-incidencia/registro/${idRegistro}/foto`, {
+      responseType: 'arraybuffer'
+    }).pipe(
+      map((buffer: ArrayBuffer) => new Uint8Array(buffer))
+    );
   }
 
 }
