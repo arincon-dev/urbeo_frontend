@@ -123,10 +123,21 @@ export class RegistroIncidenciaService {
   }
 
   crearRegistro(idUsuario: number, payload: IncidenciaRegistroDTO): Observable<IncidenciaRegistroDTO> {
-    return this.http.post<IncidenciaRegistroDTO>(`${this.api}/registro-incidencia/registro/${idUsuario}`, payload);
+    const formData = new FormData();
+
+    formData.append(
+      'datos',
+      new Blob([JSON.stringify(payload)], { type: 'application/json' })
+    );
+
+    return this.http.post<IncidenciaRegistroDTO>(
+      `${this.api}/registro-incidencia/agregar-registro/${idUsuario}`,
+      formData
+    );
   }
 
   eliminarIncidencia(id: number): Observable<void> {
     return this.http.delete<void>(`${this.api}/incidencias/${id}`);
   }
+
 }
