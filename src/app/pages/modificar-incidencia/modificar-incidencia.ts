@@ -84,60 +84,6 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     }, 100);
   }
 
-  /*private initMap() {
-
-    this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
-
-    const iconDefault = L.icon({
-      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41]
-    });
-
-    this.iconDefault = iconDefault;
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(this.map);
-
-    this.map.on('click', (e: any) => {
-
-      const lat = e.latlng.lat;
-      const lng = e.latlng.lng;
-
-      this.latitud = lat;
-      this.longitud = lng;
-
-      if (this.marker) {
-        this.map.removeLayer(this.marker);
-      }
-      this.marker = L.marker(e.latlng, { icon: this.iconDefault }).addTo(this.map);
-
-      this.ubicacionEditada = 'Obteniendo dirección...';
-      this.cdr.detectChanges();
-
-      this.http.get<any>(
-        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
-      ).subscribe({
-        next: (data) => {
-          this.ubicacionEditada =
-            data?.display_name ?? `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-
-          this.cdr.detectChanges();
-        },
-        error: () => {
-          this.ubicacionEditada = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-          this.cdr.detectChanges();
-        }
-      });
-
-      });
-  }*/
-
   private initMap() {
     this.map = L.map('map-ubicacion').setView([37.1773, -3.5986], 13);
 
@@ -253,6 +199,24 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
           this.longitud = incidencia.longitud ?? null;
           this.descripcionEditada = this.estadoActual?.descripcion ?? '';
           this.nuevoEstado = this.estadoActual?.idEstado ?? null;
+
+          // Cargar imagen existente del último registro
+          if (this.estadoActual?.imagen) {
+            this.imagenBytes = this.estadoActual.imagen;
+            this.imagenSeleccionada = 'Imagen existente';
+          } else if (this.estadoActual?.id) {
+            // Si no viene en el listado, intentar cargarla por endpoint
+            this.registroSvc.obtenerFotoRegistro(this.estadoActual.id).subscribe({
+              next: (bytes) => {
+                if (bytes && bytes.length > 0) {
+                  this.imagenBytes = Array.from(bytes);
+                  this.imagenSeleccionada = 'Imagen existente';
+                  this.cdr.detectChanges();
+                }
+              },
+              error: () => { /* Sin imagen, no pasa nada */ }
+            });
+          }
 
           this.mostrarUbicacionGuardada();
 
