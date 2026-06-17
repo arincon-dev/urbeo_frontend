@@ -9,7 +9,7 @@
     <section class="modificar-card" *ngIf="!cargando && !error && incidencia">
         <form (ngSubmit)="guardarCambios()">
             <!-- Categoría -->
-            <div class="campo-form">
+            <div class="campo">
                 <label for="categoria">Categoría de incidencia</label>
                 <select *ngIf="!esAdmin" id="categoria" [(ngModel)]="categoriaSeleccionada" name="categoria" required>
                     <option [ngValue]="null" disabled>Selecciona una categoría</option>
@@ -23,58 +23,55 @@
             </div>
 
             <!-- Ubicación -->
-            <div class="campo-form" *ngIf="!esAdmin">
+            <div class="campo" *ngIf="!esAdmin">
                 <label for="ubicacion">Ubicación</label>
                 <input id="ubicacion" type="text" [(ngModel)]="ubicacionEditada" name="ubicacion"
                     placeholder="Ej: Calle Mayor 5, Granada" required />
             </div>
-            <div class="campo-form" *ngIf="esAdmin">
+            <div class="campo" *ngIf="esAdmin">
                 <label>Ubicación</label>
                 <span>{{ ubicacionEditada }}</span>
             </div>
 
             <!-- Mapa -->
-            <div class="campo-form">
+            <div class="campo">
                 <label *ngIf="!esAdmin">Pulsa en el mapa</label>
                 <div id="map-ubicacion"></div>
             </div>
 
             <!-- Descripción -->
-            <div class="campo-form" *ngIf="!esAdmin">
+            <div class="campo" *ngIf="!esAdmin">
                 <label for="descripcion">Descripción</label>
                 <textarea id="descripcion" [(ngModel)]="descripcionEditada" name="descripcion"
-                    placeholder="Describe los cambios o el estado actual" rows="4" required>
-                </textarea>
+                    placeholder="Describe los cambios o el estado actual" rows="4" required></textarea>
             </div>
-            <div class="campo-form" *ngIf="esAdmin">
+            <div class="campo" *ngIf="esAdmin">
                 <label>Descripción</label>
                 <span>{{ descripcionEditada }}</span>
             </div>
 
             <!-- Imagen (opcional) -->
-            <div class="campo-form" *ngIf="!esAdmin">
+            <div class="campo" *ngIf="!esAdmin">
                 <label for="imagen">Imagen (opcional)</label>
                 <input id="imagen" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
                 <p *ngIf="imagenSeleccionada">Imagen seleccionada: {{ imagenSeleccionada }}</p>
             </div>
 
             <!-- Comentario Admin -->
-            <div class="campo-form" *ngIf="esAdmin">
+            <div class="campo" *ngIf="esAdmin">
                 <label for="comentarioAdmin">Comentario del administrador</label>
                 <textarea id="comentarioAdmin" [(ngModel)]="comentarioAdmin" name="comentarioAdmin"
-                    placeholder="Agrega un comentario sobre la incidencia" rows="3" required>
-                </textarea>
+                    placeholder="Agrega un comentario sobre la incidencia" rows="3" required></textarea>
             </div>
 
             <!-- Comentario Admin -->
-            <div class="campo-form" *ngIf="!esAdmin">
+            <div class="campo" *ngIf="!esAdmin">
                 <label for="comentarioAdmin">Comentario del usuario</label>
                 <textarea id="comentarioAdmin" [(ngModel)]="comentarioAdmin" name="comentarioAdmin"
-                    placeholder="Agrega un comentario sobre la incidencia" rows="3" required>
-                </textarea>
+                    placeholder="Agrega un comentario sobre la incidencia" rows="3" required></textarea>
             </div>
 
-            <div class="campo-form" *ngIf="esAdmin">
+            <div class="campo" *ngIf="esAdmin">
                 <label for="nuevoEstado">Cambiar estado</label>
                 <select id="nuevoEstado" [(ngModel)]="nuevoEstado" name="nuevoEstado">
                     <option *ngFor="let estado of estados" [value]="estado.id">{{ estado.nombre }}</option>
