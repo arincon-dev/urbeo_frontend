@@ -129,4 +129,11 @@ export class DetalleIncidenciaComponent implements OnInit {
   irModificarIncidencia(): void {
     this.router.navigate(['/modificar-incidencia', this.incidencia!.id]);
   }
+
+  manejarErrorImagen(event: Event): void {
+    const target = event.target as HTMLImageElement;
+    // Si la imagen da error (404/500), se inyecta un marcador de posición limpio
+    target.src = 'assets/imagenes/placeholder-incidencia.png';
+  }
+
 }
