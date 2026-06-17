@@ -37,7 +37,7 @@
             <label>Evidencia Fotográfica</label>
             <div class="tarjeta-foto-contenedor">
                 <img 
-                    [src]="'http://localhost:8080/registro-incidencia/registro/' + idIncidencia + '/foto'" 
+                    [src]="'http://localhost:8080/registro-incidencia/registro/' + estadoActual.id + '/foto'" 
                     alt="Evidencia visual de la incidencia" 
                     class="foto-perfil-incidencia"
                     (error)="manejarErrorImagen($event)" />
