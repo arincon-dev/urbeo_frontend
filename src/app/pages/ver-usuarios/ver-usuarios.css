@@ -1,10 +1,10 @@
 .ver-usuarios-container {
 
-    max-width: 1100px;
+    width: min(95%, 1100px);
 
-    margin: 2rem auto;
+    margin: clamp(1rem, 2vw, 2rem) auto;
 
-    padding: 2rem;
+    padding: clamp(1.5rem, 2vw, 2rem);
 
     position: relative;
 
@@ -30,21 +30,23 @@
 
     gap: 1.5rem;
 
-    margin-bottom: 2rem;
+    margin-bottom: clamp(1.5rem, 2vw, 2rem);
 }
 
 .logo-header {
 
-    width: 180px;
+    width: clamp(140px, 15vw, 180px);
 
     height: auto;
 
     object-fit: contain;
+
+    flex-shrink: 0;
 }
 
 .ver-usuarios-header h1 {
 
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
 
     font-weight: 800;
 
@@ -57,7 +59,7 @@
 
     color: var(--color-texto-suave);
 
-    font-size: .95rem;
+    font-size: clamp(.9rem, 1vw, .95rem);
 }
 
 /* MODAL CREDENCIALES */
@@ -66,9 +68,13 @@
 
     position: fixed;
 
-    inset: 0;
+    top: 0;
+    left: 0;
 
-    background: rgba(15,23,42,.45);
+    width: 100vw;
+    height: 100vh;
+
+    background: rgba(15,23,42,.65);
 
     display: flex;
 
@@ -76,7 +82,9 @@
 
     justify-content: center;
 
-    z-index: 1000;
+    z-index: 99999;
+
+    backdrop-filter: blur(8px);
 }
 
 .credenciales-modal {
@@ -85,17 +93,21 @@
 
     background: white;
 
-    padding: 2rem;
+    padding: clamp(1.5rem, 2vw, 2rem);
 
     border-radius: 24px;
 
     box-shadow:
         0 20px 60px rgba(0,0,0,.15);
+
+    animation: aparecer .25s ease;
 }
 
 .credenciales-modal h2 {
 
     margin-bottom: .5rem;
+
+    font-size: clamp(1.5rem, 2vw, 2rem);
 }
 
 .credenciales-modal p {
@@ -103,6 +115,8 @@
     margin-bottom: 1rem;
 
     color: var(--color-texto-suave);
+
+    line-height: 1.5;
 }
 
 .credenciales-modal input {
@@ -131,6 +145,19 @@
     cursor: pointer;
 }
 
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* FILTROS */
 
 .filtros {
@@ -149,6 +176,8 @@
     display: flex;
 
     gap: .75rem;
+
+    flex-wrap: wrap;
 }
 
 .filtro-tipo button {
@@ -191,11 +220,15 @@
     display: flex;
 
     gap: 1rem;
+
+    align-items: end;
 }
 
 .filtro-texto input {
 
     flex: 1;
+
+    min-width: 0;
 }
 
 /* LISTA */
@@ -220,6 +253,8 @@
     justify-content: space-between;
 
     align-items: center;
+
+    gap: 1rem;
 
     padding: 1.25rem;
 
@@ -249,6 +284,8 @@
     flex-direction: column;
 
     gap: .3rem;
+
+    min-width: 0;
 }
 
 .usuario-nombre {
@@ -266,6 +303,8 @@
     color: var(--color-texto-suave);
 
     font-size: .9rem;
+
+    word-break: break-word;
 }
 
 /* ACCIONES */
@@ -277,6 +316,10 @@
     align-items: center;
 
     gap: .75rem;
+
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
 }
 
 /* BADGE */
@@ -366,6 +409,8 @@
     gap: 1rem;
 
     margin-bottom: 2rem;
+
+    flex-wrap: wrap;
 }
 
 .paginacion button {
@@ -421,29 +466,10 @@
 
     .ver-usuarios-container {
 
-        margin: 1rem;
-
-        padding: 1.5rem;
+        width: calc(100% - 2rem);
     }
 
     .ver-usuarios-header {
-
-        flex-direction: column;
-
-        align-items: flex-start;
-    }
-
-    .logo-header {
-
-        width: 150px;
-    }
-
-    .filtro-texto {
-
-        flex-direction: column;
-    }
-
-    .tarjeta-usuario {
 
         flex-direction: column;
 
@@ -452,10 +478,61 @@
         gap: 1rem;
     }
 
+    .filtro-texto {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .tarjeta-usuario {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
     .usuario-acciones {
 
         width: 100%;
 
-        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .btn-toggle,
+    .btn-borrar {
+
+        flex: 1;
+
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .usuario-acciones {
+
+        flex-direction: column;
+    }
+
+    .btn-toggle,
+    .btn-borrar {
+
+        width: 100%;
+    }
+
+    .filtro-tipo button {
+
+        width: 100%;
+    }
+
+    .paginacion {
+
+        flex-direction: column;
+    }
+
+    .paginacion button {
+
+        width: 100%;
     }
 }
