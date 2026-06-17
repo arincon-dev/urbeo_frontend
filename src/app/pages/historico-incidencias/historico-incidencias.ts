@@ -118,4 +118,5 @@ export class HistoricoIncidenciasComponent implements OnInit {
     if (texto.includes('rechazada')) return 'estado-rechazada';
     return '';
   }
+
 }
