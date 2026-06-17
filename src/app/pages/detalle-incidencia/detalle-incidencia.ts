@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
-import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO } from '../../models/incidencia.models';
+import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO, UsuarioDTO } from '../../models/incidencia.models';
 
 @Component({
   selector: 'app-detalle-incidencia',
@@ -24,6 +24,7 @@ export class DetalleIncidenciaComponent implements OnInit {
   esAdmin = false;
   error = '';
   idIncidencia!: number;
+  nombreUsuarioCreacion: string = '';
 
   categoriaNombre: string = '';
   estadoNombreActual: string = '';
@@ -81,6 +82,12 @@ export class DetalleIncidenciaComponent implements OnInit {
         this.estadoActualId = this.estadoActual?.idEstado ?? null;
         this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
 
+        if(incidencia.idUsuarioCreacion) {
+          this.registroSvc.obtenerUsuarioPorId(incidencia.idUsuarioCreacion)
+            .subscribe(usuario => {
+              this.nombreUsuarioCreacion = this.formarNombreUsuario(usuario);
+            });
+        }
         this.cargando = false;
         this.cdr.detectChanges();
       },
@@ -134,6 +141,10 @@ export class DetalleIncidenciaComponent implements OnInit {
     const target = event.target as HTMLImageElement;
     // Si la imagen da error (404/500), se inyecta un marcador de posición limpio
     target.src = '/assets/city/imagenes/placeholder-incidencia.png';
+  }
+
+  private formarNombreUsuario(usuario: UsuarioDTO): string {
+    return `${usuario.nombre} ${usuario.primerApellido} ${usuario.segundoApellido ?? ''}`.trim();
   }
 
 }

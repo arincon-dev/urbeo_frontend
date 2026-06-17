@@ -8,6 +8,7 @@ import {
   IncidenciaDTO,
   IncidenciaPostDTO,
   IncidenciaRegistroDTO,
+  UsuarioDTO,
 } from '../models/incidencia.models';
 
 @Injectable({
@@ -19,18 +20,10 @@ export class RegistroIncidenciaService {
 
   constructor(private http: HttpClient) { }
 
-  obtenerIncidencia(id: number): Observable<IncidenciaDTO> {
-    return this.http.get<IncidenciaDTO>(`${this.api}/incidencias/${id}`);
-  }
-
-  crearIncidencia(idUsuario: number, payload: CreacionIncidenciaDTO): Observable<IncidenciaDTO> {
-    return this.http.post<IncidenciaDTO>(`${this.api}/incidencias/${idUsuario}`, payload);
-  }
-
-  crearIncidenciaConFoto(idUsuario: number, formData: FormData): Observable<IncidenciaRegistroDTO> {
+  obtenerUsuarioPorId(id: number): Observable<UsuarioDTO> {
     let headers = new HttpHeaders();
     const datosSesion = localStorage.getItem('usuarioSesion');
-    
+
     if (datosSesion) {
       try {
         const usuario = JSON.parse(datosSesion);
@@ -43,7 +36,37 @@ export class RegistroIncidenciaService {
         console.error('Error inyectando cabeceras de sesión', e);
       }
     }
-    
+    return this.http.get<UsuarioDTO>(
+      `${this.api}/inicio/usuarios/${id}`,
+      { headers }
+    );
+  }
+
+  obtenerIncidencia(id: number): Observable<IncidenciaDTO> {
+    return this.http.get<IncidenciaDTO>(`${this.api}/incidencias/${id}`);
+  }
+
+  crearIncidencia(idUsuario: number, payload: CreacionIncidenciaDTO): Observable<IncidenciaDTO> {
+    return this.http.post<IncidenciaDTO>(`${this.api}/incidencias/${idUsuario}`, payload);
+  }
+
+  crearIncidenciaConFoto(idUsuario: number, formData: FormData): Observable<IncidenciaRegistroDTO> {
+    let headers = new HttpHeaders();
+    const datosSesion = localStorage.getItem('usuarioSesion');
+
+    if (datosSesion) {
+      try {
+        const usuario = JSON.parse(datosSesion);
+        if (usuario.correo && usuario.password) {
+          headers = headers
+            .set('correo', usuario.correo)
+            .set('password', usuario.password);
+        }
+      } catch (e) {
+        console.error('Error inyectando cabeceras de sesión', e);
+      }
+    }
+
     return this.http.post<IncidenciaRegistroDTO>(
       `${this.api}/registro-incidencia/registro/${idUsuario}`,
       formData,

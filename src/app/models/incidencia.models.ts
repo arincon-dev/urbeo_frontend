@@ -63,4 +63,18 @@ export interface Incidencia {
   estado?: string;
 }
 
+export interface UsuarioDTO {
+  id: number;
+  dni: number;
+  nombre: string;
+  primerApellido: string;
+  segundoApellido: string;
+  correo: string;
+  estadoCuenta: boolean;
+  esAdmin: boolean;
+  password: string;
+  preguntaSeguridad: string;
+  respuestaSeguridad: string;
+}
+
 
