@@ -31,7 +31,7 @@
           {{ incidencia.ubicacion ? incidencia.ubicacion : ('Incidencia registrada en: ' + incidencia.latitud + ', ' + incidencia.longitud) }}
         </span>
         <span class="incidencia-fecha" *ngIf="incidencia.fechaCreacion">
-          {{ incidencia.fechaCreacion | date:'dd/MM/yyyy' }}
+          {{ incidencia.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
         </span>
       </div>
 

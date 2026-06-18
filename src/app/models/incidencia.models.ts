@@ -9,7 +9,7 @@ export interface IncidenciaDTO {
   categoria?: string;
   descripcion?: string;
   estado?: string;
-  fechaCreacion?: string; // El formato LocalDate de Java viaja como un String (YYYY-MM-DD)
+  fechaCreacion?: string; // El formato LocalDate de Java viaja como un String 
 }
 
 export interface IncidenciaPostDTO {

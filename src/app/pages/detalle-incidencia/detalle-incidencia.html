@@ -52,7 +52,7 @@
         <p *ngIf="historial.length === 0">No hay registros para esta incidencia.</p>
 
         <div class="registro" *ngFor="let registro of historial">
-            <p><strong>Fecha:</strong> {{ registro.fecha | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Fecha:</strong> {{ registro.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
             <p><strong>Estado:</strong> {{ obtenerNombreEstadoLista(registro.idEstado) }}</p>
             <p><strong>Descripcion:</strong> {{ registro.descripcion || 'Sin descripcion' }}</p>
             <p *ngIf="registro.comentarioAdmin">

@@ -79,7 +79,7 @@
       <div class="tarjeta-fila">
         <span class="incidencia-ubicacion">{{ incidencia.ubicacion }}</span>
         <span class="incidencia-fecha">
-          {{ incidencia.fechaCreacion ? (incidencia.fechaCreacion | date:'dd/MM/yyyy') : 'Sin fecha' }}
+          {{ incidencia.fechaCreacion ? (incidencia.fechaCreacion | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}
         </span>
       </div>
 
@@ -117,7 +117,7 @@
 
     <div class="campo-info">
       <label>Fecha de creacion</label>
-      <p>{{ incidenciaSeleccionada.fechaCreacion ? (incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy') : 'Sin
+      <p>{{ incidenciaSeleccionada.fechaCreacion ? (incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy HH:mm') : 'Sin
         fecha' }}</p>
     </div>
 
