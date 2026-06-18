@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { forkJoin } from 'rxjs';
+import { forkJoin, map, switchMap } from 'rxjs';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
 import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO, UsuarioDTO } from '../../models/incidencia.models';
 
@@ -62,36 +62,54 @@ export class DetalleIncidenciaComponent implements OnInit {
   private cargarDatos(idIncidencia: number): void {
     this.cargando = true;
 
-    forkJoin({
-      incidencia: this.registroSvc.obtenerIncidencia(idIncidencia),
-      registros: this.registroSvc.obtenerRegistros(idIncidencia),
-      categorias: this.registroSvc.listarCategorias(),
-      estados: this.registroSvc.listarEstados(),
-    }).subscribe({
-      next: ({ incidencia, registros, categorias, estados }) => {
+    this.registroSvc.obtenerIncidencia(idIncidencia).pipe(
+      switchMap((incidencia) => {
         this.incidencia = incidencia;
+
+        const peticiones: any = {
+          registros: this.registroSvc.obtenerRegistros(idIncidencia),
+          categorias: this.registroSvc.listarCategorias(),
+          estados: this.registroSvc.listarEstados()
+        };
+
+        if (incidencia.idUsuarioCreacion) {
+          peticiones.usuario = this.registroSvc.obtenerUsuarioPorId(incidencia.idUsuarioCreacion);
+        }
+
+        return forkJoin(peticiones).pipe(
+          map((respuestas: any) => ({
+            incidencia,
+            ...respuestas
+          }))
+        );
+      })
+    ).subscribe({
+      next: ({ incidencia, registros, categorias, estados, usuario }) => {
         this.historial = registros;
         this.estadoActual = registros.length ? registros[0] : null;
+
         this.estadosMap.clear();
-        estados.forEach((estado) => this.estadosMap.set(estado.id, estado.nombre));
+        estados.forEach((estado: any) => this.estadosMap.set(estado.id, estado.nombre));
 
         this.categoriaNombre = this.obtenerNombreCategoria(categorias, incidencia.idCategoria);
         this.estadoNombreActual = this.estadoActual
           ? this.obtenerNombreEstado(this.estadoActual.idEstado)
           : 'Sin estado';
+
         this.estadoActualId = this.estadoActual?.idEstado ?? null;
         this.descripcionActual = this.estadoActual?.descripcion ?? 'Sin descripcion';
 
-        if(incidencia.idUsuarioCreacion) {
-          this.registroSvc.obtenerUsuarioPorId(incidencia.idUsuarioCreacion)
-            .subscribe(usuario => {
-              this.nombreUsuarioCreacion = this.formarNombreUsuario(usuario);
-            });
+        if (usuario) {
+          this.nombreUsuarioCreacion = this.formarNombreUsuario(usuario);
+        } else {
+          this.nombreUsuarioCreacion = 'Usuario no encontrado';
         }
+
         this.cargando = false;
         this.cdr.detectChanges();
       },
-      error: () => {
+      error: (err) => {
+        console.error(err);
         this.error = 'Error cargando detalle de la incidencia';
         this.cargando = false;
       }

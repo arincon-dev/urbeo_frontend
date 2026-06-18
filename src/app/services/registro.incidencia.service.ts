@@ -22,25 +22,7 @@ export class RegistroIncidenciaService {
   constructor(private http: HttpClient) { }
 
   obtenerUsuarioPorId(id: number): Observable<UsuarioDTO> {
-    let headers = new HttpHeaders();
-    const datosSesion = localStorage.getItem('usuarioSesion');
-
-    if (datosSesion) {
-      try {
-        const usuario = JSON.parse(datosSesion);
-        if (usuario.correo && usuario.password) {
-          headers = headers
-            .set('correo', usuario.correo)
-            .set('password', usuario.password);
-        }
-      } catch (e) {
-        console.error('Error inyectando cabeceras de sesión', e);
-      }
-    }
-    return this.http.get<UsuarioDTO>(
-      `${this.api}/inicio/usuarios/${id}`,
-      { headers }
-    );
+    return this.http.get<UsuarioDTO>(`${this.api}/inicio/usuarios/${id}`);
   }
 
   obtenerIncidencia(id: number): Observable<IncidenciaDTO> {
