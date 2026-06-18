@@ -96,12 +96,12 @@ export class PerfilCiudadanoComponent implements OnInit {
     }
 
     if (this.passwordNueva !== this.passwordConfirmar) {
-      this.errorPassword = 'Las passwords no coinciden';
+      this.errorPassword = 'Las contraseñas no coinciden';
       return;
     }
 
     if (this.passwordNueva.length < 6) {
-      this.errorPassword = 'La password debe tener al menos 6 caracteres';
+      this.errorPassword = 'La contraseña debe tener al menos 6 caracteres';
       return;
     }
 

@@ -97,22 +97,22 @@ export class PerfilAdminComponent implements OnInit {
     }
 
     if (!this.passwordActual.trim()) {
-      this.errorPassword = 'Introduce tu password actual.';
+      this.errorPassword = 'Introduce tu contraseña actual.';
       return;
     }
 
     if (!this.passwordNueva.trim() || !this.passwordConfirmar.trim()) {
-      this.errorPassword = 'Completa todos los campos de password.';
+      this.errorPassword = 'Completa todos los campos de contraseña.';
       return;
     }
 
     if (this.passwordNueva !== this.passwordConfirmar) {
-      this.errorPassword = 'Las passwords no coinciden';
+      this.errorPassword = 'Las contraseñas no coinciden';
       return;
     }
 
     if (this.passwordNueva.length < 6) {
-      this.errorPassword = 'La password debe tener al menos 6 caracteres';
+      this.errorPassword = 'La contraseña debe tener al menos 6 caracteres';
       return;
     }
 

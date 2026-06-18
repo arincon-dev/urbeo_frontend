@@ -54,7 +54,7 @@ export class CrearAdminComponent {
     const passwordAdminActual = this.adminActualPassword.trim();
 
     if (!passwordAdminActual) {
-      this.error = 'Introduce tu password de administrador.';
+      this.error = 'Introduce tu contraseña de administrador.';
       return;
     }
 
@@ -84,7 +84,7 @@ export class CrearAdminComponent {
     }
 
     if (!this.nuevoAdmin.password.trim() || !this.nuevoAdmin.confirmarPassword.trim()) {
-      this.error = 'La password del nuevo admin es obligatoria';
+      this.error = 'La contraseña del nuevo admin es obligatoria';
       return;
     }
 
@@ -94,12 +94,12 @@ export class CrearAdminComponent {
     }
 
     if (this.nuevoAdmin.password !== this.nuevoAdmin.confirmarPassword) {
-      this.error = 'Las passwords no coinciden';
+      this.error = 'Las contraseñas no coinciden';
       return;
     }
 
     if (this.nuevoAdmin.password.trim().length < 6) {
-      this.error = 'La password del nuevo admin debe tener al menos 6 caracteres.';
+      this.error = 'La contraseña del nuevo admin debe tener al menos 6 caracteres.';
       return;
     }
 

@@ -31,7 +31,7 @@
   <section class="acciones">
 
     <button class="btn-modificar" (click)="abrirModalPassword()">
-      Modificar password
+      Modificar contraseña
     </button>
 
     <button class="btn-crear-admin" (click)="irCrearAdmin()">
@@ -74,7 +74,7 @@
       </div>
 
       <div class="campo">
-        <label for="passwordEliminar">Contrasena</label>
+        <label for="passwordEliminar">Contraseña</label>
         <input id="passwordEliminar" type="password" [(ngModel)]="passwordEliminar" name="passwordEliminar" required />
       </div>
 
@@ -91,27 +91,27 @@
 
 </div>
 
-<!-- MODAL CAMBIAR PASSWORD -->
+<!-- MODAL CAMBIAR CONTRASENA -->
 <div class="modal-overlay" *ngIf="mostrarModalPassword">
 
   <div class="modal-contenido">
 
-    <h2>Cambiar password</h2>
+    <h2>Cambiar contraseña</h2>
 
     <form (ngSubmit)="guardarNuevaPassword()">
 
       <div class="campo">
-        <label for="passwordActual">Password actual</label>
+        <label for="passwordActual">Contraseña actual</label>
         <input id="passwordActual" type="password" [(ngModel)]="passwordActual" name="passwordActual" required />
       </div>
 
       <div class="campo">
-        <label for="passwordNueva">Nueva password</label>
+        <label for="passwordNueva">Nueva contraseña</label>
         <input id="passwordNueva" type="password" [(ngModel)]="passwordNueva" name="passwordNueva" required />
       </div>
 
       <div class="campo">
-        <label for="passwordConfirmar">Confirmar nueva password</label>
+        <label for="passwordConfirmar">Confirmar nueva contraseña</label>
         <input id="passwordConfirmar" type="password" [(ngModel)]="passwordConfirmar" name="passwordConfirmar"
           required />
       </div>

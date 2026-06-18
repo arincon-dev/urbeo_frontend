@@ -15,9 +15,9 @@
   <form (ngSubmit)="crearAdmin()">
 
     <div class="campo">
-      <label for="adminActualPassword">Tu password de administrador</label>
+      <label for="adminActualPassword">Tu contraseña de administrador</label>
       <input id="adminActualPassword" type="password" [(ngModel)]="adminActualPassword" name="adminActualPassword"
-        placeholder="Introduce tu password actual" required />
+        placeholder="Introduce tu contraseña actual" required />
     </div>
 
     <div class="campo">
@@ -49,15 +49,15 @@
     </div>
 
     <div class="campo">
-      <label for="passwordNuevo">Password del nuevo admin</label>
+      <label for="passwordNuevo">Contraseña del nuevo admin</label>
       <input id="passwordNuevo" type="password" [(ngModel)]="nuevoAdmin.password" name="passwordNuevo"
         placeholder="Minimo 6 caracteres" required />
     </div>
 
     <div class="campo">
-      <label for="confirmarPassword">Confirmar password</label>
+      <label for="confirmarPassword">Confirmar contraseña</label>
       <input id="confirmarPassword" type="password" [(ngModel)]="nuevoAdmin.confirmarPassword" name="confirmarPassword"
-        placeholder="Repite la password" required />
+        placeholder="Repite la contraseña" required />
     </div>
 
     <div class="campo">

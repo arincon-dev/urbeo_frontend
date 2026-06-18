@@ -56,17 +56,17 @@ export class RegistroComponent {
         }
 
         if (password.length < 6) {
-            this.error = 'La password debe tener al menos 6 caracteres.';
+            this.error = 'La contraseña debe tener al menos 6 caracteres.';
             return;
         }
-        // Comprobamos que las dos passwords coinciden antes de enviar la solicitud al backend
+        // Comprobamos que las dos contraseñas coinciden antes de enviar la solicitud al backend
         if (password !== this.repetirPassword.trim()) {
-            this.error = 'Las passwords no coinciden. Comprueba que has escrito la misma en ambos campos.';
+            this.error = 'Las contraseñas no coinciden. Comprueba que has escrito la misma en ambos campos.';
             return;
         }
 
         if (password !== repetirPassword) {
-            this.error = 'Las passwords no coinciden. Comprueba que has escrito la misma en ambos campos.';
+            this.error = 'Las contraseñas no coinciden. Comprueba que has escrito la misma en ambos campos.';
             return;
         }
 

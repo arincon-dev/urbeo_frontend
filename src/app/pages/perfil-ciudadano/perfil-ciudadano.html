@@ -103,7 +103,7 @@
     <!-- El contenido del modal -->
     <div class="modal-contenido">
 
-        <h2>Cambiar password</h2>
+        <h2>Cambiar contraseña</h2>
 
         <!-- Formulario del modal -->
         <form (ngSubmit)="guardarNuevaPassword()">
@@ -114,18 +114,18 @@
             </div>
 
             <div class="campo">
-                <label for="passwordActual">Password actual</label>
+                <label for="passwordActual">Contraseña actual</label>
                 <input id="passwordActual" type="password" [(ngModel)]="passwordActual" name="passwordActual"
                     required />
             </div>
 
             <div class="campo">
-                <label for="passwordNueva">Nueva password</label>
+                <label for="passwordNueva">Nueva contraseña</label>
                 <input id="passwordNueva" type="password" [(ngModel)]="passwordNueva" name="passwordNueva" required />
             </div>
 
             <div class="campo">
-                <label for="passwordConfirmar">Confirmar nueva password</label>
+                <label for="passwordConfirmar">Confirmar nueva contraseña</label>
                 <input id="passwordConfirmar" type="password" [(ngModel)]="passwordConfirmar" name="passwordConfirmar"
                     required />
             </div>
