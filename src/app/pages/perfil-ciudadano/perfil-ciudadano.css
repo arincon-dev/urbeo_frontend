@@ -237,3 +237,143 @@
     margin-bottom: 1.5rem;
   }
 }
+
+/* ===========================
+   MODAL CAMBIAR CONTRASEÑA
+=========================== */
+
+.modal-overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(15, 23, 42, .45);
+
+  backdrop-filter: blur(4px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.modal-contenido {
+
+  width: min(92vw, 620px);
+
+  background: white;
+
+  padding: 2rem;
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,.18);
+}
+
+.modal-contenido h2 {
+
+  margin-bottom: 1.5rem;
+
+  color: var(--color-texto);
+
+  font-weight: 800;
+}
+
+.modal-botones {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 1rem;
+
+  margin-top: 1.5rem;
+}
+
+/* Guardar */
+
+.modal-botones button[type="submit"] {
+
+  min-width: 170px;
+
+  height: 52px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  color: white;
+
+  font-weight: 700;
+
+  background: var(--color-gradiente);
+
+  cursor: pointer;
+
+  transition: all .25s ease;
+}
+
+.modal-botones button[type="submit"]:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(124,58,237,.25);
+}
+
+/* Cancelar */
+
+.modal-botones button[type="button"] {
+
+  min-width: 140px;
+
+  height: 52px;
+
+  border-radius: 14px;
+
+  border: 2px solid #dcd2ff;
+
+  background: white;
+
+  color: var(--color-primario);
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .25s ease;
+}
+
+.modal-botones button[type="button"]:hover {
+
+  background: #f8f6ff;
+
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .modal-contenido {
+
+    width: 95%;
+
+    padding: 1.5rem;
+  }
+
+  .modal-botones {
+
+    flex-direction: column;
+  }
+
+  .modal-botones button {
+
+    width: 100%;
+  }
+}
