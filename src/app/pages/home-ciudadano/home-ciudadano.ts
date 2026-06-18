@@ -93,7 +93,7 @@ export class HomeCiudadanoComponent implements OnInit {
                 descripcion: ultimoRegistro?.descripcion ?? 'Sin descripcion',
                 estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Pendiente') : 'Pendiente',
               };
-            });
+            }).filter((incidencia) => this.esIncidenciaActiva(incidencia.estado));
 
             console.log('Incidencias procesadas:', this.incidencias.length);
             this.cargando = false;
@@ -120,6 +120,11 @@ export class HomeCiudadanoComponent implements OnInit {
     const map = new Map<number, string>();
     estados.forEach((estado) => map.set(estado.id, estado.nombre));
     return map;
+  }
+
+  private esIncidenciaActiva(estado: string): boolean {
+    const estadoNormalizado = estado.trim().toLowerCase();
+    return estadoNormalizado !== 'resuelta' && estadoNormalizado !== 'rechazada';
   }
 
   private obtenerUsuarioId(): number | null {
