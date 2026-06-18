@@ -234,6 +234,8 @@
   gap: .4rem;
 
   transition: all .25s ease;
+
+  position: relative;
 }
 
 .btn-incidencia:hover {
@@ -275,6 +277,25 @@
   line-height: 1.4;
 
   word-break: break-word;
+}
+
+.incidencia-fecha {
+
+  color: var(--color-texto-suave);
+
+  font-size: .9rem;
+
+  line-height: 1.4;
+
+  word-break: break-word;
+
+  position: absolute;
+  
+  right: clamp(.9rem, 1.5vw, 1.2rem);
+  
+  top: calc(clamp(.9rem, 1.5vw, 1.2rem) + 1.5rem);
+  
+  text-align: right;
 }
 
 /* ESTADOS */

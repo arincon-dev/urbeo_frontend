@@ -16,6 +16,7 @@ interface Incidencia {
   tipo: string;         // tipo de incidencia (bache, farola rota, etc)
   descripcion: string;  // descripcion breve
   estado: string;       // estado actual (en revision, completada, etc)
+  fechaUltima: string;   // fecha del ultimo registro de la incidencia
 }
 
 @Component({
@@ -92,6 +93,7 @@ export class HomeCiudadanoComponent implements OnInit {
                 tipo: incidencia.categoria ?? 'Sin categoria',
                 descripcion: ultimoRegistro?.descripcion ?? 'Sin descripcion',
                 estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Pendiente') : 'Pendiente',
+                fechaUltima: ultimoRegistro?.fecha ?? 'Sin fecha',
               };
             }).filter((incidencia) => this.esIncidenciaActiva(incidencia.estado));
 
