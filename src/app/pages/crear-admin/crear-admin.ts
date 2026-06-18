@@ -40,6 +40,11 @@ export class CrearAdminComponent {
     if (usuario?.esAdmin) {
       this.adminActualCorreo = usuario.correo;
     }
+
+    const passwordSesion = this.authService.getPassword();
+    if (typeof passwordSesion === 'string' && passwordSesion.trim().length > 0) {
+      this.adminActualPassword = passwordSesion.trim();
+    }
   }
 
   crearAdmin(): void {
@@ -50,7 +55,9 @@ export class CrearAdminComponent {
     this.error = '';
     this.exito = '';
 
-    if (!this.adminActualPassword.trim()) {
+    const passwordAdminActual = this.adminActualPassword.trim() || this.authService.getPassword()?.trim() || '';
+
+    if (!passwordAdminActual) {
       this.error = 'Introduce tu password de administrador.';
       return;
     }
@@ -95,7 +102,20 @@ export class CrearAdminComponent {
       return;
     }
 
+    if (this.nuevoAdmin.password.trim().length < 6) {
+      this.error = 'La password del nuevo admin debe tener al menos 6 caracteres.';
+      return;
+    }
+
     const dniNormalizado = this.nuevoAdmin.dni.trim().toUpperCase();
+    const nombreNormalizado = this.nuevoAdmin.nombre.trim();
+    const primerApellidoNormalizado = this.nuevoAdmin.primerApellido.trim();
+    const segundoApellidoNormalizado = this.nuevoAdmin.segundoApellido.trim();
+    const correoNormalizado = this.nuevoAdmin.correo.trim();
+    const passwordNormalizado = this.nuevoAdmin.password.trim();
+    const preguntaSeguridadNormalizada = this.nuevoAdmin.preguntaSeguridad.trim();
+    const respuestaSeguridadNormalizada = this.nuevoAdmin.respuestaSeguridad.trim();
+
     if (!this.esDniValido(dniNormalizado)) {
       this.error = 'El DNI no es valido. Debe tener 8 numeros y la letra de control correcta. Ej: 12345678Z';
       return;
@@ -103,78 +123,101 @@ export class CrearAdminComponent {
     this.nuevoAdmin.dni = dniNormalizado;
 
     if (!this.adminActualCorreo.trim()) {
-  this.error = 'No se pudo obtener el correo del admin logueado.';
-  return;
-}
-
-const headers = new HttpHeaders({
-  correo: this.adminActualCorreo.trim(),
-  password: this.adminActualPassword.trim()
-});
-
-const body = {
-  id: null,
-  dni: this.nuevoAdmin.dni,
-  nombre: this.nuevoAdmin.nombre,
-  primerApellido: this.nuevoAdmin.primerApellido,
-  segundoApellido: this.nuevoAdmin.segundoApellido,
-  correo: this.nuevoAdmin.correo,
-  estadoCuenta: true,
-  esAdmin: true,
-  password: this.nuevoAdmin.password,
-  preguntaSeguridad: this.nuevoAdmin.preguntaSeguridad.trim(),
-  respuestaSeguridad: this.nuevoAdmin.respuestaSeguridad.trim()
-};
-
-this.cargando = true;
-
-this.http.post(
-  'http://localhost:8080/inicio/crear-admin',
-  body,
-  { headers }
-).subscribe({
-  next: () => {
-    this.exito = 'Admin creado correctamente.';
-    this.adminActualPassword = '';
-    this.nuevoAdmin = {
-      dni: '',
-      nombre: '',
-      primerApellido: '',
-      segundoApellido: '',
-      correo: '',
-      password: '',
-      confirmarPassword: '',
-      preguntaSeguridad: '',
-      respuestaSeguridad: ''
-    };
-    this.cargando = false;
-    this.router.navigate(['/home-admin']);
-  },
-  error: (err: HttpErrorResponse) => {
-    this.cargando = false;
-
-    if (typeof err.error === 'string' && err.error.trim().length > 0) {
-      this.error = err.error;
+      this.error = 'No se pudo obtener el correo del admin logueado.';
       return;
     }
 
-    if (err.error && typeof err.error === 'object') {
-      const message = (err.error as { message?: unknown; detail?: unknown }).message;
-      if (typeof message === 'string' && message.trim().length > 0) {
-        this.error = message;
-        return;
-      }
+    const headers = new HttpHeaders({
+      correo: this.adminActualCorreo.trim(),
+      password: passwordAdminActual
+    });
 
-      const detail = (err.error as { message?: unknown; detail?: unknown }).detail;
-      if (typeof detail === 'string' && detail.trim().length > 0) {
-        this.error = detail;
-        return;
-      }
-    }
+    const body = {
+      dni: dniNormalizado,
+      nombre: nombreNormalizado,
+      primerApellido: primerApellidoNormalizado,
+      segundoApellido: segundoApellidoNormalizado,
+      correo: correoNormalizado,
+      estadoCuenta: true,
+      esAdmin: true,
+      password: passwordNormalizado,
+      preguntaSeguridad: preguntaSeguridadNormalizada,
+      respuestaSeguridad: respuestaSeguridadNormalizada
+    };
 
-    this.error = `No se pudo crear el admin (HTTP ${err.status}).`;
-  }
-});
+    this.cargando = true;
+
+    this.http.post(
+      'http://localhost:8080/inicio/crear-admin',
+      body,
+      { headers }
+    ).subscribe({
+      next: () => {
+        this.exito = 'Admin creado correctamente.';
+        this.adminActualPassword = '';
+        this.nuevoAdmin = {
+          dni: '',
+          nombre: '',
+          primerApellido: '',
+          segundoApellido: '',
+          correo: '',
+          password: '',
+          confirmarPassword: '',
+          preguntaSeguridad: '',
+          respuestaSeguridad: ''
+        };
+        this.cargando = false;
+        this.router.navigate(['/home-admin']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.cargando = false;
+        console.error('Error creando admin', {
+          status: err.status,
+          statusText: err.statusText,
+          url: err.url,
+          error: err.error
+        });
+
+        if (typeof err.error === 'string' && err.error.trim().length > 0) {
+          this.error = err.error;
+          return;
+        }
+
+        if (err.error && typeof err.error === 'object') {
+          const message = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).message;
+          if (typeof message === 'string' && message.trim().length > 0) {
+            this.error = message;
+            return;
+          }
+
+          const detail = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).detail;
+          if (typeof detail === 'string' && detail.trim().length > 0) {
+            this.error = detail;
+            return;
+          }
+
+          const reason = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).reason;
+          if (typeof reason === 'string' && reason.trim().length > 0) {
+            this.error = reason;
+            return;
+          }
+
+          const title = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).title;
+          if (typeof title === 'string' && title.trim().length > 0) {
+            this.error = title;
+            return;
+          }
+
+          const backendError = (err.error as { error?: unknown }).error;
+          if (typeof backendError === 'string' && backendError.trim().length > 0) {
+            this.error = backendError;
+            return;
+          }
+        }
+
+        this.error = `No se pudo crear el admin (HTTP ${err.status}).`;
+      }
+    });
 
   }
 
