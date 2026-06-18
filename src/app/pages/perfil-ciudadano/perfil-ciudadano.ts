@@ -150,6 +150,7 @@ export class PerfilCiudadanoComponent implements OnInit {
   cerrarSesion(): void {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem('usuarioSesion');
+      localStorage.removeItem('passwordSesion');
     }
     this.router.navigate(['/']);
   }
@@ -196,6 +197,7 @@ export class PerfilCiudadanoComponent implements OnInit {
         this.cerrarModalEliminarCuenta();
         if (isPlatformBrowser(this.platformId)) {
           localStorage.removeItem('usuarioSesion');
+          localStorage.removeItem('passwordSesion');
         }
         this.router.navigate(['/']);
       },

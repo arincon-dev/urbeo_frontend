@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -12,6 +12,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
   imports: [CommonModule, FormsModule]
 })
 export class PerfilAdminComponent implements OnInit {
+
+  private readonly platformId = inject(PLATFORM_ID);
 
   // Datos del admin que se muestran en pantalla
   usuario = {
@@ -134,6 +136,9 @@ export class PerfilAdminComponent implements OnInit {
       { params }
     ).subscribe({
       next: () => {
+        if (isPlatformBrowser(this.platformId)) {
+          localStorage.setItem('passwordSesion', this.passwordNueva.trim());
+        }
         this.cerrarModalPassword();
       },
       error: (err: HttpErrorResponse) => {

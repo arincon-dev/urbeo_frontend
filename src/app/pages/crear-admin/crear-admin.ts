@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,16 +34,12 @@ export class CrearAdminComponent {
   constructor(
     private router: Router,
     private authService: AuthService,
-    private http: HttpClient
+    private http: HttpClient,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
     const usuario = this.authService.getUsuario();
     if (usuario?.esAdmin) {
       this.adminActualCorreo = usuario.correo;
-    }
-
-    const passwordSesion = this.authService.getPassword();
-    if (typeof passwordSesion === 'string' && passwordSesion.trim().length > 0) {
-      this.adminActualPassword = passwordSesion.trim();
     }
   }
 
@@ -55,7 +51,7 @@ export class CrearAdminComponent {
     this.error = '';
     this.exito = '';
 
-    const passwordAdminActual = this.adminActualPassword.trim() || this.authService.getPassword()?.trim() || '';
+    const passwordAdminActual = this.adminActualPassword.trim();
 
     if (!passwordAdminActual) {
       this.error = 'Introduce tu password de administrador.';
@@ -167,10 +163,12 @@ export class CrearAdminComponent {
           respuestaSeguridad: ''
         };
         this.cargando = false;
+        this.changeDetectorRef.detectChanges();
         this.router.navigate(['/home-admin']);
       },
       error: (err: HttpErrorResponse) => {
         this.cargando = false;
+        this.changeDetectorRef.detectChanges();
         console.error('Error creando admin', {
           status: err.status,
           statusText: err.statusText,
@@ -180,6 +178,7 @@ export class CrearAdminComponent {
 
         if (typeof err.error === 'string' && err.error.trim().length > 0) {
           this.error = err.error;
+          this.changeDetectorRef.detectChanges();
           return;
         }
 
@@ -187,35 +186,41 @@ export class CrearAdminComponent {
           const message = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).message;
           if (typeof message === 'string' && message.trim().length > 0) {
             this.error = message;
+            this.changeDetectorRef.detectChanges();
             return;
           }
 
           const detail = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).detail;
           if (typeof detail === 'string' && detail.trim().length > 0) {
             this.error = detail;
+            this.changeDetectorRef.detectChanges();
             return;
           }
 
           const reason = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).reason;
           if (typeof reason === 'string' && reason.trim().length > 0) {
             this.error = reason;
+            this.changeDetectorRef.detectChanges();
             return;
           }
 
           const title = (err.error as { message?: unknown; detail?: unknown; reason?: unknown; title?: unknown }).title;
           if (typeof title === 'string' && title.trim().length > 0) {
             this.error = title;
+            this.changeDetectorRef.detectChanges();
             return;
           }
 
           const backendError = (err.error as { error?: unknown }).error;
           if (typeof backendError === 'string' && backendError.trim().length > 0) {
             this.error = backendError;
+            this.changeDetectorRef.detectChanges();
             return;
           }
         }
 
         this.error = `No se pudo crear el admin (HTTP ${err.status}).`;
+        this.changeDetectorRef.detectChanges();
       }
     });
 
