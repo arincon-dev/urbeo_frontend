@@ -342,7 +342,7 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
 
   eliminarIncidencia(): void {
     const confirmado = window.confirm('¿Estás seguro de que quieres eliminar la incidencia?');
-    if (confirmado) {
+    if (confirmado && this.estadoActual?.idEstado === 1) {
       this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
         next: () => {
           this.router.navigate(['/home']);

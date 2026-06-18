@@ -124,7 +124,7 @@ export class DetalleIncidenciaComponent implements OnInit {
 
   eliminarIncidencia(): void {
     const confirmado: boolean = window.confirm("¿Estás seguro de que quieres eliminar la incidencia?");
-    if (confirmado) {
+    if (confirmado && this.estadoActualId == 1) {
       this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
         next: () => {
           console.log("Incidencia eliminada");

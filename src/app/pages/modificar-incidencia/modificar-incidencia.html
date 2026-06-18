@@ -110,6 +110,6 @@
 
     <!-- Botón eliminar -->
     <div class="acciones" *ngIf="!cargando && !error">
-        <button *ngIf="!esAdmin" class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+        <button *ngIf="!esAdmin && estadoActual?.idEstado === 1" class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
     </div>
 </div>
