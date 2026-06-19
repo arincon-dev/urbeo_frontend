@@ -43,14 +43,15 @@ export class HistoricoIncidenciasComponent implements OnInit {
     forkJoin({
       listaCategorias: this.registroIncidenciaService.listarCategorias(),
       listaEstados: this.registroIncidenciaService.listarEstados(),
-      listaIncidencias: this.registroIncidenciaService.listarIncidenciasPorUsuarioYEstado(idUsuario, false)
+      listaIncidencias: this.registroIncidenciaService.listarIncidenciasPorUsuario(idUsuario)
     }).subscribe({
       next: (resultado) => {
         this.categorias = resultado.listaCategorias;
         this.estados = resultado.listaEstados;
-        this.incidencias = [...resultado.listaIncidencias].sort(
-          (a, b) => this.obtenerTimestamp(b.fechaCreacion) - this.obtenerTimestamp(a.fechaCreacion)
-        );
+
+        this.incidencias = resultado.listaIncidencias
+          .filter((incidencia: any) => incidencia.esLeida === true)
+          .sort((a, b) => this.obtenerTimestamp(b.fechaCreacion) - this.obtenerTimestamp(a.fechaCreacion));
 
         // Procesamos las incidencias cruzando los IDs numéricos con sus nombres textuales
         this.incidencias.forEach(incidencia => {
