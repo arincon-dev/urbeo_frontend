@@ -132,6 +132,6 @@ export class RegistroIncidenciaService {
   }
 
   marcarComoLeida(idIncidencia: number): Observable<void> {
-    return this.http.post<void>(`${this.api}/incidencias/${idIncidencia}/marcar-leida`, {});
+    return this.http.put<void>(`${this.api}/incidencias/${idIncidencia}/marcar-leida`, {});
   }
 }

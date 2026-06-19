@@ -128,6 +128,9 @@ export class HomeCiudadanoComponent implements OnInit {
     this.registroIncidenciaService.marcarComoLeida(idIncidencia).subscribe({
       next: () => {
         console.log(`Incidencia ${idIncidencia} marcada como leida.`);
+        this.incidencias = this.incidencias.filter(inc => inc.id !== idIncidencia);
+        this.cargando = false;
+        this.cdr.markForCheck();
       },
       error: (err) => {
         console.error(`Error marcando incidencia ${idIncidencia} como leida:`, err);
