@@ -90,7 +90,8 @@ export class RegistroComponent {
             error: (err: HttpErrorResponse) => {
                 this.cargando = false;
                 this.error = this.obtenerMensajeError(err);
-                console.error('Error en el registro:', err);
+                console.error('Error en el registro — status:', err.status);
+                console.error('Error en el registro — body:', err.error);
             }
         });
     }
@@ -100,15 +101,35 @@ export class RegistroComponent {
     }
 
     private obtenerMensajeError(err: HttpErrorResponse): string {
+        // Respuesta de texto plano
         if (typeof err.error === 'string' && err.error.trim().length > 0) {
             return err.error;
         }
 
-        if (err.error && typeof err.error === 'object' && 'message' in err.error) {
-            const message = (err.error as { message?: unknown }).message;
-            if (typeof message === 'string' && message.trim().length > 0) {
-                return message;
+        if (err.error && typeof err.error === 'object') {
+            // Spring Boot validation errors: { errors: [{ defaultMessage: '...' }] }
+            const errObj = err.error as Record<string, unknown>;
+
+            if (Array.isArray(errObj['errors']) && errObj['errors'].length > 0) {
+                const msgs = (errObj['errors'] as Array<Record<string, unknown>>)
+                    .map(e => e['defaultMessage'] ?? e['message'] ?? '')
+                    .filter(m => typeof m === 'string' && (m as string).length > 0);
+                if (msgs.length > 0) return msgs.join('. ');
             }
+
+            // Spring Boot { message: '...' }
+            if (typeof errObj['message'] === 'string' && errObj['message'].trim().length > 0) {
+                return errObj['message'];
+            }
+
+            // Spring Boot { error: '...' }
+            if (typeof errObj['error'] === 'string' && errObj['error'].trim().length > 0) {
+                return errObj['error'];
+            }
+        }
+
+        if (err.status === 409) {
+            return 'Ya existe un usuario con ese DNI o correo electrónico.';
         }
 
         if (err.status === 400) {

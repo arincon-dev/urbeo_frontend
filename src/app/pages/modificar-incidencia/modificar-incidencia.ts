@@ -104,7 +104,7 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     }).addTo(this.map);
 
     this.map.on('click', (e: any) => {
-      if (this.esAdmin) return;
+      if (this.esAdmin || this.incidenciaEnTramite) return;
 
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
@@ -266,8 +266,54 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
     }
   }
 
+  get incidenciaEnTramite(): boolean {
+    if (!this.estadoActual || this.esAdmin) return false;
+    const nombre = (this.estadosMap.get(this.estadoActual.idEstado) ?? '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    return nombre.includes('tramite');
+  }
+
   guardarCambios(): void {
-    // Validaciones
+    if (!this.idIncidencia || !this.idUsuarioActual) {
+      this.errorFormulario = 'Datos incompletos. Intenta nuevamente.';
+      return;
+    }
+
+    // Modo solo-comentario: incidencia en trámite, ciudadano no puede modificar
+    if (!this.esAdmin && this.incidenciaEnTramite) {
+      if (!this.comentarioAdmin.trim()) {
+        this.errorFormulario = 'El comentario es obligatorio.';
+        return;
+      }
+
+      this.errorFormulario = '';
+      this.cargando = true;
+
+      const registroComentario: IncidenciaRegistroDTO = {
+        idIncidencia: this.idIncidencia,
+        idUsuario: this.idUsuarioActual,
+        idEstado: this.estadoActual?.idEstado ?? 1,
+        descripcion: this.descripcionEditada.trim(),
+        imagen: this.imagenBytes,
+        comentarioAdmin: this.comentarioAdmin.trim(),
+      };
+
+      this.registroSvc.crearRegistro(this.idUsuarioActual, registroComentario).subscribe({
+        next: () => {
+          this.cargando = false;
+          this.router.navigate(['/detalle-incidencia', this.idIncidencia]);
+        },
+        error: () => {
+          this.errorFormulario = 'Error al enviar el comentario.';
+          this.cargando = false;
+        }
+      });
+      return;
+    }
+
+    // Validaciones para modificación completa
     if (!this.categoriaSeleccionada) {
       this.errorFormulario = 'Selecciona una categoría.';
       return;
@@ -285,11 +331,6 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
 
     if (this.esAdmin && !this.comentarioAdmin.trim()) {
       this.errorFormulario = 'Como administrador, debes agregar un comentario.';
-      return;
-    }
-
-    if (!this.idIncidencia || !this.idUsuarioActual) {
-      this.errorFormulario = 'Datos incompletos. Intenta nuevamente.';
       return;
     }
 
