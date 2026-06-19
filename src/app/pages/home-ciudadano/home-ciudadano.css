@@ -6,14 +6,14 @@
 
   padding: clamp(1.5rem, 2vw, 2rem);
 
-  background: rgba(255,255,255,.95);
+  background: rgba(255, 255, 255, .95);
 
   border-radius: 32px;
 
   box-shadow:
-    0 20px 60px rgba(109,76,255,.12);
+    0 20px 60px rgba(109, 76, 255, .12);
 
-  border: 1px solid rgba(255,255,255,.8);
+  border: 1px solid rgba(255, 255, 255, .8);
 
   backdrop-filter: blur(10px);
 }
@@ -70,7 +70,7 @@
   transform: translateY(-2px);
 
   box-shadow:
-    0 10px 25px rgba(124,58,237,.25);
+    0 10px 25px rgba(124, 58, 237, .25);
 }
 
 /* BIENVENIDA */
@@ -84,13 +84,11 @@
   border-radius: 20px;
 
   background:
-    linear-gradient(
-      135deg,
-      rgba(124,58,237,.08),
-      rgba(34,199,255,.08)
-    );
+    linear-gradient(135deg,
+      rgba(124, 58, 237, .08),
+      rgba(34, 199, 255, .08));
 
-  border: 1px solid rgba(124,58,237,.08);
+  border: 1px solid rgba(124, 58, 237, .08);
 }
 
 .bienvenida h2 {
@@ -154,7 +152,7 @@
   background: var(--color-gradiente);
 
   box-shadow:
-    0 8px 20px rgba(124,58,237,.25);
+    0 8px 20px rgba(124, 58, 237, .25);
 }
 
 .btn-crear:hover {
@@ -162,7 +160,7 @@
   transform: translateY(-2px);
 
   box-shadow:
-    0 12px 28px rgba(124,58,237,.35);
+    0 12px 28px rgba(124, 58, 237, .35);
 }
 
 /* HISTÓRICO */
@@ -245,7 +243,7 @@
   border-color: var(--color-primario);
 
   box-shadow:
-    0 10px 25px rgba(109,76,255,.12);
+    0 10px 25px rgba(109, 76, 255, .12);
 }
 
 .incidencia-cabecera {
@@ -290,11 +288,11 @@
   word-break: break-word;
 
   position: absolute;
-  
+
   right: clamp(.9rem, 1.5vw, 1.2rem);
-  
+
   top: calc(clamp(.9rem, 1.5vw, 1.2rem) + 1.5rem);
-  
+
   text-align: right;
 }
 
@@ -391,4 +389,42 @@
 
     margin-bottom: 1rem;
   }
+
+  .contenedor-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .contenedor-tarjeta .btn-incidencia {
+    flex: 1;
+  }
+
+  .btn-visto {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: var(--color-gradiente);
+    color: white;
+    border: none;
+    border-radius: 14px;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+    transition: all 0.25s ease;
+  }
+
+  .btn-visto:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+  }
+
 }

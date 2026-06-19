@@ -54,38 +54,42 @@
         <!-- Lista de incidencias -->
         <!-- *ngFor es como un bucle: por cada incidencia del array, pinta un boton -->
         <div class="lista-incidencias">
-            <button class="btn-incidencia" *ngFor="let incidencia of incidencias"
-                (click)="irDetalleIncidencia(incidencia.id)">
 
-                <!-- Mostramos el tipo y la descripcion de cada incidencia -->
-                <div class="incidencia-cabecera">
+            <div class="contenedor-tarjeta" *ngFor="let incidencia of incidencias">
 
-                    <span class="incidencia-tipo">
-                        {{ incidencia.tipo }}
+                <button class="btn-incidencia" (click)="irDetalleIncidencia(incidencia.id)">
+
+                    <div class="incidencia-cabecera">
+                        <span class="incidencia-tipo">
+                            {{ incidencia.tipo }}
+                        </span>
+
+                        <span [ngClass]="{
+                    'estado-pendiente': incidencia.estado === 'Pendiente',
+                    'estado-en-tramite': incidencia.estado === 'En trámite' || incidencia.estado === 'En tramite',
+                    'estado-aceptada': incidencia.estado === 'Aceptada',
+                    'estado-rechazada': incidencia.estado === 'Rechazada'
+                }">
+                            {{ incidencia.estado }}
+                        </span>
+                    </div>
+
+                    <span class="incidencia-descripcion">
+                        {{ incidencia.descripcion }}
                     </span>
 
-                    <span [ngClass]="{
-        'estado-pendiente': incidencia.estado === 'Pendiente',
-        'estado-en-tramite': incidencia.estado === 'En trámite' || incidencia.estado === 'En tramite',
-        'estado-aceptada': incidencia.estado === 'Aceptada',
-        'estado-rechazada': incidencia.estado === 'Rechazada'
-      }">
-
-                        {{ incidencia.estado }}
-
+                    <span class="incidencia-fecha">
+                        {{ incidencia.fechaUltima | date:'dd/MM/yyyy HH:mm' }}
                     </span>
 
-                </div>
+                </button>
 
-                <span class="incidencia-descripcion">
-                    {{ incidencia.descripcion }}
-                </span>
+                <button *ngIf="incidencia.estado == 'Rechazada' || incidencia.estado == 'Aceptada'"
+                    (click)="archivarIncidencia(incidencia.id)" class="btn-visto">
+                    ✓
+                </button>
 
-                <span class="incidencia-fecha">
-                    {{ incidencia.fechaUltima | date:'dd/MM/yyyy HH:mm' }}
-                </span>
-
-            </button>
+            </div>
         </div>
 
     </section>
