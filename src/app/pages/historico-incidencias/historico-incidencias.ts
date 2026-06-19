@@ -48,7 +48,9 @@ export class HistoricoIncidenciasComponent implements OnInit {
       next: (resultado) => {
         this.categorias = resultado.listaCategorias;
         this.estados = resultado.listaEstados;
-        this.incidencias = resultado.listaIncidencias;
+        this.incidencias = [...resultado.listaIncidencias].sort(
+          (a, b) => this.obtenerTimestamp(b.fechaCreacion) - this.obtenerTimestamp(a.fechaCreacion)
+        );
 
         // Procesamos las incidencias cruzando los IDs numéricos con sus nombres textuales
         this.incidencias.forEach(incidencia => {
@@ -117,6 +119,15 @@ export class HistoricoIncidenciasComponent implements OnInit {
     if (texto.includes('resuelta')) return 'estado-resuelta';
     if (texto.includes('rechazada')) return 'estado-rechazada';
     return '';
+  }
+
+  private obtenerTimestamp(fecha: string | undefined): number {
+    if (!fecha) {
+      return 0;
+    }
+
+    const timestamp = new Date(fecha).getTime();
+    return Number.isNaN(timestamp) ? 0 : timestamp;
   }
 
 }

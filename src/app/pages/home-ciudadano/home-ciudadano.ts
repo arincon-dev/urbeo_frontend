@@ -95,7 +95,8 @@ export class HomeCiudadanoComponent implements OnInit {
                 estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Pendiente') : 'Pendiente',
                 fechaUltima: ultimoRegistro?.fecha ?? 'Sin fecha',
               };
-            }).filter((incidencia) => this.esIncidenciaActiva(incidencia.estado));
+            }).filter((incidencia) => this.esIncidenciaActiva(incidencia.estado))
+              .sort((a, b) => this.obtenerTimestamp(b.fechaUltima) - this.obtenerTimestamp(a.fechaUltima));
 
             console.log('Incidencias procesadas:', this.incidencias.length);
             this.cargando = false;
@@ -127,6 +128,15 @@ export class HomeCiudadanoComponent implements OnInit {
   private esIncidenciaActiva(estado: string): boolean {
     const estadoNormalizado = estado.trim().toLowerCase();
     return estadoNormalizado !== 'resuelta' && estadoNormalizado !== 'rechazada';
+  }
+
+  private obtenerTimestamp(fecha: string | undefined): number {
+    if (!fecha) {
+      return 0;
+    }
+
+    const timestamp = new Date(fecha).getTime();
+    return Number.isNaN(timestamp) ? 0 : timestamp;
   }
 
   private obtenerUsuarioId(): number | null {
