@@ -10,6 +10,7 @@ export interface IncidenciaDTO {
   descripcion?: string;
   estado?: string;
   fechaCreacion?: string; // El formato LocalDate de Java viaja como un String 
+  esLeida?: boolean; // Indica si la incidencia ha sido leida por el usuario
 }
 
 export interface IncidenciaPostDTO {
@@ -61,6 +62,7 @@ export interface Incidencia {
   descripcion?: string;
   categoria?: string;
   estado?: string;
+  esLeida?: boolean;
 }
 
 export interface UsuarioDTO {

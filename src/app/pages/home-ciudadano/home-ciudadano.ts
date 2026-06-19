@@ -17,6 +17,7 @@ interface Incidencia {
   descripcion: string;  // descripcion breve
   estado: string;       // estado actual (en revision, completada, etc)
   fechaUltima: string;   // fecha del ultimo registro de la incidencia
+  esLeida: boolean;       // indica si la incidencia es leida o no
 }
 
 @Component({
@@ -94,8 +95,9 @@ export class HomeCiudadanoComponent implements OnInit {
                 descripcion: ultimoRegistro?.descripcion ?? 'Sin descripcion',
                 estado: ultimoRegistro ? (estadosMap.get(ultimoRegistro.idEstado) ?? 'Pendiente') : 'Pendiente',
                 fechaUltima: ultimoRegistro?.fecha ?? 'Sin fecha',
+                esLeida: incidencia.esLeida ?? false,
               };
-            }).filter((incidencia) => this.esIncidenciaActiva(incidencia.estado))
+            }).filter((incidencia) => !incidencia.esLeida)
               .sort((a, b) => this.obtenerTimestamp(b.fechaUltima) - this.obtenerTimestamp(a.fechaUltima));
 
             console.log('Incidencias procesadas:', this.incidencias.length);
@@ -113,6 +115,22 @@ export class HomeCiudadanoComponent implements OnInit {
       error: (err) => {
         console.error('Error cargando incidencias:', err);
         this.error = 'No se pudieron cargar tus incidencias.';
+        this.cargando = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  archivarIncidencia(idIncidencia: number):void {
+    this.cargando = true;
+    this.cdr.markForCheck();
+
+    this.registroIncidenciaService.marcarComoLeida(idIncidencia).subscribe({
+      next: () => {
+        console.log(`Incidencia ${idIncidencia} marcada como leida.`);
+      },
+      error: (err) => {
+        console.error(`Error marcando incidencia ${idIncidencia} como leida:`, err);
         this.cargando = false;
         this.cdr.markForCheck();
       }
