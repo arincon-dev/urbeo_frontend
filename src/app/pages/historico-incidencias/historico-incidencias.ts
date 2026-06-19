@@ -58,7 +58,7 @@ export class HistoricoIncidenciasComponent implements OnInit {
           
           // 1. Mapeo de Categoría
           const catEncontrada = this.categorias.find(c => c.id === incidencia.idCategoria);
-          incidencia.textoCategoria = catEncontrada ? catEncontrada.nombre : 'General';
+          incidencia.textoCategoria = incidencia.categoria || 'General';
 
           // 2. Mapeo de Estado
           incidencia.textoEstado = 'Cargando...';
