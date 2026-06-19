@@ -84,7 +84,7 @@
 
                 </button>
 
-                <button *ngIf="incidencia.estado == 'Rechazada' || incidencia.estado == 'Aceptada'"
+                <button *ngIf="incidencia.estado == 'Rechazada' || incidencia.estado == 'Resuelta'"
                     (click)="archivarIncidencia(incidencia.id)" class="btn-visto">
                     ✓
                 </button>
