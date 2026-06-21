@@ -229,11 +229,11 @@ export class HomeAdminComponent implements OnInit {
             return 'estado-solucionada';
         }
 
-        if (estadoNormalizado.includes('denegada') || estadoNormalizado.includes('cancelada')) {
+        if (estadoNormalizado.includes('rechazada') || estadoNormalizado.includes('denegada') || estadoNormalizado.includes('cancelada')) {
             return 'estado-denegada';
         }
 
-        if (estadoNormalizado.includes('tramite')) {
+        if (estadoNormalizado.includes('trámite')) {
             return 'estado-en-tramite';
         }
 
