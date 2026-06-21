@@ -119,16 +119,18 @@
         </div>
     </section>
 
-    <app-confirmar-modal *ngIf="mostrarModalBorrar" 
-        [titulo]="'¿Está seguro de que desea eliminar la incidencia?'"
-        [mensaje]="'Esta acción no se puede deshacer'" 
-        [textoConfirmar]="'Eliminar'"
-        (alResponder)="manejarRespuestaModal($event)">
-    </app-confirmar-modal>
-
     <!-- Botón eliminar -->
     <div class="acciones" *ngIf="!cargando && !error">
         <button *ngIf="!esAdmin && estadoActual?.idEstado === 1" class="btn-eliminar"
             (click)="eliminarIncidencia()">Eliminar incidencia</button>
     </div>
 </div>
+
+@if (mostrarModalBorrar) {
+  <app-confirmar-modal 
+    [titulo]="'¿Eliminar la incidencia?'"
+    [mensaje]="'Esta acción no se puede deshacer'"
+    [textoConfirmar]="'Eliminar'"
+    (alResponder)="manejarRespuestaModal($event)">
+  </app-confirmar-modal>
+}
