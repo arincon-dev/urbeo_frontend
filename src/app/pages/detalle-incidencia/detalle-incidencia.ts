@@ -4,12 +4,13 @@ import { CommonModule } from '@angular/common';
 import { forkJoin, map, switchMap } from 'rxjs';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
 import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO, UsuarioDTO } from '../../models/incidencia.models';
+import { ConfirmarModal } from '../confirmacion-modal/confirmar-modal';
 
 @Component({
   selector: 'app-detalle-incidencia',
   templateUrl: './detalle-incidencia.html',
   styleUrl: './detalle-incidencia.css',
-  imports: [CommonModule]
+  imports: [CommonModule, ConfirmarModal]
 })
 
 export class DetalleIncidenciaComponent implements OnInit {
@@ -32,6 +33,7 @@ export class DetalleIncidenciaComponent implements OnInit {
   descripcionActual: string = '';
   private estadosMap = new Map<number, string>();
 
+  mostrarModalBorrar = false;
   constructor(private router: Router, private route: ActivatedRoute, private registroSvc: RegistroIncidenciaService, private cdr: ChangeDetectorRef) {
   }
 
@@ -121,10 +123,14 @@ export class DetalleIncidenciaComponent implements OnInit {
       this.esAdmin ? '/home-admin' : '/home'
     ]);
   }
-
   eliminarIncidencia(): void {
-    const confirmado: boolean = window.confirm("¿Estás seguro de que quieres eliminar la incidencia?");
-    if (confirmado && this.estadoActualId == 1) {
+    this.mostrarModalBorrar = true;
+  }
+
+  manejarRespuestaModal(confirmado: boolean): void {
+    this.mostrarModalBorrar = false;
+
+    if (confirmado && this.estadoActualId === 1) {
       this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
         next: () => {
           console.log("Incidencia eliminada");

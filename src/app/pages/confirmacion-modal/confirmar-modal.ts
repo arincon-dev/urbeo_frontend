@@ -1,7 +1,7 @@
 import {Component, Input, Output, EventEmitter} from '@angular/core';
 
 @Component({
-    selector: 'app-confirmar-moral', 
+    selector: 'app-confirmar-modal', 
     templateUrl: 'confirmar-modal.html', 
     styleUrls: ['./confirmar-modal.css']
 })

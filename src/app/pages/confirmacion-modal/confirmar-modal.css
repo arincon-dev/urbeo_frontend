@@ -1,38 +1,108 @@
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
+  inset: 0;
+  background: rgba(15, 23, 42, .45);
+  backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
 }
 
-.modal-container {
+.modal-contenido {
+  width: min(92vw, 620px);
   background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  width: 90%;
-  max-width: 400px;
-  animation: fadeIn 0.2s ease-out;
+  padding: 2rem;
+  border-radius: 28px;
+  box-shadow: 0 25px 60px rgba(0,0,0,.18);
+  animation: modalIn 0.25s ease-out;
 }
 
-.modal-footer {
-  margin-top: 20px;
+.modal-contenido h2 {
+  margin-bottom: 1rem;
+  color: var(--color-texto);
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.modal-mensaje {
+  color: var(--color-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.modal-botones {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-/* Puedes personalizar tus botones como quieras */
-.btn-cancelar { background: #e0e0e0; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
-.btn-confirmar { background: #d32f2f; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+/* Botón Confirmar Eliminación (Estilo Peligro/Denegada) */
+.modal-botones .btn-accion-confirmar {
+  min-width: 170px;
+  height: 52px;
+  border: 2px solid var(--color-denegada);
+  border-radius: 14px;
+  color: var(--color-denegada);
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: white;
+  cursor: pointer;
+  transition: all .25s ease;
+}
 
-@keyframes fadeIn {
-  from { transform: scale(0.9); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+.modal-botones .btn-accion-confirmar:hover {
+  background: #fef2f2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.15); /* Sombra roja sutil */
+}
+
+/* Botón Cancelar */
+.modal-botones .btn-accion-cancelar {
+  min-width: 140px;
+  height: 52px;
+  border-radius: 14px;
+  border: 2px solid #dcd2ff;
+  background: white;
+  color: var(--color-primario);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.modal-botones .btn-accion-cancelar:hover {
+  background: #f8f6ff;
+  transform: translateY(-2px);
+}
+
+/* Animación de entrada suave para el modal */
+@keyframes modalIn {
+  from {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE (MÓVIL) */
+@media (max-width: 768px) {
+  .modal-contenido {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .modal-botones {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .modal-botones button {
+    width: 100%;
+  }
 }

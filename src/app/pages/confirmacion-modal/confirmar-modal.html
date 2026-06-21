@@ -1,14 +1,18 @@
 <div class="modal-overlay" (click)="responder(false)">
-  <div class="modal-container" (click)="$event.stopPropagation()">
-    <div class="modal-header">
-      <h3>{{ titulo }}</h3>
+  <div class="modal-contenido" (click)="$event.stopPropagation()">
+    
+    <h2>{{ titulo }}</h2>
+    <p class="modal-mensaje">{{ mensaje }}</p>
+
+    <div class="modal-botones">
+      <button type="button" class="btn-accion-confirmar" (click)="responder(true)">
+        {{ textoConfirmar }}
+      </button>
+      
+      <button type="button" class="btn-accion-cancelar" (click)="responder(false)">
+        Cancelar
+      </button>
     </div>
-    <div class="modal-body">
-      <p>{{ mensaje }}</p>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-cancelar" (click)="responder(false)">Cancelar</button>
-      <button class="btn-confirmar" (click)="responder(true)">{{ textoConfirmar }}</button>
-    </div>
+
   </div>
 </div>
