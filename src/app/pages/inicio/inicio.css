@@ -78,100 +78,77 @@
   margin: 0.5rem 0;
 }
 
-/* Contenedor botones */
+/* CONTENEDOR */
+
 .inicio-container .botones {
 
   display: flex;
 
+  flex-direction: column;
+
+  align-items: center;
+
   gap: 1rem;
-
-  justify-content: center;
-
-  flex-wrap: wrap;
 }
 
-/* Estilo común botones */
-.inicio-container .botones button {
+/* LOGIN */
+
+.btn-login {
 
   width: 220px;
 
   height: 58px;
 
-  font-size: 1.05rem;
-
-  font-weight: 700;
+  border: none;
 
   border-radius: 14px;
 
-  cursor: pointer;
+  font-size: 1.05rem;
 
-  transition: all 0.25s ease;
-}
-
-/* Registrarse */
-.inicio-container .botones button:first-child {
-
-  border: none;
+  font-weight: 700;
 
   color: white;
 
   background: var(--color-gradiente);
 
+  cursor: pointer;
+
+  transition: all .25s ease;
+
   box-shadow:
-    0 8px 20px rgba(124, 58, 237, 0.25);
+    0 8px 20px rgba(124,58,237,.25);
 }
 
-.inicio-container .botones button:first-child:hover {
+.btn-login:hover {
 
   transform: translateY(-2px);
 
   box-shadow:
-    0 12px 28px rgba(124, 58, 237, 0.35);
+    0 12px 28px rgba(124,58,237,.35);
 }
 
-/* Login */
-.inicio-container .botones button:last-child {
+/* REGISTRO */
 
-  background: white;
+.link-registro {
 
   color: var(--color-primario);
 
-  border: 2px solid #dcd2ff;
+  font-size: 1.1rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  margin-top: .5rem;
+
+  transition: .2s ease;
 }
 
-.inicio-container .botones button:last-child:hover {
+.link-registro:hover {
 
-  background: #f8f6ff;
-
-  transform: translateY(-2px);
-}
-
-/* Tablets */
-@media (max-width: 768px) {
-
-  .inicio-container {
-
-    margin: 1rem;
-
-    padding: 2rem;
-  }
-
-  .city-illustration {
-
-    max-height: 20vh;
-  }
-
-  .inicio-container .botones {
-
-    width: 100%;
-
-    flex-direction: column;
-  }
-
-  .inicio-container .botones button {
-
-    width: 100%;
-  }
+  text-decoration: underline;
 }
 
 /* Portátiles pequeños */
