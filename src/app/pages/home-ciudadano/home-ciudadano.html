@@ -68,6 +68,7 @@
                     'estado-pendiente': incidencia.estado === 'Pendiente',
                     'estado-en-tramite': incidencia.estado === 'En trámite' || incidencia.estado === 'En tramite',
                     'estado-aceptada': incidencia.estado === 'Aceptada',
+                    'estado-resuelta': incidencia.estado === 'Resuelta',
                     'estado-rechazada': incidencia.estado === 'Rechazada'
                 }">
                             {{ incidencia.estado }}
@@ -84,10 +85,14 @@
 
                 </button>
 
-                <button *ngIf="incidencia.estado == 'Rechazada' || incidencia.estado == 'Resuelta'"
-                    (click)="archivarIncidencia(incidencia.id)" class="btn-visto">
-                    ✓
-                </button>
+                <button
+  *ngIf="incidencia.estado == 'Rechazada' || incidencia.estado == 'Resuelta'"
+  (click)="archivarIncidencia(incidencia.id)"
+  class="btn-visto">
+
+  ✓ Archivar
+
+</button>
 
             </div>
         </div>
