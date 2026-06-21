@@ -1,0 +1,20 @@
+import {Component, Input, Output, EventEmitter} from '@angular/core';
+
+@Component({
+    selector: 'app-confirmar-moral', 
+    templateUrl: 'confirmar-modal.html', 
+    styleUrls: ['./confirmar-modal.css']
+})
+
+export class ConfirmarModal {
+    @Input() titulo: string = '';
+    @Input() mensaje: string = '';
+    @Input() textoConfirmar: string = 'Aceptar';
+
+    @Output() alResponder = new EventEmitter<boolean>();
+
+    responder(confirmado: boolean) {
+        this.alResponder.emit(confirmado);
+    }
+    
+}
