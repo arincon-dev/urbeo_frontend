@@ -7,6 +7,7 @@ import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO } from '.
 import { FormsModule } from '@angular/forms';
 import { PLATFORM_ID, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { ConfirmarModal } from '../confirmacion-modal/confirmar-modal';
 
 let L: any;
 
@@ -14,7 +15,7 @@ let L: any;
   selector: 'app-modificar-incidencia',
   templateUrl: './modificar-incidencia.html',
   styleUrl: './modificar-incidencia.css',
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, ConfirmarModal]
 })
 
 export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
@@ -51,6 +52,7 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
   enEdicion = false;
 
   private estadosMap = new Map<number, string>();
+  mostrarModalBorrar = false;
 
   constructor(
     private router: Router,
@@ -382,16 +384,24 @@ export class ModificarIncidenciaComponent implements OnInit, AfterViewInit {
   }
 
   eliminarIncidencia(): void {
-    const confirmado = window.confirm('¿Estás seguro de que quieres eliminar la incidencia?');
+    this.mostrarModalBorrar = true;
+  }
+
+  manejarRespuestaModal(confirmado: boolean): void {
+    this.mostrarModalBorrar = false;
+
     if (confirmado && this.estadoActual?.idEstado === 1) {
       this.registroSvc.eliminarIncidencia(this.idIncidencia).subscribe({
         next: () => {
+          console.log("Incidencia eliminada");
           this.router.navigate(['/home']);
         },
         error: () => {
           this.error = 'Error al eliminar la incidencia';
         }
       });
+    } else {
+      console.log("Eliminación cancelada");
     }
   }
 
