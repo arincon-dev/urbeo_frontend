@@ -19,11 +19,12 @@
     </div>
 </div>
 
-@if (mostrarModalBorrar && usuarioParaBorrar) {
+@if (mostrarModalBorrar) {
     <app-confirmar-modal 
-        [titulo]="'¿Eliminar usuario?'"
-        [mensaje]="'¿Estás seguro de que deseas eliminar permanentemente a ' + usuarioParaBorrar.nombre + '? Esta acción no se puede deshacer.'"
-        [textoConfirmar]="'Eliminar'"
+        [titulo]="tituloModal"
+        [mensaje]="mensajeModal"
+        [textoConfirmar]="textoBotonModal"
+        [esAlerta]="modalEsAlerta"
         (alResponder)="manejarRespuestaModal($event)">
     </app-confirmar-modal>
 }

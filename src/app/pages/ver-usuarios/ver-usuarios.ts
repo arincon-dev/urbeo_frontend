@@ -57,6 +57,10 @@ export class VerUsuariosComponent implements OnInit {
   //Controla la visibilidad del modal de confirmación.
   mostrarModalBorrar = false;
   usuarioParaBorrar: Usuario | null = null;
+  tituloModal: string = '';
+  mensajeModal: string = '';
+  textoBotonModal: string = '';
+  modalEsAlerta: boolean = false;
 
   // Estado visual para bloquear acciones repetidas mientras se carga.
   cargando = false;
@@ -68,7 +72,7 @@ export class VerUsuariosComponent implements OnInit {
     private authService: AuthService,
     private http: HttpClient,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Protegemos la ruta: solo usuarios autenticados y administradores.
@@ -283,8 +287,14 @@ export class VerUsuariosComponent implements OnInit {
       // Si sólo queda un administrador activo, no permitimos desactivarlo.
       // Esto evita que el sistema se quede sin ningún admin.
       if (adminsActivos.length <= 1) {
-        alert('No puedes desactivar el ultimo admin del sistema');
-        return; // Salimos del método
+        this.tituloModal = 'Acción no permitida';
+        this.mensajeModal = 'No puedes desactivar al último administrador del sistema.';
+        this.textoBotonModal = 'Entendido';
+        this.modalEsAlerta = true;
+
+        this.mostrarModalBorrar = true;
+        this.cdr.detectChanges();
+        return;
       }
     }
 
@@ -367,16 +377,23 @@ export class VerUsuariosComponent implements OnInit {
       return;
     }
 
-    this.usuarioParaBorrar = usuario;
+    this.tituloModal = '¿Eliminar usuario?';
+    this.mensajeModal = `¿Estás seguro de que deseas eliminar permanentemente a ${usuario.nombre}? Esta acción no se puede deshacer.`;
+    this.textoBotonModal = 'Eliminar';
+    this.modalEsAlerta = false;
     this.mostrarModalBorrar = true;
     this.cdr.detectChanges();
   }
 
   manejarRespuestaModal(confirmado: boolean): void {
     this.mostrarModalBorrar = false;
+    if (this.modalEsAlerta) {
+      this.usuarioParaBorrar = null;
+      return;
+    }
 
-    if(confirmado && this.usuarioParaBorrar) {
-      const params: { [key: string]: string} = {
+    if (confirmado && this.usuarioParaBorrar) {
+      const params: { [key: string]: string } = {
         correo: this.adminActualCorreo,
         password: this.adminActualPassword.trim(),
         idUsuario: String(this.usuarioParaBorrar.id)
