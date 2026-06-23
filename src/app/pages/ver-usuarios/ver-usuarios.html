@@ -19,6 +19,15 @@
     </div>
 </div>
 
+@if (mostrarModalBorrar && usuarioParaBorrar) {
+    <app-confirmar-modal 
+        [titulo]="'¿Eliminar usuario?'"
+        [mensaje]="'¿Estás seguro de que deseas eliminar permanentemente a ' + usuarioParaBorrar.nombre + '? Esta acción no se puede deshacer.'"
+        [textoConfirmar]="'Eliminar'"
+        (alResponder)="manejarRespuestaModal($event)">
+    </app-confirmar-modal>
+}
+
 <!-- Contenedor principal de la pagina ver usuarios -->
 <div class="ver-usuarios-container">
 

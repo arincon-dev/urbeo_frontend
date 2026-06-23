@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { ConfirmarModal } from '../confirmacion-modal/confirmar-modal';
 
 // Interfaz que define como es un usuario en esta lista
 interface Usuario {
@@ -21,7 +22,7 @@ interface Usuario {
   selector: 'app-ver-usuarios',
   templateUrl: './ver-usuarios.html',
   styleUrl: './ver-usuarios.css',
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, ConfirmarModal]
 })
 export class VerUsuariosComponent implements OnInit {
 
@@ -53,6 +54,9 @@ export class VerUsuariosComponent implements OnInit {
   // Controla la visibilidad del modal de confirmación de acceso.
   // Se usa para forzar revalidación antes de operaciones administrativas.
   mostrarPopupCredenciales = false;
+  //Controla la visibilidad del modal de confirmación.
+  mostrarModalBorrar = false;
+  usuarioParaBorrar: Usuario | null = null;
 
   // Estado visual para bloquear acciones repetidas mientras se carga.
   cargando = false;
@@ -144,6 +148,7 @@ export class VerUsuariosComponent implements OnInit {
             // trabaje con un modelo consistente de Usuario.
             this.todosLosUsuarios = usuariosCrudos
               .filter((usuario) => !!usuario && typeof usuario === 'object')
+              .filter((usuario) => usuario.correo !== 'contenedor@urbeo.local')
               .map((usuario) => {
                 return {
                   id: usuario.id ?? 0,
@@ -362,34 +367,37 @@ export class VerUsuariosComponent implements OnInit {
       return;
     }
 
-    // Confirmación explícita para evitar borrados accidentales.
-    const confirmado = confirm(`¿Estas seguro de que quieres borrar a ${usuario.nombre}?`);
+    this.usuarioParaBorrar = usuario;
+    this.mostrarModalBorrar = true;
+    this.cdr.detectChanges();
+  }
 
-    if (confirmado) {
-      const params: { [key: string]: string } = {
+  manejarRespuestaModal(confirmado: boolean): void {
+    this.mostrarModalBorrar = false;
+
+    if(confirmado && this.usuarioParaBorrar) {
+      const params: { [key: string]: string} = {
         correo: this.adminActualCorreo,
         password: this.adminActualPassword.trim(),
-        idUsuario: String(usuario.id)
+        idUsuario: String(this.usuarioParaBorrar.id)
       };
 
-      this.http.delete<void>(
-        'http://localhost:8080/inicio/eliminar-cuenta',
-        { params, observe: 'response' }
-      ).subscribe({
-        next: () => {
-          // Solo removemos de UI cuando backend confirma éxito.
-          this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
-          this.aplicarFiltros();
-          this.cdr.detectChanges();
-        },
-        error: (err: HttpErrorResponse) => {
-          this.errorCarga =
-            err?.error?.message ||
-            err?.error?.detail ||
-            'No se pudo borrar el usuario.';
-          this.cdr.detectChanges();
-        }
-      });
+      this.http.delete<void>('http://localhost:8080/inicio/eliminar-cuenta', { params, observe: 'response' })
+        .subscribe({
+          next: () => {
+            this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== this.usuarioParaBorrar?.id);
+            this.usuarioParaBorrar = null;
+            this.aplicarFiltros();
+            this.cdr.detectChanges();
+          },
+          error: (err: HttpErrorResponse) => {
+            this.errorCarga = err?.error?.message || err?.error?.detail || 'No se pudo borrar el usuario.';
+            this.usuarioParaBorrar = null;
+            this.cdr.detectChanges();
+          }
+        });
+    } else {
+      this.usuarioParaBorrar = null;
     }
   }
 
