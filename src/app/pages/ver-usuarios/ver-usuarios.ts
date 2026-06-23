@@ -408,8 +408,13 @@ export class VerUsuariosComponent implements OnInit {
             this.cdr.detectChanges();
           },
           error: (err: HttpErrorResponse) => {
-            this.errorCarga = err?.error?.message || err?.error?.detail || 'No se pudo borrar el usuario.';
-            this.usuarioParaBorrar = null;
+            const mensajeError = err?.error?.message || err?.error?.detail || 'No se pudo borrar el usuario.';
+            this.errorCarga = mensajeError;
+            this.tituloModal = 'Error al eliminar';
+            this.mensajeModal = mensajeError; 
+            this.textoBotonModal = 'Entendido';
+            this.modalEsAlerta = true;       
+            this.mostrarModalBorrar = true;
             this.cdr.detectChanges();
           }
         });
