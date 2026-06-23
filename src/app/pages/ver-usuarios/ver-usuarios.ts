@@ -377,6 +377,8 @@ export class VerUsuariosComponent implements OnInit {
       return;
     }
 
+    this.usuarioParaBorrar = usuario;
+
     this.tituloModal = '¿Eliminar usuario?';
     this.mensajeModal = `¿Estás seguro de que deseas eliminar permanentemente a ${usuario.nombre}? Esta acción no se puede deshacer.`;
     this.textoBotonModal = 'Eliminar';
