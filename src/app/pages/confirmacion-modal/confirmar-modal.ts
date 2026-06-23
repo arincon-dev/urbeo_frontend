@@ -11,6 +11,7 @@ export class ConfirmarModal {
     @Input() titulo: string = '';
     @Input() mensaje: string = '';
     @Input() textoConfirmar: string = 'Aceptar';
+    @Input() esAlerta: boolean = false;
 
     @Output() alResponder = new EventEmitter<boolean>();
 
