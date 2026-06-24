@@ -1,17 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing'; 
+import { PerfilCiudadanoComponent } from './perfil-ciudadano';
 
-import { PerfilCiudadano } from './perfil-ciudadano';
-
-describe('PerfilCiudadano', () => {
-  let component: PerfilCiudadano;
-  let fixture: ComponentFixture<PerfilCiudadano>;
+describe('PerfilCiudadanoComponent', () => {
+  let component: PerfilCiudadanoComponent;
+  let fixture: ComponentFixture<PerfilCiudadanoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PerfilCiudadano],
+      imports: [
+        PerfilCiudadanoComponent, 
+        HttpClientTestingModule, 
+        RouterTestingModule
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PerfilCiudadano);
+    fixture = TestBed.createComponent(PerfilCiudadanoComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

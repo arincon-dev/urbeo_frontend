@@ -1,17 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing'; 
+import { HistoricoIncidenciasComponent } from './historico-incidencias';
 
-import { HistoricoIncidencias } from './historico-incidencias';
-
-describe('HistoricoIncidencias', () => {
-  let component: HistoricoIncidencias;
-  let fixture: ComponentFixture<HistoricoIncidencias>;
+describe('HistoricoIncidenciasComponent', () => {
+  let component: HistoricoIncidenciasComponent;
+  let fixture: ComponentFixture<HistoricoIncidenciasComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HistoricoIncidencias],
+      imports: [
+        HistoricoIncidenciasComponent, 
+        HttpClientTestingModule, 
+        RouterTestingModule
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HistoricoIncidencias);
+    fixture = TestBed.createComponent(HistoricoIncidenciasComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,17 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing'; 
+import { CrearAdminComponent } from './crear-admin';
 
-import { CrearAdmin } from './crear-admin';
-
-describe('CrearAdmin', () => {
-  let component: CrearAdmin;
-  let fixture: ComponentFixture<CrearAdmin>;
+describe('CrearAdminComponent', () => {
+  let component: CrearAdminComponent;
+  let fixture: ComponentFixture<CrearAdminComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CrearAdmin],
+      imports: [
+        CrearAdminComponent, 
+        HttpClientTestingModule, 
+        RouterTestingModule
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CrearAdmin);
+    fixture = TestBed.createComponent(CrearAdminComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
