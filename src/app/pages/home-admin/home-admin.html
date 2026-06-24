@@ -65,8 +65,6 @@
   <div class="lista-incidencias">
     <button class="tarjeta-incidencia" *ngFor="let incidencia of incidenciasFiltradas"
       (click)="irDetalleIncidencia(incidencia.id)">
-      <!--(click)="abrirDetalle(incidencia)">-->
-      <!--(click)="irDetalleIncidencia(incidencia.id)">-->
       <div class="tarjeta-fila">
         <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
         <span [ngClass]="obtenerClaseEstado(incidencia.estado)">
@@ -86,62 +84,3 @@
 
 </div>
 
-<!-- MODAL DE DETALLE DE INCIDENCIA (vista admin) -->
-<div class="modal-overlay" *ngIf="mostrarModalDetalle && incidenciaSeleccionada">
-
-  <div class="modal-contenido">
-
-    <h2>Detalle de incidencia</h2>
-
-    <div class="campo-info">
-      <label>Ciudadano</label>
-      <p>{{ incidenciaSeleccionada.nombreCiudadano }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Categoria</label>
-      <p>{{ incidenciaSeleccionada.categoria }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Ubicacion</label>
-      <p>{{ incidenciaSeleccionada.ubicacion }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Descripcion</label>
-      <p>{{ incidenciaSeleccionada.descripcion }}</p>
-    </div>
-
-    <div class="campo-info">
-      <label>Fecha de creacion</label>
-      <p>{{ incidenciaSeleccionada.fechaCreacion ? (incidenciaSeleccionada.fechaCreacion | date:'dd/MM/yyyy HH:mm') : 'Sin
-        fecha' }}</p>
-    </div>
-
-    <!-- Selector de estado, solo el admin puede cambiar esto -->
-    <div class="campo">
-      <label for="nuevoEstado">Cambiar estado</label>
-      <select id="nuevoEstado" [(ngModel)]="nuevoEstado" name="nuevoEstado">
-        <option *ngFor="let estado of estados" [value]="estado.nombre">{{ estado.nombre }}</option>
-      </select>
-    </div>
-
-    <div class="campo">
-      <label for="comentario-admin">Comentario admin (opcional)</label>
-      <textarea id="comentario-admin" [(ngModel)]="nuevoComentario" name="comentarioAdmin"
-        placeholder="Añade un comentario sobre el cambio" rows="3"></textarea>
-    </div>
-
-    <p class="error" *ngIf="errorComentario">{{ errorComentario }}</p>
-
-    <!-- Botones del modal -->
-    <div class="modal-botones">
-      <button class="btn-guardar" (click)="guardarCambios()">Guardar cambios</button>
-      <button (click)="cerrarDetalle()">Cerrar</button>
-    </div>
-
-  </div>
-
-
-</div>

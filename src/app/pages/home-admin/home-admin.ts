@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
 import { CategoriaDTO, EstadoDTO, IncidenciaDTO, IncidenciaRegistroDTO } from '../../models/incidencia.models';
-import { PLATFORM_ID, inject } from '@angular/core';
 
 // Interfaz para los comentarios de cada incidencia
 // Interfaz que define como es una incidencia en la vista del admin
@@ -48,19 +47,9 @@ export class HomeAdminComponent implements OnInit {
     filtroCategoria: number | null = null;
     filtroOrden: 'reciente' | 'antigua' = 'reciente';
 
-    // Variables del modal de detalle
-    incidenciaSeleccionada: Incidencia | null = null;
-    mostrarModalDetalle: boolean = false;
-    nuevoEstado: string = '';
-
-    // Variables del modal de comentario
-    mostrarModalComentario: boolean = false;
-    nuevoComentario: string = '';
-    errorComentario: string = '';
 
     cargando: boolean = false;
     error: string = '';
-    private readonly platformId = inject(PLATFORM_ID);
 
     constructor(
         private router: Router,
@@ -144,81 +133,6 @@ export class HomeAdminComponent implements OnInit {
 
     irDetalleIncidencia(id: number): void {
         this.router.navigate(['/detalle-incidencia', id]);
-    }
-
-    // Abre el modal de detalle con la incidencia que se ha pulsado
-    abrirDetalle(incidencia: Incidencia): void {
-        this.incidenciaSeleccionada = incidencia;
-        this.nuevoEstado = incidencia.estado;
-        this.nuevoComentario = '';
-        this.errorComentario = '';
-        this.mostrarModalDetalle = true;
-    }
-
-    // Cierra el modal de detalle
-    cerrarDetalle(): void {
-        this.mostrarModalDetalle = false;
-        this.incidenciaSeleccionada = null;
-    }
-
-    // Guarda el nuevo estado de la incidencia seleccionada
-    guardarCambios(): void {
-        if (this.incidenciaSeleccionada) {
-            const idUsuarioAdmin = this.obtenerUsuarioId();
-            if (idUsuarioAdmin === null) {
-                this.errorComentario = 'No se pudo identificar el usuario administrador.';
-                return;
-            }
-
-            const estadoSeleccionado = this.estados.find((estado) => estado.nombre === this.nuevoEstado);
-            const idEstadoNuevo = estadoSeleccionado?.id ?? this.incidenciaSeleccionada.idEstadoActual;
-
-            if (idEstadoNuevo == null) {
-                this.errorComentario = 'No se pudo resolver el estado seleccionado.';
-                return;
-            }
-
-            const comentario = this.nuevoComentario.trim();
-
-            this.registroIncidenciaService.crearRegistro(idUsuarioAdmin, {
-                idIncidencia: this.incidenciaSeleccionada.id,
-                idUsuario: idUsuarioAdmin,
-                idEstado: idEstadoNuevo,
-                descripcion: this.incidenciaSeleccionada.descripcion,
-                imagen: null,
-                comentarioAdmin: comentario.length > 0 ? comentario : null,
-            }).subscribe({
-                next: () => {
-                    this.cerrarDetalle();
-                    this.aplicarFiltros();
-                },
-                error: () => {
-                    this.errorComentario = 'No se pudo guardar el cambio de estado.';
-                }
-            });
-        }
-    }
-
-    // Abre el modal de comentario
-    abrirModalComentario(): void {
-        this.nuevoComentario = '';
-        this.errorComentario = '';
-        this.mostrarModalComentario = true;
-    }
-
-    // Cierra el modal de comentario
-    cerrarModalComentario(): void {
-        this.mostrarModalComentario = false;
-    }
-
-    // Guarda el comentario en la incidencia seleccionada
-    guardarComentario(): void {
-        if (!this.nuevoComentario.trim()) {
-            this.errorComentario = 'El comentario no puede estar vacio';
-            return;
-        }
-
-        this.cerrarModalComentario();
     }
 
     // Devuelve la clase CSS segun el estado de la incidencia
@@ -340,20 +254,5 @@ export class HomeAdminComponent implements OnInit {
             .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase();
     }
-
-    private obtenerUsuarioId(): number | null {
-        if (!isPlatformBrowser(this.platformId)) {
-            return null;
-        }
-
-        const datos = localStorage.getItem('usuarioSesion');
-        if (!datos) {
-            return null;
-        }
-
-        const usuario = JSON.parse(datos) as { id?: number };
-        return typeof usuario.id === 'number' ? usuario.id : null;
-    }
-
 
 }
