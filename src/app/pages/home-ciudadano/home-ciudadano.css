@@ -281,6 +281,8 @@
 
 .incidencia-descripcion {
 
+  display: block;
+
   color: var(--color-texto-suave);
 
   font-size: .9rem;
@@ -288,6 +290,8 @@
   line-height: 1.4;
 
   word-break: break-word;
+
+  width: calc(100% - 170px);
 }
 
 .incidencia-fecha {
