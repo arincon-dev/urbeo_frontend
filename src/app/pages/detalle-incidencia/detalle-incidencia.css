@@ -1,324 +1,217 @@
 :host {
-
-  display: block;
-
-  min-height: 100vh;
+    display: block;
+    min-height: 100vh;
 }
 
 .detalle-container {
-
-  width: min(96%, 1100px);
-
-  min-height: calc(100vh - 2rem);
-
-  margin: 1rem auto;
-
-  padding: clamp(2rem, 3vw, 3rem);
-
-  background: rgba(255,255,255,.97);
-
-  border-radius: 36px;
-
-  box-shadow:
-    0 25px 80px rgba(109,76,255,.10);
-
-  border: 1px solid rgba(255,255,255,.9);
-
-  backdrop-filter: blur(12px);
+    width: min(96%, 1100px);
+    min-height: calc(100vh - 2rem);
+    margin: 1rem auto;
+    padding: clamp(2rem, 3vw, 3rem);
+    background: rgba(255, 255, 255, .97);
+    border-radius: 36px;
+    box-shadow:
+        0 25px 80px rgba(109, 76, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .9);
+    backdrop-filter: blur(12px);
 }
 
 /* HEADER */
-
 .detalle-container header {
-
-  text-align: center;
-
-  margin-bottom: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
 .detalle-container header h1 {
-
-  font-size: clamp(1.8rem, 3vw, 2.2rem);
-
-  font-weight: 800;
-
-  color: var(--color-texto);
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: var(--color-texto);
 }
 
 /* TARJETAS */
-
 .detalle-card,
 .historial {
-
-  background: white;
-
-  padding: clamp(1.25rem, 2vw, 2rem);
-
-  border-radius: 24px;
-
-  box-shadow:
-    0 10px 25px rgba(109,76,255,.08);
-
-  margin-bottom: 1.5rem;
+    background: white;
+    padding: clamp(1.25rem, 2vw, 2rem);
+    border-radius: 24px;
+    box-shadow:
+        0 10px 25px rgba(109, 76, 255, .08);
+    margin-bottom: 1.5rem;
 }
 
 /* CAMPOS */
-
 .campo-info {
-
-  margin-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
 }
 
 .campo-info:last-child {
-
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 .campo-info label {
-
-  display: block;
-
-  margin-bottom: .3rem;
-
-  font-size: .75rem;
-
-  font-weight: 700;
-
-  color: var(--color-texto-suave);
-
-  text-transform: uppercase;
-
-  letter-spacing: .08em;
+    display: block;
+    margin-bottom: .3rem;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--color-texto-suave);
+    text-transform: uppercase;
+    letter-spacing: .08em;
 }
 
 .campo-info p {
-
-  color: var(--color-texto);
-
-  font-size: .95rem;
-
-  line-height: 1.5;
-
-  word-break: break-word;
+    color: var(--color-texto);
+    font-size: .95rem;
+    line-height: 1.5;
+    word-break: break-word;
 }
 
 /* HISTORIAL */
-
 .historial h2 {
-
-  font-size: 1.2rem;
-
-  font-weight: 700;
-
-  margin-bottom: 1rem;
-
-  color: var(--color-texto);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-texto);
 }
 
 .registro {
-
-  padding: 1rem;
-
-  border-radius: 16px;
-
-  background: #faf9ff;
-
-  border: 1px solid #ececff;
-
-  margin-bottom: 1rem;
-
-  transition: all .25s ease;
+    padding: 1rem;
+    border-radius: 16px;
+    background: #faf9ff;
+    border: 1px solid #ececff;
+    margin-bottom: 1rem;
+    transition: all .25s ease;
 }
 
 .registro:hover {
-
-  border-color: var(--color-primario);
-
-  transform: translateY(-1px);
+    border-color: var(--color-primario);
+    transform: translateY(-1px);
 }
 
 .registro p {
-
-  margin-bottom: .4rem;
-
-  line-height: 1.5;
+    margin-bottom: .4rem;
+    line-height: 1.5;
 }
 
 .registro p:last-child {
-
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 /* ACCIONES */
-
 .acciones {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  gap: 1rem;
-
-  margin-top: 2rem;
-
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
 }
 
 .acciones-izquierda,
 .acciones-derecha {
-
-  display: flex;
-
-  gap: 1rem;
-
-  flex-wrap: wrap;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 /* BOTONES */
-
 .acciones button {
-
-  min-height: 52px;
-
-  padding: 0 1.4rem;
-
-  border-radius: 14px;
-
-  font-size: .95rem;
-
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition: all .25s ease;
+    min-height: 52px;
+    padding: 0 1.4rem;
+    border-radius: 14px;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
 }
 
 /* MODIFICAR */
-
 .btn-modificar {
-
-  border: none;
-
-  color: white;
-
-  background: var(--color-gradiente);
-
-  box-shadow:
-    0 8px 20px rgba(124,58,237,.25);
+    border: none;
+    color: white;
+    background: var(--color-gradiente);
+    box-shadow:
+        0 8px 20px rgba(124, 58, 237, .25);
 }
 
 .btn-modificar:hover {
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 12px 28px rgba(124,58,237,.35);
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 28px rgba(124, 58, 237, .35);
 }
 
 /* ELIMINAR */
-
 .btn-eliminar {
-
-  background: white;
-
-  color: var(--color-denegada);
-
-  border: 2px solid var(--color-denegada);
+    background: white;
+    color: var(--color-denegada);
+    border: 2px solid var(--color-denegada);
 }
 
 .btn-eliminar:hover {
-
-  background: #fef2f2;
-
-  transform: translateY(-2px);
+    background: #fef2f2;
+    transform: translateY(-2px);
 }
 
 /* HOME */
-
 .btn-home {
-
-  background: white;
-
-  color: var(--color-primario);
-
-  border: 2px solid #dcd2ff;
+    background: white;
+    color: var(--color-primario);
+    border: 2px solid #dcd2ff;
 }
 
 .btn-home:hover {
-
-  background: #f8f6ff;
-
-  transform: translateY(-2px);
+    background: #f8f6ff;
+    transform: translateY(-2px);
 }
 
 /* TABLETS */
-
 @media (max-width: 1024px) {
+    .detalle-container {
+        width: 95%;
+    }
 
-  .detalle-container {
-
-    width: 95%;
-  }
-
-  .acciones {
-
-    gap: .75rem;
-  }
+    .acciones {
+        gap: .75rem;
+    }
 }
 
 /* MÓVIL */
-
 @media (max-width: 768px) {
+    .detalle-container {
+        width: calc(100% - 1rem);
+        min-height: calc(100vh - 1rem);
+        margin: .5rem;
+        padding: 1.5rem;
+    }
 
-  .detalle-container {
+    .detalle-container header h1 {
+        font-size: 1.8rem;
+    }
 
-    width: calc(100% - 1rem);
+    .acciones {
+        flex-direction: column;
+    }
 
-    min-height: calc(100vh - 1rem);
+    .acciones-izquierda,
+    .acciones-derecha {
+        flex-direction: column;
+        width: 100%;
+    }
 
-    margin: .5rem;
-
-    padding: 1.5rem;
-  }
-
-  .detalle-container header h1 {
-
-    font-size: 1.8rem;
-  }
-
-  .acciones {
-
-    flex-direction: column;
-  }
-
-  .acciones-izquierda,
-  .acciones-derecha {
-
-    flex-direction: column;
-
-    width: 100%;
-  }
-
-  .acciones button {
-
-    width: 100%;
-  }
+    .acciones button {
+        width: 100%;
+    }
 }
 
 /* PORTÁTILES PEQUEÑOS */
-
 @media (max-height: 850px) {
 
-  .detalle-card,
-  .historial {
+    .detalle-card,
+    .historial {
+        padding: 1.25rem;
+    }
 
-    padding: 1.25rem;
-  }
-
-  .acciones {
-
-    margin-top: 1.5rem;
-  }
+    .acciones {
+        margin-top: 1.5rem;
+    }
 }
 
 /* ===============================
@@ -326,66 +219,43 @@
    =============================== */
 
 .campo-foto {
-
-  margin-top: 1.5rem;
-
-  padding-top: 1.5rem;
-
-  border-top: 1px dashed #ececff;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed #ececff;
 }
 
 .tarjeta-foto-contenedor {
-
-  width: 100%;
-
-  max-width: 340px;
-
-  height: 200px;
-
-  border-radius: 16px;
-
-  overflow: hidden;
-
-  border: 2px solid #ececff;
-
-  background: #faf9ff;
-
-  box-shadow: 0 8px 20px rgba(109, 76, 255, .05);
-
-  transition: all .25s ease;
+    width: 100%;
+    max-width: 340px;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #ececff;
+    background: #faf9ff;
+    box-shadow: 0 8px 20px rgba(109, 76, 255, .05);
+    transition: all .25s ease;
 }
 
 .foto-perfil-incidencia {
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
-  cursor: zoom-in;
-
-  transition: transform .3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform .3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .tarjeta-foto-contenedor:hover {
-
-  border-color: #dcd2ff;
-
-  box-shadow: 0 12px 28px rgba(109, 76, 255, .12);
+    border-color: #dcd2ff;
+    box-shadow: 0 12px 28px rgba(109, 76, 255, .12);
 }
 
 .foto-perfil-incidencia:hover {
-
-  transform: scale(1.03);
+    transform: scale(1.03);
 }
 
 @media (max-width: 768px) {
-
-  .tarjeta-foto-contenedor {
-
-    max-width: 100%;
-
-    height: 220px;
-  }
+    .tarjeta-foto-contenedor {
+        max-width: 100%;
+        height: 220px;
+    }
 }

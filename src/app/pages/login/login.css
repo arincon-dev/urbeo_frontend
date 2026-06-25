@@ -1,214 +1,143 @@
 .registro-container,
 .login-container {
-
-  min-height: 100dvh;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: center;
-
-  padding: clamp(1rem, 2vw, 2rem);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(1rem, 2vw, 2rem);
 }
 
 /* Logo */
-
 .login-logo {
-
-  width: clamp(180px, 20vw, 260px);
-
-  max-width: 80%;
-
-  margin-bottom: 1rem;
-
-  filter:
-    drop-shadow(
-      0 10px 20px rgba(124,58,237,.15)
-    );
+    width: clamp(180px, 20vw, 260px);
+    max-width: 80%;
+    margin-bottom: 1rem;
+    filter:
+        drop-shadow(0 10px 20px rgba(124, 58, 237, .15));
 }
 
 /* Título */
-
 .registro-container h2,
 .login-container h2 {
-
-  font-size: clamp(1.8rem, 3vw, 2.2rem);
-
-  font-weight: 800;
-
-  color: var(--color-texto);
-
-  margin-bottom: 1.5rem;
-
-  text-align: center;
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: var(--color-texto);
+    margin-bottom: 1.5rem;
+    text-align: center;
 }
 
 /* Card */
-
 .registro-container form,
 .login-container form {
-
-  width: min(100%, 460px);
-
-  background: rgba(255,255,255,.95);
-
-  padding: clamp(1.5rem, 2vw, 2.5rem);
-
-  border-radius: 28px;
-
-  border: 1px solid rgba(255,255,255,.8);
-
-  box-shadow:
-    0 20px 60px rgba(109,76,255,.12);
-
-  backdrop-filter: blur(10px);
-
-  margin-bottom: 1rem;
+    width: min(100%, 460px);
+    background: rgba(255, 255, 255, .95);
+    padding: clamp(1.5rem, 2vw, 2.5rem);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, .8);
+    box-shadow:
+        0 20px 60px rgba(109, 76, 255, .12);
+    backdrop-filter: blur(10px);
+    margin-bottom: 1rem;
 }
 
 /* Botón principal */
-
 .registro-container form button[type="submit"],
 .login-container form button[type="submit"] {
-
-  width: 100%;
-
-  min-height: 56px;
-
-  border: none;
-
-  border-radius: 14px;
-
-  font-size: 1rem;
-
-  font-weight: 700;
-
-  color: white;
-
-  background: var(--color-gradiente);
-
-  cursor: pointer;
-
-  transition: all .25s ease;
-
-  margin-top: 1rem;
+    width: 100%;
+    min-height: 56px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    background: var(--color-gradiente);
+    cursor: pointer;
+    transition: all .25s ease;
+    margin-top: 1rem;
 }
 
 .registro-container form button[type="submit"]:hover,
 .login-container form button[type="submit"]:hover {
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 12px 30px rgba(124,58,237,.25);
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 30px rgba(124, 58, 237, .25);
 }
 
 /* Botones inferiores */
-
-.registro-container > button,
-.login-container > button {
-
-  background: transparent;
-
-  border: none;
-
-  color: var(--color-primario);
-
-  font-size: .95rem;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-  margin-top: .5rem;
-
-  transition: .2s;
+.registro-container>button,
+.login-container>button {
+    background: transparent;
+    border: none;
+    color: var(--color-primario);
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: .5rem;
+    transition: .2s;
 }
 
-.registro-container > button:hover,
-.login-container > button:hover {
-
-  color: var(--color-primario-hover);
-
-  transform: translateY(-1px);
+.registro-container>button:hover,
+.login-container>button:hover {
+    color: var(--color-primario-hover);
+    transform: translateY(-1px);
 }
 
 /* Error */
-
 .login-container .error,
 .registro-container .error {
-
-  margin-top: .5rem;
-
-  margin-bottom: .5rem;
-
-  text-align: center;
-
-  font-weight: 600;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+    text-align: center;
+    font-weight: 600;
 }
 
 /* TABLETS */
-
 @media (max-width: 1024px) {
 
-  .registro-container form,
-  .login-container form {
-
-    width: min(100%, 500px);
-  }
+    .registro-container form,
+    .login-container form {
+        width: min(100%, 500px);
+    }
 }
 
 /* MÓVIL */
-
 @media (max-width: 768px) {
 
-  .registro-container,
-  .login-container {
+    .registro-container,
+    .login-container {
+        padding: 1rem;
+    }
 
-    padding: 1rem;
-  }
+    .registro-container form,
+    .login-container form {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
 
-  .registro-container form,
-  .login-container form {
+    .registro-container h2,
+    .login-container h2 {
+        font-size: 1.8rem;
+    }
 
-    max-width: 100%;
-
-    padding: 1.5rem;
-  }
-
-  .registro-container h2,
-  .login-container h2 {
-
-    font-size: 1.8rem;
-  }
-
-  .login-logo {
-
-    width: 200px;
-  }
+    .login-logo {
+        width: 200px;
+    }
 }
 
 /* PORTÁTILES PEQUEÑOS */
-
 @media (max-height: 850px) {
+    .login-logo {
+        width: 180px;
+    }
 
-  .login-logo {
+    .registro-container h2,
+    .login-container h2 {
+        margin-bottom: 1rem;
+    }
 
-    width: 180px;
-  }
-
-  .registro-container h2,
-  .login-container h2 {
-
-    margin-bottom: 1rem;
-  }
-
-  .registro-container form,
-  .login-container form {
-
-    padding: 1.5rem;
-  }
+    .registro-container form,
+    .login-container form {
+        padding: 1.5rem;
+    }
 }
