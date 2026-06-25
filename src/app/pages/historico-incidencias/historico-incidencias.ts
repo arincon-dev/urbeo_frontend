@@ -12,6 +12,7 @@ import { forkJoin } from 'rxjs';
   standalone: true,
   imports: [CommonModule]
 })
+
 export class HistoricoIncidenciasComponent implements OnInit {
 
   incidencias: any[] = [];

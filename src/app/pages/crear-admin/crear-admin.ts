@@ -5,12 +5,14 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { API_INICIO_URL } from '../../core/constants/api.constants';
+
 @Component({
   selector: 'app-crear-admin',
   templateUrl: './crear-admin.html',
   styleUrl: './crear-admin.css',
   imports: [CommonModule, FormsModule]
 })
+
 export class CrearAdminComponent {
   private readonly letrasDni = 'TRWAGMYFPDXBNJZSQVHLCKE';
 

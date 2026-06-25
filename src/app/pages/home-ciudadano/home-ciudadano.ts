@@ -2,7 +2,6 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
-// CommonModule es necesario para usar *ngIf y *ngFor en el HTML
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RegistroIncidenciaService } from '../../services/registro.incidencia.service';
 import { CategoriaDTO, EstadoDTO } from '../../models/incidencia.models';
