@@ -13,6 +13,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 // Permite navegar entre páginas de la aplicación
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 
 @Component({
     // Nombre con el que se utilizará este componente en HTML
@@ -77,7 +78,7 @@ export class LoginComponent {
             correo: string;
             esAdmin?: boolean;
         }>(
-            'http://localhost:8080/inicio/iniciar-sesion',
+            `${API_INICIO_URL}/iniciar-sesion`,
             payload
         ).subscribe({
 

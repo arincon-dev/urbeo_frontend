@@ -41,7 +41,7 @@ test.describe('Login E2E', () => {
 
     // Interacción de usuario: rellena campos y envía formulario.
     await page.getByLabel(/Correo electr[oó]nico/i).fill('usuario@correo.com');
-    await page.getByLabel('Password').fill('123456');
+    await page.getByLabel(/Contrase(?:ñ|n)a/i).fill('123456');
     await page.getByRole('button', { name: 'Entrar' }).click();
 
     // Validamos cambio de ruta tras login correcto.
@@ -86,7 +86,7 @@ test.describe('Login E2E', () => {
 
     // Interacción de usuario con credenciales incorrectas.
     await page.getByLabel(/Correo electr[oó]nico/i).fill('jose@gmail.com');
-    await page.getByLabel('Password').fill('1234556');
+    await page.getByLabel(/Contrase(?:ñ|n)a/i).fill('1234556');
     await page.getByRole('button', { name: 'Entrar' }).click();
 
     // Comprobamos que la API realmente falló.

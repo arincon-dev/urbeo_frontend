@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
+import { API_INICIO_URL } from '../core/constants/api.constants';
 
 // Respuesta esperada del endpoint que devuelve la pregunta de seguridad.
 interface PreguntaSeguridadResponse {
@@ -21,7 +22,7 @@ interface RecuperarPasswordPayload {
 export class RecuperarPasswordService {
 
   // Base común para mantener centralizada la URL de endpoints de inicio.
-  private readonly apiBaseUrl = 'http://localhost:8080/inicio';
+  private readonly apiBaseUrl = API_INICIO_URL;
 
   constructor(private readonly http: HttpClient) {}
 

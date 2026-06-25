@@ -19,6 +19,16 @@
     </div>
 </div>
 
+@if (mostrarModalBorrar) {
+    <app-confirmar-modal 
+        [titulo]="tituloModal"
+        [mensaje]="mensajeModal"
+        [textoConfirmar]="textoBotonModal"
+        [esAlerta]="modalEsAlerta"
+        (alResponder)="manejarRespuestaModal($event)">
+    </app-confirmar-modal>
+}
+
 <!-- Contenedor principal de la pagina ver usuarios -->
 <div class="ver-usuarios-container">
 

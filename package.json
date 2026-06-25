@@ -7,6 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "e2e": "playwright test",
+    "e2e:headed": "playwright test --headed",
     "serve:ssr:urbeo-frontend": "node dist/urbeo-frontend/server/server.mjs"
   },
   "private": true,

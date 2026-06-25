@@ -4,6 +4,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 
 @Component({
   selector: 'app-perfil-admin',
@@ -131,7 +132,7 @@ export class PerfilAdminComponent implements OnInit {
     this.errorPassword = '';
 
     this.http.patch(
-      'http://localhost:8080/inicio/modificar-password',
+      `${API_INICIO_URL}/modificar-password`,
       payload,
       { params }
     ).subscribe({
@@ -193,7 +194,7 @@ export class PerfilAdminComponent implements OnInit {
 
     this.errorEliminarCuenta = '';
 
-    this.http.delete('http://localhost:8080/inicio/eliminar-cuenta', {
+    this.http.delete(`${API_INICIO_URL}/eliminar-cuenta`, {
       params: {
         correo: this.usuario.correo,
         password: this.passwordEliminar,

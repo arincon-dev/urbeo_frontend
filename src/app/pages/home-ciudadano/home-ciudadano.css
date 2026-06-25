@@ -231,6 +231,7 @@
   border-radius: 22px;
 
   padding: 1.25rem;
+    padding-bottom: 4rem;
 
   text-align: left;
 
@@ -267,6 +268,7 @@
 
   gap: .75rem;
 }
+
 
 .incidencia-tipo {
 
@@ -428,6 +430,12 @@
 }
 .btn-visto {
 
+    position: absolute;
+
+    right: 1.25rem;
+
+    bottom: 1rem;
+
     min-width: 120px;
 
     height: 42px;
@@ -457,6 +465,8 @@
     gap: .4rem;
 
     transition: all .25s ease;
+
+    z-index: 2;
 }
 
 .btn-visto:hover {

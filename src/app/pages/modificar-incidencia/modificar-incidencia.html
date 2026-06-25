@@ -10,14 +10,16 @@
 
         <!-- Aviso incidencia en trámite -->
         <div class="aviso-tramite" *ngIf="!esAdmin && incidenciaEnTramite" role="alert">
-            <strong>Incidencia en trámite.</strong> No puedes modificar los datos mientras está siendo procesada. Solo puedes añadir un comentario.
+            <strong>Incidencia en trámite.</strong> No puedes modificar los datos mientras está siendo procesada. Solo
+            puedes añadir un comentario.
         </div>
 
         <form (ngSubmit)="guardarCambios()">
             <!-- Categoría -->
             <div class="campo">
                 <label for="categoria">Categoría de incidencia</label>
-                <select *ngIf="!esAdmin && !incidenciaEnTramite" id="categoria" [(ngModel)]="categoriaSeleccionada" name="categoria" required>
+                <select *ngIf="!esAdmin && !incidenciaEnTramite" id="categoria" [(ngModel)]="categoriaSeleccionada"
+                    name="categoria" required>
                     <option [ngValue]="null" disabled>Selecciona una categoría</option>
                     <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
                         {{ categoria.nombre }}
@@ -119,6 +121,17 @@
 
     <!-- Botón eliminar -->
     <div class="acciones" *ngIf="!cargando && !error">
-        <button *ngIf="!esAdmin && estadoActual?.idEstado === 1" class="btn-eliminar" (click)="eliminarIncidencia()">Eliminar incidencia</button>
+        <button *ngIf="!esAdmin && estadoActual?.idEstado === 1" class="btn-eliminar"
+            (click)="eliminarIncidencia()">Eliminar incidencia</button>
     </div>
 </div>
+
+@if (mostrarModalBorrar) {
+  <app-confirmar-modal 
+    [titulo]="'¿Eliminar la incidencia?'"
+    [mensaje]="'Esta acción no se puede deshacer'"
+    [textoConfirmar]="'Eliminar'"
+    [esAlerta]="false"
+    (alResponder)="manejarRespuestaModal($event)">
+  </app-confirmar-modal>
+}

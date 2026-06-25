@@ -1,18 +1,22 @@
-/*
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing'; 
+import { HomeCiudadanoComponent } from './home-ciudadano';
 
-import { HomeCiudadano } from './home-ciudadano';
-
-describe('HomeCiudadano', () => {
-  let component: HomeCiudadano;
-  let fixture: ComponentFixture<HomeCiudadano>;
+describe('HomeCiudadanoComponent', () => {
+  let component: HomeCiudadanoComponent;
+  let fixture: ComponentFixture<HomeCiudadanoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomeCiudadano],
+      imports: [
+        HomeCiudadanoComponent, 
+        HttpClientTestingModule, 
+        RouterTestingModule
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HomeCiudadano);
+    fixture = TestBed.createComponent(HomeCiudadanoComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
@@ -21,4 +25,3 @@ describe('HomeCiudadano', () => {
     expect(component).toBeTruthy();
   });
 });
-*/

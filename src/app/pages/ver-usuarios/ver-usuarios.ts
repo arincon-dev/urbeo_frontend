@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { ConfirmarModal } from '../confirmacion-modal/confirmar-modal';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 
 // Interfaz que define como es un usuario en esta lista
 interface Usuario {
@@ -21,7 +23,7 @@ interface Usuario {
   selector: 'app-ver-usuarios',
   templateUrl: './ver-usuarios.html',
   styleUrl: './ver-usuarios.css',
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, ConfirmarModal]
 })
 export class VerUsuariosComponent implements OnInit {
 
@@ -53,6 +55,13 @@ export class VerUsuariosComponent implements OnInit {
   // Controla la visibilidad del modal de confirmación de acceso.
   // Se usa para forzar revalidación antes de operaciones administrativas.
   mostrarPopupCredenciales = false;
+  //Controla la visibilidad del modal de confirmación.
+  mostrarModalBorrar = false;
+  usuarioParaBorrar: Usuario | null = null;
+  tituloModal: string = '';
+  mensajeModal: string = '';
+  textoBotonModal: string = '';
+  modalEsAlerta: boolean = false;
 
   // Estado visual para bloquear acciones repetidas mientras se carga.
   cargando = false;
@@ -64,7 +73,7 @@ export class VerUsuariosComponent implements OnInit {
     private authService: AuthService,
     private http: HttpClient,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Protegemos la ruta: solo usuarios autenticados y administradores.
@@ -124,7 +133,7 @@ export class VerUsuariosComponent implements OnInit {
     // El backend puede devolver array directo o un objeto con data.
     // Soportamos ambos formatos para evitar errores de integración.
     this.http.get<Usuario[] | { data: Usuario[] }>(
-      'http://localhost:8080/inicio/usuarios',
+      `${API_INICIO_URL}/usuarios`,
       { params, observe: 'response' }).subscribe({
         next: (response) => {
           try {
@@ -144,6 +153,7 @@ export class VerUsuariosComponent implements OnInit {
             // trabaje con un modelo consistente de Usuario.
             this.todosLosUsuarios = usuariosCrudos
               .filter((usuario) => !!usuario && typeof usuario === 'object')
+              .filter((usuario) => usuario.correo !== 'contenedor@urbeo.local')
               .map((usuario) => {
                 return {
                   id: usuario.id ?? 0,
@@ -278,8 +288,14 @@ export class VerUsuariosComponent implements OnInit {
       // Si sólo queda un administrador activo, no permitimos desactivarlo.
       // Esto evita que el sistema se quede sin ningún admin.
       if (adminsActivos.length <= 1) {
-        alert('No puedes desactivar el ultimo admin del sistema');
-        return; // Salimos del método
+        this.tituloModal = 'Acción no permitida';
+        this.mensajeModal = 'No puedes desactivar al último administrador del sistema.';
+        this.textoBotonModal = 'Entendido';
+        this.modalEsAlerta = true;
+
+        this.mostrarModalBorrar = true;
+        this.cdr.detectChanges();
+        return;
       }
     }
 
@@ -323,7 +339,7 @@ export class VerUsuariosComponent implements OnInit {
 
     // Realizamos una petición PUT al backend para actualizar el estado.
     this.http.put<void>(
-      'http://localhost:8080/inicio/cambiar-estado',
+      `${API_INICIO_URL}/cambiar-estado`,
       null, // No enviamos body, sólo parámetros
       { params, observe: 'response' }
     ).subscribe({
@@ -362,34 +378,51 @@ export class VerUsuariosComponent implements OnInit {
       return;
     }
 
-    // Confirmación explícita para evitar borrados accidentales.
-    const confirmado = confirm(`¿Estas seguro de que quieres borrar a ${usuario.nombre}?`);
+    this.usuarioParaBorrar = usuario;
 
-    if (confirmado) {
+    this.tituloModal = '¿Eliminar usuario?';
+    this.mensajeModal = `¿Estás seguro de que deseas eliminar permanentemente a ${usuario.nombre}? Esta acción no se puede deshacer.`;
+    this.textoBotonModal = 'Eliminar';
+    this.modalEsAlerta = false;
+    this.mostrarModalBorrar = true;
+    this.cdr.detectChanges();
+  }
+
+  manejarRespuestaModal(confirmado: boolean): void {
+    this.mostrarModalBorrar = false;
+    if (this.modalEsAlerta) {
+      this.usuarioParaBorrar = null;
+      return;
+    }
+
+    if (confirmado && this.usuarioParaBorrar) {
       const params: { [key: string]: string } = {
         correo: this.adminActualCorreo,
         password: this.adminActualPassword.trim(),
-        idUsuario: String(usuario.id)
+        idUsuario: String(this.usuarioParaBorrar.id)
       };
 
-      this.http.delete<void>(
-        'http://localhost:8080/inicio/eliminar-cuenta',
-        { params, observe: 'response' }
-      ).subscribe({
-        next: () => {
-          // Solo removemos de UI cuando backend confirma éxito.
-          this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== usuario.id);
-          this.aplicarFiltros();
-          this.cdr.detectChanges();
-        },
-        error: (err: HttpErrorResponse) => {
-          this.errorCarga =
-            err?.error?.message ||
-            err?.error?.detail ||
-            'No se pudo borrar el usuario.';
-          this.cdr.detectChanges();
-        }
-      });
+      this.http.delete<void>(`${API_INICIO_URL}/eliminar-cuenta`, { params, observe: 'response' })
+        .subscribe({
+          next: () => {
+            this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== this.usuarioParaBorrar?.id);
+            this.usuarioParaBorrar = null;
+            this.aplicarFiltros();
+            this.cdr.detectChanges();
+          },
+          error: (err: HttpErrorResponse) => {
+            const mensajeError = err?.error?.message || err?.error?.detail || 'No se pudo borrar el usuario.';
+            this.errorCarga = mensajeError;
+            this.tituloModal = 'Error al eliminar';
+            this.mensajeModal = mensajeError; 
+            this.textoBotonModal = 'Entendido';
+            this.modalEsAlerta = true;       
+            this.mostrarModalBorrar = true;
+            this.cdr.detectChanges();
+          }
+        });
+    } else {
+      this.usuarioParaBorrar = null;
     }
   }
 
