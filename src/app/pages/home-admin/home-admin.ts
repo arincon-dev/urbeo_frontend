@@ -28,6 +28,7 @@ interface Incidencia {
     // FormsModule es necesario para [(ngModel)]
     imports: [CommonModule, FormsModule]
 })
+
 export class HomeAdminComponent implements OnInit {
 
     // Lista completa de incidencias del municipio

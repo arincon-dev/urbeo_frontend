@@ -87,37 +87,7 @@ export class MapaIncidenciasComponent implements AfterViewInit {
           setTimeout(() => this.map.invalidateSize(), 100);
         });
     });
-  }
-
-  /*initMap() {
-    this.map = L.map('map').setView([37.1773, -3.5986], 13);
-
-    const iconDefault = L.icon({
-      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41]
-    });
-    L.Marker.prototype.options.icon = iconDefault;
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(this.map);
-
-    this.markersLayer = L.layerGroup().addTo(this.map);
-
-    this.map.on('click', (e: any) => {
-      this.nuevaLat = e.latlng.lat;
-      this.nuevaLng = e.latlng.lng;
-      this.modalVisible = true;
-      this.cdr.detectChanges();   
-    });
-  }*/
-
-    
+  } 
 
   cargarIncidencias() {
     this.markersLayer.clearLayers();
