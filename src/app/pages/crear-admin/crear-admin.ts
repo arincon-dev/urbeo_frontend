@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 @Component({
   selector: 'app-crear-admin',
   templateUrl: './crear-admin.html',
@@ -144,7 +145,7 @@ export class CrearAdminComponent {
     this.cargando = true;
 
     this.http.post(
-      'http://localhost:8080/inicio/crear-admin',
+      `${API_INICIO_URL}/crear-admin`,
       body,
       { headers }
     ).subscribe({

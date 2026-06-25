@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 
 // Interfaz que define como es un usuario en el perfil
 // Por ahora los datos son de prueba, mas adelante vendran del backend
@@ -118,7 +119,7 @@ export class PerfilCiudadanoComponent implements OnInit {
     };
 
     this.http.patch(
-      'http://localhost:8080/inicio/modificar-password',
+      `${API_INICIO_URL}/modificar-password`,
       payload,
       { params }
     ).subscribe({
@@ -186,7 +187,7 @@ export class PerfilCiudadanoComponent implements OnInit {
 
     this.error = '';
 
-    this.http.delete('http://localhost:8080/inicio/eliminar-cuenta', {
+    this.http.delete(`${API_INICIO_URL}/eliminar-cuenta`, {
       params: {
         correo: this.usuario.correo,
         password: this.password,

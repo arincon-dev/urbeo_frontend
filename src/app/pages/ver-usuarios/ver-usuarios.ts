@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ConfirmarModal } from '../confirmacion-modal/confirmar-modal';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 
 // Interfaz que define como es un usuario en esta lista
 interface Usuario {
@@ -132,7 +133,7 @@ export class VerUsuariosComponent implements OnInit {
     // El backend puede devolver array directo o un objeto con data.
     // Soportamos ambos formatos para evitar errores de integración.
     this.http.get<Usuario[] | { data: Usuario[] }>(
-      'http://localhost:8080/inicio/usuarios',
+      `${API_INICIO_URL}/usuarios`,
       { params, observe: 'response' }).subscribe({
         next: (response) => {
           try {
@@ -338,7 +339,7 @@ export class VerUsuariosComponent implements OnInit {
 
     // Realizamos una petición PUT al backend para actualizar el estado.
     this.http.put<void>(
-      'http://localhost:8080/inicio/cambiar-estado',
+      `${API_INICIO_URL}/cambiar-estado`,
       null, // No enviamos body, sólo parámetros
       { params, observe: 'response' }
     ).subscribe({
@@ -401,7 +402,7 @@ export class VerUsuariosComponent implements OnInit {
         idUsuario: String(this.usuarioParaBorrar.id)
       };
 
-      this.http.delete<void>('http://localhost:8080/inicio/eliminar-cuenta', { params, observe: 'response' })
+      this.http.delete<void>(`${API_INICIO_URL}/eliminar-cuenta`, { params, observe: 'response' })
         .subscribe({
           next: () => {
             this.todosLosUsuarios = this.todosLosUsuarios.filter(u => u.id !== this.usuarioParaBorrar?.id);

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { API_INICIO_URL } from '../../core/constants/api.constants';
 
 @Component({
     selector: 'app-registro',
@@ -82,7 +83,7 @@ export class RegistroComponent {
             preguntaSeguridad,
             respuestaSeguridad
         };
-        this.http.post("http://localhost:8080/inicio/registro", payload).subscribe({
+        this.http.post(`${API_INICIO_URL}/registro`, payload).subscribe({
             next: () => {
                 this.cargando = false;
                 this.router.navigate(['/login']);

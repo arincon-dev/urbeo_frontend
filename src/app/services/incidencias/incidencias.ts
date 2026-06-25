@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Incidencia } from '../../models/incidencia.models'
+import { API_BASE_URL } from '../../core/constants/api.constants';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ import { Incidencia } from '../../models/incidencia.models'
 
 export class IncidenciasService {
 
-  private apiUrl = 'http://localhost:8080/api/incidencias';
+  private apiUrl = `${API_BASE_URL}/api/incidencias`;
 
   constructor(private http: HttpClient) { }
 
