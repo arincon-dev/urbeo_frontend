@@ -559,3 +559,42 @@
         margin: .5rem auto;
     }
 }
+
+.credenciales-modal input,
+.filtro-texto input {
+
+    width: 100% !important;
+    height: 40px !important;
+
+    padding: 0 14px !important;
+
+    border: 1px solid #d8dcef !important;
+    border-radius: 12px !important;
+
+    background: #f8f9fc !important;
+
+    font-size: 14px !important;
+
+    box-sizing: border-box;
+
+    transition: .25s;
+}
+
+.credenciales-modal input:focus,
+.filtro-texto input:focus {
+
+    outline: none;
+
+    border-color: #6D4CFF !important;
+
+    background: white;
+
+    box-shadow: 0 0 0 4px rgba(109,76,255,.15);
+}
+
+.credenciales-modal input::placeholder,
+.filtro-texto input::placeholder {
+
+    color: #9ca3af;
+
+}
