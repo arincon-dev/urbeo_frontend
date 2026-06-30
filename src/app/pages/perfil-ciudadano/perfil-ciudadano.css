@@ -1,0 +1,250 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.perfil-container {
+    width: min(96%, 1100px);
+    min-height: calc(100vh - 2rem);
+    margin: 1rem auto;
+    padding: clamp(2rem, 3vw, 3rem);
+    background: rgba(255, 255, 255, .97);
+    border-radius: 36px;
+    box-shadow:
+        0 25px 80px rgba(109, 76, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .9);
+    backdrop-filter: blur(12px);
+}
+
+/* Header */
+.perfil-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.perfil-header h1 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: var(--color-texto);
+}
+
+/* Avatar */
+.avatar-usuario {
+    width: clamp(70px, 8vw, 90px);
+    height: clamp(70px, 8vw, 90px);
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 700;
+    color: white;
+    background: var(--color-gradiente);
+    box-shadow:
+        0 10px 25px rgba(124, 58, 237, .25);
+}
+
+/* Datos usuario */
+.datos-usuario {
+    background: white;
+    padding: clamp(1.25rem, 2vw, 2rem);
+    border-radius: 24px;
+    box-shadow:
+        0 8px 30px rgba(109, 76, 255, .08);
+    margin-bottom: 2rem;
+}
+
+/* Acciones */
+.acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Base botones */
+.acciones button {
+    min-height: 56px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+/* Modificar contraseña */
+.btn-modificar {
+    border: none;
+    color: white;
+    background: var(--color-gradiente);
+    box-shadow:
+        0 8px 20px rgba(124, 58, 237, .25);
+}
+
+.btn-modificar:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 28px rgba(124, 58, 237, .35);
+}
+
+/* Home */
+.btn-home {
+    background: white;
+    color: var(--color-primario);
+    border: 2px solid #dcd2ff;
+}
+
+.btn-home:hover {
+    background: #f8f6ff;
+    transform: translateY(-2px);
+}
+
+/* Cerrar sesión */
+.btn-cerrar-sesion {
+    background: white;
+    color: #f59e0b;
+    border: 2px solid #f59e0b;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #fffbeb;
+    transform: translateY(-2px);
+}
+
+/* Eliminar */
+.btn-eliminar {
+    background: white;
+    color: var(--color-denegada);
+    border: 2px solid var(--color-denegada);
+}
+
+.btn-eliminar:hover {
+    background: #fef2f2;
+    transform: translateY(-2px);
+}
+
+/* TABLETS */
+@media (max-width: 1024px) {
+    .perfil-container {
+        width: 95%;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .perfil-container {
+        width: calc(100% - 1rem);
+        min-height: calc(100vh - 1rem);
+        margin: .5rem;
+        padding: 1.5rem;
+    }
+
+    .perfil-header h1 {
+        font-size: 2rem;
+    }
+
+    .datos-usuario {
+        padding: 1.25rem;
+    }
+}
+
+/* PORTÁTILES PEQUEÑOS */
+@media (max-height: 850px) {
+    .perfil-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .datos-usuario {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ===========================
+   MODAL CAMBIAR CONTRASEÑA
+=========================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-contenido {
+    width: min(92vw, 620px);
+    background: white;
+    padding: 2rem;
+    border-radius: 28px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, .18);
+}
+
+.modal-contenido h2 {
+    margin-bottom: 1.5rem;
+    color: var(--color-texto);
+    font-weight: 800;
+}
+
+.modal-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Guardar */
+.modal-botones button[type="submit"] {
+    min-width: 170px;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 700;
+    background: var(--color-gradiente);
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.modal-botones button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 25px rgba(124, 58, 237, .25);
+}
+
+/* Cancelar */
+.modal-botones button[type="button"] {
+    min-width: 140px;
+    height: 52px;
+    border-radius: 14px;
+    border: 2px solid #dcd2ff;
+    background: white;
+    color: var(--color-primario);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.modal-botones button[type="button"]:hover {
+    background: #f8f6ff;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-contenido {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .modal-botones {
+        flex-direction: column;
+    }
+
+    .modal-botones button {
+        width: 100%;
+    }
+}

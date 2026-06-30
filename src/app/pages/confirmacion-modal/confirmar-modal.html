@@ -1,0 +1,20 @@
+<div class="modal-overlay" (click)="responder(false)">
+  <div class="modal-contenido" (click)="$event.stopPropagation()">
+
+    <h2>{{ titulo }}</h2>
+    <p class="modal-mensaje">{{ mensaje }}</p>
+
+    <div class="modal-botones">
+      <button type="button" class="btn-accion-confirmar" (click)="responder(true)">
+        {{ textoConfirmar }}
+      </button>
+
+      @if (!esAlerta){
+      <button type="button" class="btn-accion-cancelar" (click)="responder(false)">
+        Cancelar
+      </button>
+      }
+    </div>
+
+  </div>
+</div>

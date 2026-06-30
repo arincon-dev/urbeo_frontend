@@ -1,0 +1,130 @@
+<!-- Contenedor principal de la pagina de perfil admin -->
+<div class="perfil-admin-container">
+
+  <header class="perfil-admin-header">
+
+    <img src="/logo-banner.png" alt="Urbeo" class="logo-header" />
+
+    <div>
+      <h1>Administrador</h1>
+      <p>Gestión de incidencias y usuarios</p>
+    </div>
+
+  </header>
+
+  <!-- Datos del admin, no editables -->
+  <section class="datos-admin">
+
+    <div class="campo">
+      <label>Nombre</label>
+      <input type="text" [value]="usuario.nombre" disabled />
+    </div>
+
+    <div class="campo">
+      <label>Correo</label>
+      <input type="text" [value]="usuario.correo" disabled />
+    </div>
+
+  </section>
+
+  <!-- Botones de accion -->
+  <section class="acciones">
+
+    <button class="btn-modificar" (click)="abrirModalPassword()">
+      Modificar contraseña
+    </button>
+
+    <button class="btn-crear-admin" (click)="irCrearAdmin()">
+      Crear nuevo admin
+    </button>
+
+    <button class="btn-ver-usuarios" (click)="irVerUsuarios()">
+      Ver todos los usuarios
+    </button>
+
+    <button class="btn-home" (click)="irHome()">
+      Volver al home
+    </button>
+
+    <button class="btn-eliminar" (click)="abrirModalEliminarCuenta()">
+      Eliminar cuenta
+    </button>
+
+    <button class="btn-cerrar-sesion" (click)="cerrarSesion()">
+      Cerrar sesion
+    </button>
+
+  </section>
+
+</div>
+
+<!-- MODAL ELIMINAR CUENTA -->
+<div class="modal-overlay" *ngIf="mostrarModalEliminarCuenta">
+
+  <div class="modal-contenido">
+
+    <h2>Eliminar cuenta</h2>
+    <p>Esta accion no se puede deshacer.</p>
+
+    <form (ngSubmit)="eliminarCuenta()">
+
+      <div class="campo">
+        <label for="correoEliminar">Correo electronico</label>
+        <input id="correoEliminar" type="text" [value]="usuario.correo || 'No identificado'" readonly />
+      </div>
+
+      <div class="campo">
+        <label for="passwordEliminar">Contraseña</label>
+        <input id="passwordEliminar" type="password" [(ngModel)]="passwordEliminar" name="passwordEliminar" required />
+      </div>
+
+      <p class="error" *ngIf="errorEliminarCuenta">{{ errorEliminarCuenta }}</p>
+
+      <div class="modal-botones">
+        <button type="submit" [disabled]="!usuario.correo">Eliminar cuenta</button>
+        <button type="button" (click)="cerrarModalEliminarCuenta()">Cancelar</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- MODAL CAMBIAR CONTRASENA -->
+<div class="modal-overlay" *ngIf="mostrarModalPassword">
+
+  <div class="modal-contenido">
+
+    <h2>Cambiar contraseña</h2>
+
+    <form (ngSubmit)="guardarNuevaPassword()">
+
+      <div class="campo">
+        <label for="passwordActual">Contraseña actual</label>
+        <input id="passwordActual" type="password" [(ngModel)]="passwordActual" name="passwordActual" required />
+      </div>
+
+      <div class="campo">
+        <label for="passwordNueva">Nueva contraseña</label>
+        <input id="passwordNueva" type="password" [(ngModel)]="passwordNueva" name="passwordNueva" required />
+      </div>
+
+      <div class="campo">
+        <label for="passwordConfirmar">Confirmar nueva contraseña</label>
+        <input id="passwordConfirmar" type="password" [(ngModel)]="passwordConfirmar" name="passwordConfirmar"
+          required />
+      </div>
+
+      <p class="error" *ngIf="errorPassword">{{ errorPassword }}</p>
+
+      <div class="modal-botones">
+        <button type="submit">Guardar</button>
+        <button type="button" (click)="cerrarModalPassword()">Cancelar</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

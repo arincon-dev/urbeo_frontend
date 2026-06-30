@@ -1,0 +1,353 @@
+/* Variables globales de la aplicación */
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+
+  /* Colores principales */
+  --color-primario: #6d4cff;
+  --color-primario-hover: #5b3df2;
+  --color-secundario: #22c7ff;
+
+  --color-gradiente:
+    linear-gradient(
+      135deg,
+      #7c3aed 0%,
+      #6366f1 50%,
+      #22c7ff 100%
+    );
+
+  /* Texto */
+  --color-texto: #24324b;
+  --color-texto-suave: #64748b;
+
+  /* Fondos */
+  --color-fondo: #f5f6ff;
+  --color-blanco: #ffffff;
+
+  /* Estados */
+  --color-pendiente: #9ca3af;
+  --color-en-tramite: #f59e0b;
+  --color-solucionada: #10b981;
+  --color-denegada: #ef4444;
+
+  /* Bordes */
+  --color-borde: #ebe8ff;
+
+  /* Sombras */
+  --sombra-suave:
+    0 8px 30px rgba(109, 76, 255, 0.08);
+
+  --sombra-card:
+    0 20px 60px rgba(109, 76, 255, 0.12);
+
+  --sombra-modal:
+    0 20px 60px rgba(0, 0, 0, 0.15);
+
+  /* Radios */
+  --radio-borde: 12px;
+  --radio-borde-grande: 24px;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fondo global */
+body {
+  font-family: 'Segoe UI', sans-serif;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124,58,237,.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(34,199,255,.10),
+      transparent 35%
+    ),
+    #f5f6ff;
+
+  color: var(--color-texto);
+
+  line-height: 1.5;
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  position: relative;
+}
+
+/* Círculos decorativos */
+body::before {
+  content: "";
+
+  position: fixed;
+
+  top: -250px;
+  left: -250px;
+
+  width: 550px;
+  height: 550px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124,58,237,.12),
+      transparent 70%
+    );
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+
+  position: fixed;
+
+  right: -250px;
+  bottom: -250px;
+
+  width: 550px;
+  height: 550px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(34,199,255,.10),
+      transparent 70%
+    );
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+/* Estados */
+.estado-pendiente {
+  color: var(--color-pendiente);
+  font-weight: 600;
+}
+
+.estado-en-tramite {
+  color: var(--color-en-tramite);
+  font-weight: 600;
+}
+
+.estado-solucionada {
+  color: var(--color-solucionada);
+  font-weight: 600;
+}
+
+.estado-denegada {
+  color: var(--color-denegada);
+  font-weight: 600;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background-color: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background-color: var(--color-blanco);
+
+  border-radius: var(--radio-borde-grande);
+
+  padding: 2rem;
+
+  width: 90%;
+  max-width: 500px;
+
+  box-shadow: var(--sombra-modal);
+}
+
+.modal-contenido h2 {
+  margin-bottom: 1.5rem;
+
+  color: var(--color-texto);
+
+  font-size: 1.3rem;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+
+  margin-top: 1.5rem;
+}
+
+/* Formularios */
+.campo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.4rem;
+
+  margin-bottom: 1.2rem;
+}
+
+.campo label {
+  font-size: 0.875rem;
+
+  font-weight: 600;
+
+  color: var(--color-texto-suave);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+
+  min-height: 52px;
+
+  padding: 0 1rem;
+
+  border: 2px solid #ececff;
+
+  border-radius: 14px;
+
+  font-size: 1rem;
+
+  color: var(--color-texto);
+
+  background: white;
+
+  transition: all .25s ease;
+}
+
+.campo textarea {
+  min-height: 120px;
+
+  padding-top: 1rem;
+
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+
+  outline: none;
+
+  border-color: var(--color-primario);
+
+  box-shadow:
+    0 0 0 4px rgba(124,58,237,.10);
+}
+
+.campo input:disabled {
+  background-color: #f1f5f9;
+
+  cursor: not-allowed;
+}
+
+/* Errores */
+.error {
+  color: var(--color-denegada);
+
+  font-size: 0.875rem;
+
+  margin-top: 0.25rem;
+}
+
+/* ===================================
+   COMPONENTES GLOBALES URBEO
+=================================== */
+
+.card-urbeo {
+
+  background: rgba(255,255,255,.92);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 20px 60px rgba(109,76,255,.12);
+
+  border: 1px solid rgba(255,255,255,.8);
+
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+
+  background: var(--color-gradiente);
+
+  color: white;
+
+  border: none;
+
+  border-radius: 14px;
+
+  padding: 14px 24px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .25s ease;
+}
+
+.btn-primary:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(124,58,237,.25);
+}
+
+.btn-secondary {
+
+  background: white;
+
+  color: var(--color-primario);
+
+  border: 2px solid #ddd6fe;
+
+  border-radius: 14px;
+
+  padding: 14px 24px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .25s ease;
+}
+
+.btn-secondary:hover {
+
+  background: #f8f6ff;
+
+  transform: translateY(-2px);
+}

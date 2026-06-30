@@ -1,0 +1,194 @@
+<!-- MODAL CREDENCIALES -->
+<div class="credenciales-overlay" *ngIf="mostrarPopupCredenciales">
+    <div class="credenciales-modal">
+        <h2>Confirmar acceso</h2>
+        <p>Introduce tu contraseña para cargar la lista de usuarios.</p>
+
+        <form (ngSubmit)="confirmarCredenciales()">
+            <input
+                id="passwordAdminInput"
+                name="passwordAdmin"
+                type="password"
+                [(ngModel)]="adminActualPassword"
+                placeholder="Contraseña de administrador" />
+
+            <button type="submit" [disabled]="cargando">
+                {{ cargando ? 'Cargando...' : 'Entrar' }}
+            </button>
+        </form>
+    </div>
+</div>
+
+@if (mostrarModalBorrar) {
+    <app-confirmar-modal 
+        [titulo]="tituloModal"
+        [mensaje]="mensajeModal"
+        [textoConfirmar]="textoBotonModal"
+        [esAlerta]="modalEsAlerta"
+        (alResponder)="manejarRespuestaModal($event)">
+    </app-confirmar-modal>
+}
+
+<!-- Contenedor principal de la pagina ver usuarios -->
+<div class="ver-usuarios-container">
+
+    <header class="ver-usuarios-header">
+
+        <img src="/logo-banner.png" alt="Urbeo" class="logo-header" />
+
+        <div>
+            <h1>Gestión de Usuarios</h1>
+            <p>Administración de ciudadanos y administradores</p>
+        </div>
+
+    </header>
+
+    <p class="error" *ngIf="errorCarga">{{ errorCarga }}</p>
+
+    <div *ngIf="!mostrarPopupCredenciales">
+
+        <!-- Filtros de busqueda -->
+        <div class="filtros">
+
+            <div class="filtro-tipo">
+                <button
+                    type="button"
+                    [class.activo]="filtroTipo === 'ciudadano'"
+                    (click)="cambiarTipo('ciudadano')">
+                    Ciudadanos
+                </button>
+
+                <button
+                    type="button"
+                    [class.activo]="filtroTipo === 'admin'"
+                    (click)="cambiarTipo('admin')">
+                    Admins
+                </button>
+            </div>
+
+            <div class="filtro-texto">
+
+                <label for="filtroDniInput">Filtrar por DNI</label>
+
+                <input
+                    id="filtroDniInput"
+                    name="filtroDni"
+                    type="text"
+                    [ngModel]="filtroDni"
+                    (ngModelChange)="onFiltroInput('dni', $event)"
+                    placeholder="Buscar por DNI" />
+
+                <label for="filtroNombreInput">Filtrar por nombre</label>
+
+                <input
+                    id="filtroNombreInput"
+                    name="filtroNombre"
+                    type="text"
+                    [ngModel]="filtroNombre"
+                    (ngModelChange)="onFiltroInput('nombre', $event)"
+                    placeholder="Buscar por nombre" />
+
+            </div>
+
+        </div>
+
+        <p *ngIf="usuariosPaginados.length === 0">
+            No se encontraron usuarios.
+        </p>
+
+        <div class="lista-usuarios">
+
+            <div
+                class="tarjeta-usuario"
+                *ngFor="let usuario of usuariosPaginados">
+
+                <div class="usuario-info">
+
+                    <span class="usuario-nombre">
+                        {{ usuario.nombre }}
+                    </span>
+
+                    <span class="usuario-dni">
+                        {{ usuario.dni }}
+                    </span>
+
+                    <span class="usuario-correo">
+                        {{ usuario.correo }}
+                    </span>
+
+                </div>
+
+                <div class="usuario-acciones">
+
+                    <span
+                        class="estado-badge"
+                        [class.activo]="usuario.estadoCuenta">
+
+                        {{ usuario.estadoCuenta ? 'Activo' : 'Inactivo' }}
+
+                    </span>
+
+                    <button
+                        type="button"
+                        class="btn-toggle"
+                        (click)="toggleEstado(usuario)">
+
+                        {{ usuario.estadoCuenta ? 'Desactivar' : 'Activar' }}
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-borrar"
+                        (click)="borrarUsuario(usuario)">
+
+                        Borrar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="paginacion"
+            *ngIf="totalPaginas > 1">
+
+            <button
+                type="button"
+                (click)="cambiarPagina(paginaActual - 1)"
+                [disabled]="paginaActual === 1">
+
+                Anterior
+
+            </button>
+
+            <span>
+                {{ paginaActual }} / {{ totalPaginas }}
+            </span>
+
+            <button
+                type="button"
+                (click)="cambiarPagina(paginaActual + 1)"
+                [disabled]="paginaActual === totalPaginas">
+
+                Siguiente
+
+            </button>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-home"
+            (click)="irHome()">
+
+            Volver al home
+
+        </button>
+
+    </div>
+
+</div>

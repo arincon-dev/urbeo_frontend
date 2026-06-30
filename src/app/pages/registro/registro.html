@@ -1,0 +1,76 @@
+<!-- Contenedor principal de la página de registro -->
+<div class="registro-container">
+    <img src="/logo-banner.png" alt="Urbeo" class="registro-logo" />
+
+    <h2>Crear cuenta</h2>
+
+    <!-- El formulario llama a registrar() cuando se envía -->
+    <!-- (ngSubmit) es la forma de Angular de escuchar el evento submit -->
+    <form (ngSubmit)="registrar()">
+
+        <!-- Campo DNI -->
+        <div class="campo">
+            <label for="dni">DNI</label>
+            <!-- [(ngModel)] enlaza el input con la variable dni del componente -->
+            <!-- Esto se llama "two-way binding": si cambia el input, cambia la variable y viceversa -->
+            <input id="dni" type="text" [(ngModel)]="dni" name="dni" required />
+        </div>
+
+        <!-- Campo nombre -->
+        <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" [(ngModel)]="nombre" name="nombre" required />
+        </div>
+        <div class="campo">
+            <label for="primerApellido">Primer apellido</label>
+            <input id="primerApellido" type="text" [(ngModel)]="primerApellido" name="primerApellido" required />
+        </div>
+        <div class="campo">
+            <label for="segundoApellido">Segundo apellido</label>
+            <input id="segundoApellido" type="text" [(ngModel)]="segundoApellido" name="segundoApellido" />
+        </div>
+
+        <!-- Campo correo -->
+        <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" [(ngModel)]="correo" name="correo" required />
+        </div>
+
+        <!-- Campo contraseña -->
+        <div class="campo">
+            <label for="password">Contraseña</label>
+            <input id="password" type="password" [(ngModel)]="password" name="password" required />
+        </div>
+
+        <div class="campo">
+            <label for="repetirPassword">Confirmar contraseña</label>
+            <input id="repetirPassword" type="password" [(ngModel)]="repetirPassword" name="repetirPassword" required />
+        </div>
+
+        <div class="campo">
+            <label for="preguntaSeguridad">Pregunta de seguridad</label>
+            <input id="preguntaSeguridad" type="text" [(ngModel)]="preguntaSeguridad" name="preguntaSeguridad"
+                required />
+        </div>
+
+        <div class="campo">
+            <label for="respuestaSeguridad">Respuesta de seguridad</label>
+            <input id="respuestaSeguridad" type="text" [(ngModel)]="respuestaSeguridad" name="respuestaSeguridad"
+                required />
+        </div>
+
+        @if (error) {
+        <p class="mensaje-error">{{ error }}</p>
+        }
+
+        <!-- Botón de envío del formulario -->
+        <button type="submit" [disabled]="cargando">
+            {{ cargando ? 'Creando cuenta...' : 'Crear cuenta' }}
+        </button>
+
+    </form>
+
+    <!-- Botón para volver al inicio, fuera del formulario -->
+    <button (click)="volverInicio()">Volver al inicio</button>
+
+</div>

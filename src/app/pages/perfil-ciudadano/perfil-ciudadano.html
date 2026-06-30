@@ -1,0 +1,146 @@
+<div class="perfil-container">
+
+    <header class="perfil-header">
+        <div class="avatar-usuario">
+            {{ usuario.nombre.charAt(0) || 'U' }}
+        </div>
+        <h1>Mi perfil</h1>
+    </header>
+
+    <!-- Seccion datos del usuario -->
+    <!-- Datos estaticos, se cambia en el bacjend  -->
+    <section class="datos-usuario">
+
+        <!-- DNI: Solo lectura, no editable -->
+        <div class="campo">
+            <label>DNI</label>
+            <!-- DISABLED Para que no se pueda editar -->
+            <input type="text" [value]="usuario.dni" disabled />
+        </div>
+
+        <!-- Nombre: Solo lectura, no editable -->
+        <div class="campo">
+            <label>Nombre</label>
+            <!-- DISABLED Para que no se pueda editar -->
+            <input type="text" [value]="usuario.nombre" disabled />
+        </div>
+
+        <!-- Correo electrónico: Solo lectura, no editable -->
+        <div class="campo">
+            <label>Correo electrónico</label>
+            <input type="text" [value]="usuario.correo" disabled />
+        </div>
+
+    </section>
+    <!-- Seccion botones de accion  -->
+    <section class="acciones">
+
+        <!-- Boton para modificar contraseña -->
+        <button class="btn-modificar" (click)="abrirModalPassword()">
+            Modificar contraseña
+        </button>
+
+        <!-- Cierra sesion y vuelves a inicio -->
+        <button class="btn-cerrar-sesion" (click)="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+        <!-- Boton para ir a la pagina de inicio -->
+        <button class="btn-home" (click)="irHome()">
+            Ir a Home
+        </button>
+
+        <!-- -->
+
+        <button class="btn-eliminar" (click)="abrirModalEliminarCuenta()">
+            Eliminar cuenta
+        </button>
+
+    </section>
+
+</div>
+
+<!-- Modal para eliminar cuenta -->
+@if (mostrarModalEliminarCuenta) {
+<div class="modal-overlay">
+
+    <div class="modal-contenido">
+
+        <h2>Eliminar cuenta</h2>
+        <p>Esta acción no se puede deshacer.</p>
+
+        <form (ngSubmit)="eliminarCuenta()">
+
+            <div class="campo">
+                <label for="correoEliminar">Correo electrónico</label>
+                <input id="correoEliminar" type="text" [value]="usuario.correo || 'No identificado'" readonly />
+            </div>
+
+            <div class="campo">
+                <label for="passwordEliminar">Contraseña</label>
+                <input id="passwordEliminar" type="password" [(ngModel)]="password" name="password" required />
+            </div>
+
+            @if (error) {
+            <p class="error">{{ error }}</p>
+            }
+
+            <div class="modal-botones">
+                <button type="submit" [disabled]="!usuario.correo">Eliminar cuenta</button>
+                <button type="button" (click)="cerrarModalEliminarCuenta()">Cancelar</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+}
+
+<!-- Modal para modificar contraseña -->
+<div class="modal-overlay" *ngIf="mostrarModalPassword">
+
+    <!-- El contenido del modal -->
+    <div class="modal-contenido">
+
+        <h2>Cambiar contraseña</h2>
+
+        <!-- Formulario del modal -->
+        <form (ngSubmit)="guardarNuevaPassword()">
+
+            <div class="campo">
+                <label for="correoUsuario">Correo electrónico</label>
+                <input id="correoUsuario" type="text" [value]="usuario.correo || 'No identificado'" readonly />
+            </div>
+
+            <div class="campo">
+                <label for="passwordActual">Contraseña actual</label>
+                <input id="passwordActual" type="password" [(ngModel)]="passwordActual" name="passwordActual"
+                    required />
+            </div>
+
+            <div class="campo">
+                <label for="passwordNueva">Nueva contraseña</label>
+                <input id="passwordNueva" type="password" [(ngModel)]="passwordNueva" name="passwordNueva" required />
+            </div>
+
+            <div class="campo">
+                <label for="passwordConfirmar">Confirmar nueva contraseña</label>
+                <input id="passwordConfirmar" type="password" [(ngModel)]="passwordConfirmar" name="passwordConfirmar"
+                    required />
+            </div>
+
+            <!-- Mensaje de error que se muestra si las passwords no coinciden -->
+            <p class="error" *ngIf="errorPassword">{{ errorPassword }}</p>
+
+            <div class="modal-botones">
+                <button type="submit" [disabled]="!usuario.correo">Guardar</button>
+                <!-- Cierra el modal sin guardar nada -->
+                <button type="button" (click)="cerrarModalPassword()">Cancelar</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

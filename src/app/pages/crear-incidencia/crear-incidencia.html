@@ -1,0 +1,84 @@
+<!-- Contenedor principal de la pagina crear incidencia -->
+<div class="crear-incidencia-container">
+
+    <header>
+        <h1>Crear Incidencia</h1>
+    </header>
+
+    <p class="crear-subtitle">
+        Describe el problema y selecciona su ubicación en el mapa.
+    </p>
+
+    <form (ngSubmit)="crearIncidencia()">
+
+        <!-- Desplegable de categorias -->
+        <div class="campo">
+            <label for="categoria">Categoria de incidencia</label>
+            <select id="categoria" [(ngModel)]="categoriaSeleccionada" name="categoria" required>
+
+                <!-- Opcion por defecto -->
+                <option [ngValue]="null" disabled>
+                    Selecciona una categoria
+                </option>
+
+                <!-- Una opcion por cada categoria del array -->
+                <option *ngFor="let categoria of categorias" [value]="categoria.id">
+                    {{ categoria.nombre }}
+                </option>
+
+            </select>
+        </div>
+        
+        <!-- Campo de ubicacion con mapa -->
+        <div class="campo">
+            <label>Pulsa en el mapa</label>
+            <div id="map-ubicacion"></div>
+        </div>
+
+        <!-- Campo de ubicacion -->
+        <div class="campo">
+            <label for="ubicacion">Ubicacion</label>
+            <input id="ubicacion" type="text" [(ngModel)]="ubicacion" name="ubicacion"
+                placeholder="Ej: Calle Mayor 5, Granada" required />
+        </div>
+
+        <!-- Campo de descripcion -->
+        <div class="campo">
+            <label for="descripcion">Descripcion</label>
+            <textarea id="descripcion" [(ngModel)]="descripcion" name="descripcion"
+                placeholder="Describe la incidencia con el mayor detalle posible" rows="4" maxlength="255" required>
+      </textarea>
+        </div>
+
+        <!-- Seccion para subir imagen, es opcional -->
+        <div class="campo">
+        <input 
+            type="file" 
+            accept="image/jpeg, image/png, image/jpg" 
+            (change)="seleccionarImagen($event)" 
+            [disabled]="cargando" />
+
+        <p *ngIf="imagenSeleccionada" class="archivo-nombre">
+            📷 Archivo listo: {{ imagenSeleccionada }}
+        </p>
+        
+            <div *ngIf="errorFormulario" class="mensaje-error">
+                {{ errorFormulario }}
+            </div>
+        </div>
+
+        <!-- Mensaje de error del formulario -->
+        <p class="error" *ngIf="errorFormulario">{{ errorFormulario }}</p>
+
+        <!-- Boton de envio -->
+        <button type="submit" class="btn-crear">
+            Crear incidencia
+        </button>
+
+        <button type="button" class="btn-home" (click)="irHome()">
+            Volver al home
+        </button>
+
+    </form>
+
+</div>

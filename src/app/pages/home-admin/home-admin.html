@@ -1,0 +1,86 @@
+<!-- Contenedor principal del home del admin -->
+<div class="home-admin-container">
+
+  <header class="home-admin-header">
+
+  <div class="header-info">
+
+    <img
+      src="/logo-banner.png"
+      alt="Urbeo"
+      class="logo-header"
+    />
+
+    <div>
+      <h1>Panel de Administración</h1>
+
+      <p>
+        Incidencias del municipio
+      </p>
+    </div>
+
+  </div>
+
+  <button
+    class="btn-perfil"
+    (click)="irPerfil()">
+
+    Mi perfil
+
+  </button>
+
+</header>
+
+  <!-- Barra de filtros -->
+  <div class="filtros">
+
+    <select [(ngModel)]="filtroEstado" (ngModelChange)="aplicarFiltros()" name="estado" [disabled]="estados.length === 0">
+      <option [ngValue]="'todos'">Todos los estados</option>
+      <option *ngFor="let estado of estados" [ngValue]="estado.id">{{ estado.nombre }}</option>
+    </select>
+
+    <select [(ngModel)]="filtroCategoria" (ngModelChange)="aplicarFiltros()" name="categoria" [disabled]="categorias.length === 0">
+      <option [ngValue]="null">Todas las categorias</option>
+      <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
+        {{ categoria.nombre }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="filtroOrden" (ngModelChange)="aplicarFiltros()" name="orden">
+      <option [ngValue]="'reciente'">Mas recientes primero</option>
+      <option [ngValue]="'antigua'">Mas antiguas primero</option>
+    </select>
+
+  </div>
+
+  <p *ngIf="cargando">Cargando incidencias...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <!-- Mensaje cuando no hay resultados -->
+  <p *ngIf="!cargando && !error && incidenciasFiltradas.length === 0">
+    No hay incidencias con los filtros seleccionados.
+  </p>
+
+  <!-- Lista de incidencias -->
+  <div class="lista-incidencias">
+    <button class="tarjeta-incidencia" *ngFor="let incidencia of incidenciasFiltradas"
+      (click)="irDetalleIncidencia(incidencia.id)">
+      <div class="tarjeta-fila">
+        <span class="incidencia-categoria">{{ incidencia.categoria }}</span>
+        <span [ngClass]="obtenerClaseEstado(incidencia.estado)">
+          {{ incidencia.estado }}
+        </span>
+      </div>
+
+      <div class="tarjeta-fila">
+        <span class="incidencia-ubicacion">{{ incidencia.ubicacion }}</span>
+        <span class="incidencia-fecha">
+          {{ incidencia.fechaCreacion ? (incidencia.fechaCreacion | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}
+        </span>
+      </div>
+
+    </button>
+  </div>
+
+</div>
+

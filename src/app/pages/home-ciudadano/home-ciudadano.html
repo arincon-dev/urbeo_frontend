@@ -1,0 +1,101 @@
+<!-- Contenedor principal del home del ciudadano -->
+<div class="home-container">
+
+    <!-- Cabecera con el titulo y el icono de perfil -->
+    <header class="home-header">
+
+        <img src="/logo-banner.png" alt="Urbeo" class="logo-header" />
+
+        <button class="btn-perfil" (click)="irPerfil()">
+            Mi perfil
+        </button>
+
+    </header>
+
+    <section class="bienvenida">
+
+        <h2>Bienvenido a Urbeo</h2>
+
+        <p>
+            Gestiona tus incidencias municipales y consulta
+            su estado en tiempo real.
+        </p>
+
+    </section>
+
+    <!-- Seccion de acciones principales -->
+    <div class="acciones">
+
+        <button class="btn-crear" (click)="irCrearIncidencia()">
+            Crear incidencia
+        </button>
+
+        <button class="btn-historico" (click)="irHistoricoIncidencias()">
+            Ver historico de incidencias
+        </button>
+
+    </div>
+
+    <!-- Seccion de la lista de incidencias activas del usuario -->
+    <section class="incidencias">
+
+        <h2>Tus incidencias</h2>
+
+        <p *ngIf="cargando">Cargando incidencias...</p>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+
+        <p *ngIf="!cargando && !error && incidencias.length === 0">
+            No tienes incidencias activas.
+        </p>
+
+        <div class="lista-incidencias">
+
+            <div class="contenedor-tarjeta" *ngFor="let incidencia of incidencias">
+
+                <div class="btn-incidencia" (click)="irDetalleIncidencia(incidencia.id)">
+
+                    <div class="incidencia-cabecera">
+
+                        <span class="incidencia-tipo">
+                            {{ incidencia.tipo }}
+                        </span>
+
+                        <span [ngClass]="{
+                            'estado-pendiente': incidencia.estado === 'Pendiente',
+                            'estado-en-tramite': incidencia.estado === 'En trámite' || incidencia.estado === 'En tramite',
+                            'estado-aceptada': incidencia.estado === 'Aceptada',
+                            'estado-resuelta': incidencia.estado === 'Resuelta',
+                            'estado-rechazada': incidencia.estado === 'Rechazada'
+                        }">
+                            {{ incidencia.estado }}
+                        </span>
+
+                    </div>
+
+                    <span class="incidencia-descripcion">
+                        {{ incidencia.descripcion }}
+                    </span>
+
+                    <span class="incidencia-fecha">
+                        {{ incidencia.fechaUltima | date:'dd/MM/yyyy HH:mm' }}
+                    </span>
+
+                    <button
+                        *ngIf="incidencia.estado == 'Rechazada' || incidencia.estado == 'Resuelta'"
+                        (click)="$event.stopPropagation(); archivarIncidencia(incidencia.id)"
+                        class="btn-visto">
+
+                        ✓ Archivar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
